@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Анонимный опрос «Леса рук»: помогите нам понять, каким должно быть будущее сообщества.">
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<title>Что вам интересно?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher&family=Ubuntu:wght@400;500&display=swap">
+<style>
+:root{--pine:#254332;--pine-deep:#1a3025;--mint:#DDEEE7;--linen:#EBEC7A;--berry:#BB397C;--ghost:#F2F0FE;--ink:#181513;--paper:#EEF3EC;--line:rgba(37,67,50,.16);--display:"Philosopher",Georgia,serif;--text:"Ubuntu","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ghost);color:var(--ink);font:17px/1.6 var(--text);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+img{height:auto}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));width:100%}
+.top{background:var(--pine-deep);color:var(--mint)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:22px;color:var(--ghost);white-space:nowrap}
+.top a.back{font-size:15px;opacity:.85}
+main{flex:1}
+.hero{background:linear-gradient(180deg,#F1F1BE 0%,var(--ghost) 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center;padding-block:clamp(48px,8vw,104px)}
+.hero h1{font-size:clamp(44px,7vw,84px);color:var(--pine)}
+.hero h2{font-size:clamp(26px,3.4vw,40px);color:var(--pine);margin-top:12px}
+.lead{font-weight:500;color:var(--pine);margin:32px 0 0;font-size:18px}
+.txt{margin:16px 0 0;max-width:52ch;color:#2f3b34}
+.side{display:grid;gap:28px;justify-items:center}
+.side img{width:min(320px,70vw);mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);mask-image:radial-gradient(closest-side,#000 78%,transparent 100%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:18px 40px;border-radius:999px;font:500 18px/1 var(--text);text-decoration:none;background:var(--berry);color:var(--ghost)}
+.btn span{transition:transform .2s}
+.btn:hover span{transform:translateX(4px)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;color:var(--pine);background:rgba(255,255,255,.5)}
+footer{background:var(--pine-deep);color:var(--mint);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px}
+@media (max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.side{justify-items:start}.side img{width:min(200px,55vw);order:-1}.btn{width:100%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo.webp" alt="" width="36" height="36">Лес рук</a>
+    <a class="back" href="index.html">← На главную</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Что вам интересно?</h1>
+        <h2>Опрос влв‑&nbsp;и&nbsp;сапфических персон</h2>
+        <p class="lead">Помогите нам понять, каким должно быть будущее нашего сообщества.</p>
+        <p class="txt">Ответьте, пожалуйста, на&nbsp;несколько вопросов. Это займёт не&nbsp;больше 5&nbsp;минут. Опрос полностью анонимный, почту и&nbsp;другие личные данные оставлять не&nbsp;нужно. Мы очень ценим вашу помощь!</p>
+        <ul class="facts"><li>до&nbsp;5&nbsp;минут</li><li>анонимно</li><li>без почты и&nbsp;имени</li></ul>
+      </div>
+      <div class="side">
+        <img src="img/hands-peony.webp" alt="" width="640" height="640">
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfLGI_j0sr8Q-jxJOg71guuqHKC5dG4cWcn6GnMUyRdql-kpQ/viewform" target="_blank" rel="noopener">Пройти опрос <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© Лес рук, 2026 · <a href="mailto:hello@lezruk.com">hello@lezruk.com</a></span>
+    <span><a href="index.html">Главная</a> · <a href="gift.html">Подарить подписку</a> · <a href="https://www.instagram.com/lezruk" target="_blank" rel="noopener">Instagram</a></span>
+  </div>
+</footer>
+</body>
+</html>
