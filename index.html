@@ -507,6 +507,12 @@ img{height:auto}
 .cover-more b{font-family:var(--display);font-weight:400;font-size:clamp(64px,7vw,96px);line-height:1;color:var(--linen)}
 .cover-more span{font-family:var(--display);font-size:24px;line-height:1.15}
 .cover-more em{font-style:normal;font-weight:500;color:var(--linen);margin-top:8px}
+.nybar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:var(--berry);color:var(--ghost);text-decoration:none;padding:11px 20px;font-size:15px;line-height:1.35;text-align:center}
+.nybar b{font-weight:500}
+.nybar-st{color:var(--linen);font-size:16px}
+.nybar-go{color:var(--linen);font-weight:500;white-space:nowrap}
+.nybar:hover .nybar-go{text-decoration:underline}
+@media (max-width:760px){.nybar{font-size:14px;padding:10px 16px;gap:6px 10px}.nybar-st{display:none}.nybar-who{display:none}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -529,6 +535,7 @@ img{height:auto}
 </header>
 
 <main id="top">
+<a class="nybar" href="gift.html"><span class="nybar-st" aria-hidden="true">✦</span><span><b>Скоро Новый год.</b> Подарите подписку на Лес<span class="nybar-who"> подруге, партнёрке или близкому человеку</span></span><span class="nybar-go">Как подарить →</span></a>
   <section class="hero" style="padding-block:0">
     <div class="wrap">
       <div>
@@ -762,20 +769,6 @@ img{height:auto}
   </section>
   <!-- /ЗАГЛУШКА -->
 
-  <section class="ny" id="newyear">
-    <div class="wrap ny-grid">
-      <div class="ny-text">
-        <h2>Скоро Новый год. Подписка на Лес в подарок</h2>
-        <p>Подарите подруге, партнёрке или близкому человеку тексты, подкаст и встречи сообщества. Красивый способ сказать «ты не одна».</p>
-        <a class="btn btn-main" href="gift.html"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Zm-1-4h18v4H3V7Zm9 0v14M12 7c-1.5-3-5-3.5-5-1.2C7 7 9 7 12 7Zm0 0c1.5-3 5-3.5 5-1.2C17 7 15 7 12 7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Подарить подписку</a>
-      </div>
-      <div class="ny-art" aria-hidden="true">
-        <img src="img/p6.webp" alt="" width="398" height="520" loading="lazy">
-        <i class="st s1">✦</i><i class="st s2">✧</i><i class="st s3">✦</i><i class="st s4">✧</i>
-      </div>
-    </div>
-  </section>
-
   <section class="nonprofit" id="why">
     <div class="wrap">
       <div class="np-top">
@@ -821,7 +814,7 @@ img{height:auto}
         <div class="pay">
           <a class="btn btn-main" href="https://telegram.me/tribute/app?startapp=sqZc" target="_blank" rel="noopener">Подписаться в Telegram</a>
           <a class="btn btn-ghost" href="https://boosty.to/lezruk" target="_blank" rel="noopener">Подписаться на Boosty</a>
-          <a class="btn btn-gift" href="gift.html"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Zm-1-4h18v4H3V7Zm9 0v14M12 7c-1.5-3-5-3.5-5-1.2C7 7 9 7 12 7Zm0 0c1.5-3 5-3.5 5-1.2C17 7 15 7 12 7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Подарить подписку</a>
+          <a class="btn btn-gift" href="gift.html"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Zm-1-4h18v4H3V7Zm9 0v14M12 7c-1.5-3-5-3.5-5-1.2C7 7 9 7 12 7Zm0 0c1.5-3 5-3.5 5-1.2C17 7 15 7 12 7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Подарить к Новому году</a>
           <p class="fine">Оплата российской и зарубежной картой. Отменить подписку можно в любой момент, доступ сохранится до конца оплаченного периода.</p>
         </div>
       </div>
