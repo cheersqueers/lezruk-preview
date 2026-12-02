@@ -528,11 +528,14 @@ h1,h2,h3{text-wrap:balance}
 .ask-kicker{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--berry);font-weight:500}
 .ask h2{font-size:clamp(34px,4.6vw,58px);color:var(--pine);margin-top:10px;line-height:1.02}
 .ask p{margin:16px 0 0;max-width:46ch;color:#2f3b34}
-.ask-side{display:grid;gap:22px;justify-items:start}
-.ask-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.ask-chips li{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 15px;font-size:15px;color:var(--pine)}
-.ask-chips li:nth-child(2n){transform:rotate(-2deg)}.ask-chips li:nth-child(3n){transform:rotate(2deg)}
-.ask-chips li:last-child{background:var(--berry);color:var(--ghost);border-color:var(--berry)}
+.ask-side{display:grid;gap:28px;justify-items:start}
+.ask-list{list-style:none;margin:0;padding:0;width:100%;counter-reset:t;border-top:1px solid var(--line)}
+.ask-list li{counter-increment:t;border-bottom:1px solid var(--line)}
+.ask-list a{display:flex;align-items:baseline;gap:18px;padding:12px 4px;text-decoration:none;font-family:var(--display);font-size:clamp(24px,2.4vw,30px);line-height:1.15;color:var(--pine);transition:color .2s,padding .2s}
+.ask-list a::before{content:counter(t,decimal-leading-zero);font:500 13px/1 var(--text);letter-spacing:.08em;color:var(--berry);min-width:22px}
+.ask-list a::after{content:"→";margin-left:auto;font-family:var(--text);font-size:18px;color:var(--berry);opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s}
+.ask-list a:hover{color:var(--berry);padding-left:10px}.ask-list a:hover::after{opacity:1;transform:none}
+.ask-list li:last-child a{color:var(--berry)}
 .btn-ask{background:var(--berry);color:var(--ghost);padding:18px 34px;font-size:17px}
 .btn-ask span{transition:transform .2s}.btn-ask:hover span{transform:translateX(4px)}
 @media (max-width:760px){.ask-card{grid-template-columns:minmax(0,1fr);margin-inline:16px;width:auto}.btn-ask{width:100%}}
@@ -854,7 +857,7 @@ h1,h2,h3{text-wrap:balance}
         <p>Расскажите, что вам интересно или давно хочется обсудить. По ответам мы выбираем темы новых гайдов и, может быть, придумаем новый формат. Имя и почту оставлять не нужно.</p>
       </div>
       <div class="ask-side">
-        <ul class="ask-chips" aria-hidden="true"><li>свидания</li><li>секс</li><li>тело</li><li>деньги и работа</li><li>история</li><li>что-то своё?</li></ul>
+        <ol class="ask-list"><li><a href="survey.html">Свидания</a></li><li><a href="survey.html">Секс</a></li><li><a href="survey.html">Тело</a></li><li><a href="survey.html">Деньги и работа</a></li><li><a href="survey.html">История</a></li><li><a href="survey.html">Ваша тема?</a></li></ol>
         <a class="btn btn-ask" href="survey.html">Выбрать темы <span aria-hidden="true">→</span></a>
       </div>
     </div>
