@@ -413,7 +413,7 @@ details.more summary{font-size:17px}
 .price-art{width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%);mask-image:linear-gradient(to bottom,transparent,#000 14%)}
 .first-badge{margin-top:16px}
 .price-card .amount{margin-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
-.amount s{font-size:.45em;color:var(--mint);opacity:.6;text-decoration-thickness:2px}
+.amount s{font-size:.45em;color:rgba(221,238,231,.6);text-decoration-thickness:2px}
 .amount small{display:inline;margin:0;font-size:18px}
 @media (max-width:860px){.price-wrap{grid-template-columns:minmax(0,1fr)}.price-art{width:min(220px,55vw);justify-self:center;margin-bottom:-40px;position:relative;z-index:1}}
 
@@ -457,7 +457,7 @@ h2,.h-sec,.sec-head h2,.np-top h2{font-size:clamp(40px,6vw,76px)!important;line-
 .price{background:var(--berry);position:relative;overflow:hidden}
 .price::before{content:"";position:absolute;inset:0;background:url("img/hero.webp") 70% 40%/cover no-repeat;mix-blend-mode:soft-light;opacity:.5}
 .price-wrap{position:relative;grid-template-columns:minmax(0,1fr)!important}
-.price-card{box-shadow:0 40px 90px rgba(60,10,40,.4)}
+.price-card{box-shadow:0 40px 90px rgba(60,10,40,.4);isolation:isolate;transform:translateZ(0)}
 .price-card .amount{font-size:clamp(72px,11vw,140px)}
 .first-badge{background:var(--linen);color:var(--pine-deep)}
 .plat-head{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:24px;align-items:center}
