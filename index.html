@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Закрытое сообщество и медиаплатформа на русском языке для женщин и всех, кому близка ВЛВ‑культура.">
+<meta property="og:title" content="Лес рук">
+<meta property="og:description" content="Закрытое сообщество и медиаплатформа на русском языке для женщин и всех, кому близка ВЛВ‑культура.">
+<meta property="og:image" content="img/logo.webp">
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<title>Лес рук</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400&family=Ubuntu:wght@300;400;500;700&display=swap">
+<style>
+/* Лес: тёмная хвоя в начале и в конце страницы, светлая поляна посередине. Цвета и шрифты из бренд-гайда «Леса рук». */
+:root{
+  --pine:#254332;      /* тёмно-хвойный, основной */
+  --pine-deep:#1a3025;
+  --moss:#748D82;      /* мшисто-серый */
+  --mint:#DDEEE7;      /* мятно-серый, текст на тёмном */
+  --swamp:#A3B787;     /* болотный, фон */
+  --linen:#EBEC7A;     /* старый лён, акцент */
+  --berry:#BB397C;     /* красно-фиолетовый, акцент */
+  --heather:#B88198;   /* светло-пурпурный */
+  --grass:#6D9F32;
+  --ghost:#F2F0FE;     /* призрачно-белый, фон */
+  --ink:#181513;       /* зеленовато-чёрный, текст */
+  --paper:#EEF3EC;
+  --line:rgba(37,67,50,.16);
+  --display:"Philosopher", "Georgia", serif;
+  --text:"Ubuntu", "Segoe UI", system-ui, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:15px 26px;border-radius:999px;font:500 16px/1 var(--text);text-decoration:none;border:1.5px solid transparent;transition:transform .15s ease, background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--linen);outline-offset:3px}
+.btn-main{background:var(--linen);color:var(--pine-deep)}
+.btn-main:hover{background:#f4f59a}
+.btn-ghost{border-color:currentColor;color:inherit;background:transparent}
+.btn-pine{background:var(--pine);color:var(--ghost)}
+.btn-pine:hover{background:var(--pine-deep)}
+
+/* шапка */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--pine-deep)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(26,48,37,.92);backdrop-filter:blur(8px);color:var(--mint)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:22px;color:var(--ghost)}
+.brand img{width:40px;height:40px;border-radius:50%}
+.nav{display:flex;align-items:center;gap:22px;font-size:15px}
+.nav a{text-decoration:none;opacity:.85}
+.nav a:hover{opacity:1}
+.nav .btn{padding:10px 18px;font-size:15px;opacity:1}
+@media (max-width:760px){.nav a:not(.btn){display:none}}
+
+/* первый экран */
+.hero{position:relative;background:var(--pine-deep) url("img/hero.webp") center/cover no-repeat;color:var(--ghost);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,48,37,.2),rgba(26,48,37,.55) 70%,rgba(37,67,50,.9))}
+.hero .wrap{position:relative;z-index:1;padding-block:72px 84px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(64px,11vw,148px);letter-spacing:.01em;color:var(--ghost)}
+.hero .lead{font-family:var(--display);font-size:clamp(22px,2.6vw,30px);line-height:1.3;margin-top:20px;max-width:30ch;color:var(--linen)}
+.hero .sub{margin-top:18px;max-width:52ch;color:var(--mint);font-size:18px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .fine{margin-top:16px;font-size:14px;color:var(--mint);opacity:.85}
+.hero-art{justify-self:center;width:min(420px,100%);height:auto;border-radius:200px 200px 28px 28px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.hero-mark{justify-self:center;width:min(340px,100%);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-block:48px 60px}.hero-art{justify-self:center;width:min(420px,100%);height:auto;border-radius:200px 200px 28px 28px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.hero-mark{width:180px;justify-self:start;order:-1}}
+
+/* секции */
+section{padding-block:88px}
+.sec-head{display:grid;gap:14px;margin-bottom:44px;max-width:760px}
+.sec-head .eyebrow{color:var(--berry)}
+.sec-head h2{font-size:clamp(36px,5vw,58px);color:var(--pine)}
+.sec-head p{font-size:18px;color:#2f3b34}
+
+/* о проекте */
+.about{background:var(--paper)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:56px;align-items:center}
+.about-art{width:100%;height:auto;border-radius:28px 200px 28px 28px}
+@media (max-width:820px){.about-grid{grid-template-columns:1fr}.about-art{max-width:360px}}
+.about-text{display:grid;gap:18px;font-size:19px;max-width:62ch}
+.about-text .big{font-family:var(--display);font-size:clamp(26px,3vw,34px);line-height:1.3;color:var(--pine)}
+.team{background:var(--ghost);border-radius:28px;padding:30px;display:grid;gap:18px}
+.team h3{font-size:26px;color:var(--pine)}
+.team ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.team li b{display:block;font-weight:500;color:var(--pine)}
+.team li span{font-size:15px;color:#4a5a51}
+.team .note{font-size:15px;color:#4a5a51;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr;gap:32px}}
+
+/* встречи */
+.meet{background:var(--pine);color:var(--mint)}
+.meet .sec-head h2{color:var(--ghost)}
+.meet .sec-head .eyebrow{color:var(--linen)}
+.meet .sec-head p{color:var(--mint)}
+.meet-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:stretch}
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;background:var(--pine-deep);border-radius:28px;overflow:hidden}
+.next img{width:100%;height:auto;display:block;object-fit:cover;aspect-ratio:3/4}
+.next .body{padding:30px;display:flex;flex-direction:column;gap:14px}
+.tag{display:inline-block;align-self:flex-start;background:var(--berry);color:var(--ghost);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;font-weight:500}
+.next h3{font-size:clamp(30px,3.2vw,40px);color:var(--ghost)}
+.when{font-family:var(--display);font-size:20px;color:var(--linen)}
+.next p{color:var(--mint)}
+.next .btn{margin-top:auto;align-self:flex-start}
+.past{display:grid;gap:18px}
+.past h3{font-size:24px;color:var(--ghost)}
+.past-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.past-card{background:rgba(221,238,231,.06);border:1px solid rgba(221,238,231,.14);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.past-card img{aspect-ratio:3/4;object-fit:cover;width:100%;height:auto;display:block}
+.past-card .b{padding:14px 16px 18px;display:grid;gap:6px}
+.past-card b{font-weight:500;color:var(--ghost)}
+.past-card span{font-size:14px;color:var(--mint);opacity:.85}
+.meet-how{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.meet-how div{border-top:1px solid rgba(221,238,231,.25);padding-top:14px}
+.meet-how b{display:block;font-family:var(--display);font-size:21px;font-weight:400;color:var(--linen);margin-bottom:4px}
+@media (max-width:960px){.meet-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.next{grid-template-columns:1fr}.next img{aspect-ratio:4/3}.meet-how{grid-template-columns:1fr}}
+
+/* материалы */
+.mats{background:var(--paper)}
+.covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:64px}
+.cover{background:var(--ghost);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line)}
+.cover img{aspect-ratio:3/4;object-fit:cover;width:100%;height:auto;display:block}
+.cover .b{padding:16px 18px 20px;display:grid;gap:8px}
+.cover .kind{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--berry);font-weight:500}
+.cover h3{font-size:22px;color:var(--pine)}
+.cover p{font-size:15px;color:#3c4a42}
+@media (max-width:1000px){.covers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.covers{gap:14px}.cover .b{padding:12px 12px 16px}.cover h3{font-size:18px}.cover p{font-size:14px}}
+.tgcards{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px;align-items:center;background:#1f3a2c;color:var(--mint);border-radius:28px;padding:clamp(24px,4vw,44px);margin-bottom:28px}
+.tg-text{display:grid;gap:14px;justify-items:start}
+.tg-text h3{font-size:clamp(28px,3vw,40px);color:var(--ghost)}
+.tg-text p{font-size:17px}
+.tg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tg-grid img{width:100%;height:auto;display:block;border-radius:14px}
+.pod{background:var(--pine);color:var(--mint);border-radius:28px;overflow:hidden;margin-bottom:72px}
+.pod-body{padding:clamp(24px,4vw,44px) clamp(24px,4vw,44px) 24px;display:grid;gap:14px;max-width:900px}
+.pod-body .eyebrow{color:var(--linen)}
+.pod-body h3{font-size:clamp(28px,3vw,40px);color:var(--ghost)}
+.pod-body p{font-size:17px}
+.pod-strip{display:flex;gap:12px;overflow-x:auto;padding:8px clamp(24px,4vw,44px) clamp(24px,4vw,44px);scroll-snap-type:x mandatory;scrollbar-width:thin}
+.pod-strip img{height:220px;width:auto;border-radius:12px;flex:none;scroll-snap-align:start}
+@media (max-width:760px){.tgcards{grid-template-columns:1fr}.pod-strip img{height:170px}}
+.more-h{font-size:clamp(28px,3.4vw,40px);color:var(--pine);margin-bottom:24px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 22px}
+.mgrid:not(.open) .mcard:nth-child(n+7){display:none}
+.more-wrap{display:flex;justify-content:center;margin-top:36px}
+.btn-more{background:var(--pine);color:var(--linen);border:0;cursor:pointer;font:inherit;font-weight:500}
+.btn-more:hover{background:var(--pine-deep)}
+.mcard{display:flex;flex-direction:column;gap:6px}
+.mcard h4,.mcard p,.mcard .mk{margin:0}
+.mcard h4{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.2;color:var(--pine)}
+.mcard .mk{color:var(--berry);margin-top:8px}
+.mimg{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--pine)}
+.mimg img{width:100%;height:100%;object-fit:cover;display:block}
+.mcard p{font-size:15px;color:#3c4a42}
+.mcover{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--bg);color:var(--fg);isolation:isolate}
+.mcover::before{content:"";position:absolute;inset:0;z-index:-1;background:url("img/hero.webp") var(--pos)/420% no-repeat;mix-blend-mode:var(--blend,screen);opacity:var(--op,.55);-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 30%,#000 75%);mask-image:linear-gradient(to bottom,transparent 0,transparent 30%,#000 75%)}
+.mk{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;opacity:.85}
+.mt{font-family:var(--display);font-size:clamp(20px,1.9vw,26px);line-height:1.15}
+.ml{margin-top:auto;font-family:var(--display);font-size:15px;opacity:.7}
+.t1{--bg:var(--pine);--fg:var(--linen)}
+.t2{--bg:var(--swamp);--fg:var(--pine);--blend:multiply;--op:.35}
+.t3{--bg:var(--berry);--fg:var(--ghost)}
+.t4{--bg:var(--mint);--fg:var(--pine);--blend:multiply;--op:.3}
+.t5{--bg:var(--moss);--fg:var(--ghost)}
+.t6{--bg:var(--heather);--fg:var(--ghost);--blend:multiply;--op:.4}
+.t7{--bg:var(--linen);--fg:var(--pine);--blend:multiply;--op:.3}
+@media (max-width:1000px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.mcover{padding:12px}.mt{font-size:17px}.mcard h4{font-size:17px}.mcard p{font-size:13.5px}}
+
+/* безопасность */
+.safe{background:var(--swamp);color:var(--ink)}
+.safe .sec-head .eyebrow{color:var(--pine)}
+.safe-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.safe-grid div{background:rgba(242,240,254,.55);border-radius:20px;padding:24px;display:grid;gap:8px;align-content:start}
+.safe-grid b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--pine)}
+@media (max-width:1000px){.safe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.safe-grid{grid-template-columns:1fr}}
+
+/* подписка */
+.price{background:var(--ghost)}
+.price-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;background:var(--pine);color:var(--mint);border-radius:32px;padding:clamp(28px,5vw,56px);align-items:center}
+.price-card h2{font-size:clamp(34px,4.6vw,54px);color:var(--ghost)}
+.amount{font-family:var(--display);font-size:clamp(56px,8vw,96px);color:var(--linen);line-height:1;font-variant-numeric:tabular-nums}
+.amount small{font-family:var(--text);font-size:18px;color:var(--mint);margin-left:8px}
+.price-card ul{margin:18px 0 0;padding-left:20px;display:grid;gap:6px}
+.price-card .why{margin-top:18px;font-size:18px;color:var(--ghost)}
+.pay{display:grid;gap:12px}
+.pay .btn{width:100%}
+.pay .fine{font-size:14px;opacity:.85;margin-top:6px}
+@media (max-width:860px){.price-card{grid-template-columns:1fr}}
+
+/* вопросы */
+.faq{background:var(--paper)}
+.faq-list{display:grid;gap:12px;max-width:860px}
+details{background:var(--ghost);border-radius:18px;padding:4px 22px}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:500;font-size:18px;color:var(--pine);display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--display);font-size:26px;line-height:.8;color:var(--berry)}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:20px;color:#2f3b34}
+
+/* финал */
+.final{position:relative;background:var(--pine-deep) url("img/hero.webp") center/cover no-repeat;color:var(--ghost);text-align:left}
+.final::after{content:"";position:absolute;inset:0;background:rgba(26,48,37,.7)}
+.final .wrap{position:relative;z-index:1;padding-block:110px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center}
+.final-text{display:grid;gap:22px;justify-items:start}
+.final-art{width:min(380px,100%);height:auto;justify-self:center;border-radius:28px 28px 200px 200px}
+@media (max-width:820px){.final .wrap{grid-template-columns:1fr}.final-art{max-width:280px;justify-self:start}}
+.final h2{font-size:clamp(44px,7vw,96px)}
+.final p{font-size:20px;max-width:44ch;color:var(--mint)}
+.final .ctas{display:flex;flex-wrap:wrap;gap:12px}
+
+/* анонс платформы в первом экране */
+.news{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:7px 16px 7px 7px;border-radius:999px;background:rgba(235,236,122,.14);border:1px solid rgba(235,236,122,.4);color:var(--ghost);text-decoration:none;font-size:15px;line-height:1.3}
+.news span{background:var(--linen);color:var(--pine-deep);border-radius:999px;padding:4px 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;flex:none}
+.news:hover{background:rgba(235,236,122,.22)}
+
+/* платформа «Мой лес» */
+.platform{background:var(--ghost);overflow:hidden}
+.plat-head{max-width:820px;margin-bottom:56px}
+.plat-head .sec-head{margin-bottom:0}
+.plat-head .sec-head p{font-size:18px}
+.plat-stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px}
+.plat-stats div{font-size:15px;color:#3c4a42}
+.plat-stats b{display:block;font-family:var(--display);font-weight:400;font-size:34px;line-height:1;color:var(--berry)}
+.btn-line{border-color:var(--pine);color:var(--pine)}
+.btn-line:hover{background:rgba(37,67,50,.06)}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center;padding-block:36px}
+.show + .show{border-top:1px solid var(--line)}
+.show:nth-of-type(even) .show-media{order:-1}
+.show-text{display:grid;gap:14px;justify-items:start;max-width:500px}
+.show-text .k{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--berry)}
+.show-text h3{font-size:clamp(30px,3.4vw,44px);color:var(--pine)}
+.show-text p{margin:0;font-size:17.5px;color:#2f3b34}
+.show-text ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.show-text li{position:relative;padding-left:26px;color:#2f3b34}
+.show-text li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:50%;background:var(--swamp);box-shadow:inset 0 0 0 4px var(--ghost),0 0 0 1.5px var(--pine)}
+.show-media{display:grid;justify-items:center;position:relative}
+.show-media::before{content:"";position:absolute;inset:8% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(163,183,135,.55),rgba(163,183,135,0));z-index:0}
+.phone{position:relative;z-index:1;width:min(300px,78vw);background:var(--pine-deep);border-radius:46px;padding:10px;box-shadow:0 40px 80px rgba(26,48,37,.3),0 0 0 1px rgba(26,48,37,.25)}
+.phone video,.phone img{display:block;width:100%;height:auto;aspect-ratio:390/760;object-fit:cover;border-radius:37px;background:var(--paper)}
+.laptop{position:relative;z-index:1;width:100%;max-width:560px}
+.laptop .lid{background:var(--pine-deep);border-radius:18px 18px 6px 6px;padding:12px 12px 14px;box-shadow:0 30px 70px rgba(26,48,37,.28)}
+.laptop video,.laptop img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:var(--paper)}
+.laptop .base{height:14px;margin:0 -6%;background:linear-gradient(#cdd6d0,#9aa89f);border-radius:0 0 18px 18px}
+.feat{margin-top:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.feat div{background:var(--paper);border-radius:22px;padding:22px;display:grid;gap:8px;align-content:start}
+.feat b{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.2;color:var(--pine)}
+.feat p{margin:0;font-size:15.5px;color:#34433a}
+.feat .ic{width:40px;height:40px;border-radius:12px;background:var(--pine);color:var(--linen);display:grid;place-items:center;font-size:19px;line-height:1}
+.free{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--swamp);border-radius:24px;padding:26px 30px}
+.free b{font-family:var(--display);font-weight:400;font-size:24px;color:var(--pine);display:block;margin-bottom:6px}
+.free p{margin:0;color:var(--ink)}
+@media (max-width:1000px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.show{grid-template-columns:minmax(0,1fr);gap:30px;padding-block:40px}.show:nth-of-type(even) .show-media{order:0}.show-media{order:2}.free{grid-template-columns:minmax(0,1fr)}.free .btn{justify-self:start}}
+@media (max-width:520px){.feat{grid-template-columns:minmax(0,1fr)}.feat div{padding:20px}}
+
+/* некоммерческая инициатива */
+.nonprofit{background:var(--paper)}
+.why-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:start}
+.why-text{display:grid;gap:16px}
+.why-text .big{font-family:var(--display);font-size:clamp(24px,2.6vw,30px);line-height:1.3;color:var(--pine);margin:0}
+.why-text p{margin:0}
+.why-side{display:grid;gap:16px}
+.why-card{background:var(--ghost);border-radius:24px;padding:26px;display:grid;gap:10px}
+.why-card h3{font-size:24px;color:var(--pine)}
+.why-card ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.why-card p{margin:0}
+.why-card.help{background:var(--pine);color:var(--mint)}
+.why-card.help h3{color:var(--linen)}
+@media (max-width:860px){.why-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* выгодные варианты */
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.offers div{background:var(--ghost);border-radius:20px;padding:20px;display:grid;gap:6px;align-content:start}
+.offers b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--pine)}
+.offers p{margin:0;font-size:15px;color:#34433a}
+.offers .hot{background:var(--linen)}
+@media (max-width:820px){.offers{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.phone video,.laptop video{animation:none}}
+
+/* отзывы */
+.reviews{background:var(--pine);color:var(--mint);overflow:hidden}
+.reviews .sec-head .eyebrow{color:var(--linen)}
+.reviews .sec-head h2{color:var(--ghost)}
+.rev-grid{columns:3 300px;column-gap:18px}
+.rev{break-inside:avoid;margin:0 0 18px;background:rgba(221,238,231,.07);border:1px solid rgba(221,238,231,.16);border-radius:24px;padding:24px 24px 20px;display:grid;gap:14px}
+.rev:nth-child(3n+2){background:var(--linen);color:var(--pine-deep);border-color:transparent}
+.rev:nth-child(5n+4){background:var(--heather);color:#2a1220;border-color:transparent}
+.rev blockquote{margin:0;font-size:17px;line-height:1.55}
+.rev blockquote::before{content:"“";display:block;font-family:var(--display);font-size:54px;line-height:.6;height:22px;color:var(--berry)}
+.rev figcaption{font-size:14px;opacity:.8}
+.rev figcaption b{font-weight:500;opacity:1}
+.draft-note{display:inline-block;justify-self:start;margin-top:14px;background:var(--linen);color:var(--pine-deep);border-radius:10px;padding:6px 12px;font-size:14px;font-weight:500}
+footer{background:var(--pine-deep);color:var(--mint);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px}
+footer a{color:var(--mint)}
+.todo{background:var(--linen);color:var(--pine-deep);padding:0 6px;border-radius:6px;font-size:.9em}
+
+/* правки 1.12: облегчённая версия */
+.h-sec{font-size:clamp(36px,5vw,58px);color:var(--pine);margin-bottom:24px}
+.sec-head h2{margin:0}
+.gift-ico{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(235,236,122,.55);color:var(--linen);opacity:1!important}
+.gift-ico:hover{background:rgba(235,236,122,.12)}
+@media (max-width:760px){.nav .gift-ico{display:inline-grid}}
+.btn .gi{flex:none}
+.btn-gift{background:transparent;color:var(--linen);border-color:rgba(235,236,122,.55)}
+.btn-gift:hover{background:rgba(235,236,122,.1)}
+.progress{position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none}
+.progress span{display:block;height:100%;background:var(--linen);transform-origin:0 50%;transform:scaleX(0)}
+.tldr{background:var(--pine);color:var(--mint)}
+.tldr .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.tldr a{color:inherit;text-decoration:none;padding:22px 18px;border-left:1px solid rgba(221,238,231,.14);font-size:14.5px;line-height:1.35}
+.tldr a:first-child{border-left:0;padding-left:0}
+.tldr b{display:block;font-family:var(--display);font-weight:400;font-size:32px;line-height:1.1;color:var(--linen)}
+.tldr a:hover b{color:var(--ghost)}
+@media (max-width:760px){.tldr .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.tldr a{padding:16px 12px;border-left:0;border-top:1px solid rgba(221,238,231,.14)}.tldr a:nth-child(-n+2){border-top:0}.tldr a:nth-child(odd){padding-left:0}}
+section{padding-block:clamp(64px,9vw,120px)}
+.about-text{font-size:18px}
+.plat-head{max-width:820px;margin-bottom:40px}
+.plat-head p{font-size:18px;margin:0}
+.tour{background:var(--paper);border-radius:32px;padding:clamp(18px,3vw,36px)}
+.tour-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(20px,3vw,36px)}
+.tour-tabs button{font:500 16px/1 var(--text);padding:13px 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--ghost);color:var(--pine);cursor:pointer}
+.tour-tabs button[aria-selected=true]{background:var(--pine);color:var(--linen);border-color:var(--pine)}
+.tour-tabs button:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.tour-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:min(620px,auto)}
+.tour-panel[hidden]{display:none}
+.show-text h3{font-size:clamp(30px,3.4vw,44px);color:var(--pine)}
+.feat{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
+.feat div{background:var(--paper)}
+.feat a{color:var(--berry)}
+@media (max-width:820px){.tour-panel{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}}
+.ny{position:relative;background:#1f3a2c;color:var(--mint);overflow:hidden;padding-block:clamp(56px,7vw,96px)}
+.ny::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 80% 50%,rgba(187,57,124,.35),transparent 70%),radial-gradient(40% 60% at 10% 100%,rgba(235,236,122,.12),transparent 70%)}
+.ny-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.ny-text{display:grid;gap:18px;justify-items:start}
+.ny h2{font-size:clamp(38px,5.2vw,64px);color:var(--ghost)}
+.ny p{font-size:18px;max-width:44ch;margin:0}
+.ny-art{position:relative;justify-self:center;width:min(340px,80vw)}
+.ny-art img{display:block;width:100%;height:auto;aspect-ratio:398/400;object-fit:cover;object-position:50% 100%;border-radius:50% 50% 28px 28px;box-shadow:0 30px 80px rgba(0,0,0,.35);transform:rotate(-2deg)}
+.st{position:absolute;font-style:normal;color:var(--linen);line-height:1;animation:tw 3.2s ease-in-out infinite}
+.s1{top:-6%;left:-6%;font-size:42px}.s2{top:12%;right:-8%;font-size:30px;animation-delay:.8s}.s3{bottom:6%;left:-10%;font-size:26px;animation-delay:1.6s;color:#f3a6c9}.s4{bottom:-4%;right:4%;font-size:38px;animation-delay:2.2s}
+@keyframes tw{0%,100%{opacity:.35;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(15deg)}}
+@media (prefers-reduced-motion:reduce){.st{animation:none;opacity:.8}}
+@media (max-width:820px){.ny-grid{grid-template-columns:minmax(0,1fr)}.ny-art{order:-1;width:min(260px,70vw);justify-self:start;margin-left:20px}}
+.covers{display:flex;grid-template-columns:none;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;margin-bottom:48px;scrollbar-width:thin;scrollbar-color:var(--moss) transparent}
+.cover{flex:0 0 clamp(230px,26vw,280px);scroll-snap-align:start}
+.covers:focus-visible,.rev-grid:focus-visible{outline:3px solid var(--berry);outline-offset:4px;border-radius:12px}
+.pod{margin-bottom:0}
+.rev-grid{columns:auto;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:rgba(221,238,231,.4) transparent}
+.rev{flex:0 0 clamp(270px,30vw,340px);margin:0;scroll-snap-align:start}
+.nonprofit .why-text{display:grid;gap:16px;align-content:start}
+.nonprofit .h-sec{margin-bottom:8px}
+details.more{background:var(--ghost);border-radius:18px;padding:2px 20px}
+details.more summary{font-size:17px}
+.why-card a,.faq a,footer a{color:inherit}
+.price-card .amount{margin-top:18px}
+.amount small{display:block;margin:10px 0 0;font-size:17px}
+.price-card .then{margin:14px 0 0;color:var(--ghost)}
+@media (max-width:760px){.top .wrap{gap:10px}.nav{gap:10px}}
+
+/* правки 1.12, третий круг */
+.free{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:center;background:var(--linen);border-radius:28px;padding:clamp(24px,3.5vw,40px);margin-top:28px}
+.free-text{display:grid;gap:12px;justify-items:start}
+.free-text h3{font-size:clamp(30px,3.4vw,42px);color:var(--pine)}
+.free-text p{margin:0;color:var(--pine-deep);font-size:17px}
+.free-badge,.first-badge{display:inline-block;background:var(--berry);color:var(--ghost);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.free-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.free-list li{display:grid;gap:8px;align-content:start}
+.free-list img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block;box-shadow:0 10px 24px rgba(37,67,50,.18)}
+.free-list li:nth-child(odd) img{transform:rotate(-2deg)}.free-list li:nth-child(even) img{transform:rotate(2deg) translateY(6px)}
+.free-list span{font-size:13.5px;line-height:1.3;color:var(--pine-deep)}
+@media (max-width:900px){.free{grid-template-columns:minmax(0,1fr)}.free-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.free-list li{flex:0 0 120px;scroll-snap-align:start}}
+.ny{background:var(--berry);color:var(--ghost)}
+.ny::before{background:radial-gradient(60% 80% at 80% 50%,rgba(235,236,122,.22),transparent 70%),radial-gradient(40% 60% at 5% 100%,rgba(37,67,50,.35),transparent 70%)}
+.ny p{color:var(--ghost)}
+.ny .st.s3{color:var(--ghost)}
+.nonprofit{background:var(--pine-deep);color:var(--mint)}
+.np-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:center;margin-bottom:48px}
+.np-top h2{font-size:clamp(36px,5vw,60px);color:var(--ghost);margin-bottom:22px}
+.np-top .big{font-family:var(--display);font-size:clamp(22px,2.4vw,28px);line-height:1.35;color:var(--linen);margin:0 0 16px}
+.np-top p{margin:0;font-size:17.5px;max-width:60ch}
+.np-art{width:min(320px,100%);height:auto;justify-self:center;border-radius:200px 200px 28px 28px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.np-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.np-cols>div{border-top:2px solid var(--berry);padding-top:20px;display:grid;gap:12px;align-content:start}
+.np-cols h3{font-size:25px;line-height:1.2;color:var(--ghost)}
+.np-cols p,.np-cols ul{margin:0;font-size:16px}
+.np-cols ul{padding-left:18px;display:grid;gap:6px}
+.np-cols a{color:var(--linen)}
+@media (max-width:860px){.np-top{grid-template-columns:minmax(0,1fr)}.np-art{order:-1;width:min(220px,60vw);justify-self:start}.np-cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+.safe{background:var(--swamp)}
+.safe .sec-head h2{color:var(--pine)}
+.safe-grid div{background:var(--ghost);border-radius:24px;padding:26px;gap:10px}
+.safe-grid svg{color:var(--berry)}
+.safe-grid b{line-height:1.2;font-size:22px}
+.safe-grid p{margin:0;font-size:15.5px;color:#2f3b34}
+.price-wrap{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1.58fr);gap:24px;align-items:center}
+.price-art{width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%);mask-image:linear-gradient(to bottom,transparent,#000 14%)}
+.first-badge{margin-top:16px}
+.price-card .amount{margin-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.amount s{font-size:.45em;color:var(--mint);opacity:.6;text-decoration-thickness:2px}
+.amount small{display:inline;margin:0;font-size:18px}
+@media (max-width:860px){.price-wrap{grid-template-columns:minmax(0,1fr)}.price-art{width:min(220px,55vw);justify-self:center;margin-bottom:-40px;position:relative;z-index:1}}
+
+.safe-top,.rev-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin-bottom:36px}
+.safe-top .sec-head,.rev-top .sec-head{margin-bottom:0}
+.safe-art,.rev-art{width:clamp(140px,18vw,220px);height:auto;border-radius:120px 120px 22px 22px;box-shadow:0 20px 50px rgba(26,48,37,.25)}
+.rev-art{transform:rotate(3deg)}.safe-art{transform:rotate(-3deg)}
+@media (max-width:640px){.safe-top,.rev-top{grid-template-columns:minmax(0,1fr)}.safe-art,.rev-art{width:150px;order:-1}}
+
+/* правки 1.12, четвёртый круг: типографика и воздух */
+h2,.h-sec,.sec-head h2,.np-top h2{font-size:clamp(40px,6vw,76px)!important;line-height:1.02!important;letter-spacing:-.015em}
+.sec-head{gap:18px;margin-bottom:clamp(36px,5vw,56px)}
+.sec-head p,.plat-head p,.np-top .big{font-size:clamp(18px,1.6vw,21px);line-height:1.55;max-width:46ch}
+.about-text .big{font-size:clamp(24px,2.6vw,32px)}
+.about-text p:not(.big){max-width:52ch}
+.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:8px}
+.reel figure{margin:0;display:grid;gap:18px;justify-items:center;text-align:center}
+.reel .phone{width:min(260px,100%)}
+.reel figcaption{font-size:16px;line-height:1.45;color:#34433a;max-width:24ch}
+.reel figcaption b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(24px,2.4vw,30px);line-height:1.1;color:var(--pine);margin-bottom:6px}
+.reel .wide{grid-column:1/-1;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;text-align:left;justify-items:start;margin-top:clamp(24px,4vw,48px)}
+.reel .wide .laptop{max-width:680px;width:100%}
+.reel .wide figcaption{max-width:30ch;font-size:18px}
+@media (max-width:820px){.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:12px;margin-inline:-20px;padding-inline:20px}.reel figure{flex:0 0 78%;scroll-snap-align:center}.reel .wide{flex-basis:92%;grid-template-columns:minmax(0,1fr);margin-top:0;text-align:center;justify-items:center}}
+.feat{gap:28px;background:none;padding:0;margin-top:clamp(40px,6vw,72px)}
+.feat div{background:none;border-top:1px solid var(--line);border-radius:0;padding:18px 0 0}
+.reviews .sec-head{margin-bottom:28px}
+.rev{flex:0 0 clamp(250px,24vw,300px);padding:20px 20px 16px;gap:10px}
+.rev blockquote{font-size:15.5px;line-height:1.5}
+.rev blockquote::before{font-size:40px;height:16px}
+.np-top{margin-bottom:0}
+.np-acc{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:clamp(32px,4vw,48px)}
+.np-acc details{background:rgba(221,238,231,.06);border:1px solid rgba(221,238,231,.16);border-radius:20px;padding:2px 20px}
+.np-acc summary{color:var(--ghost);font-family:var(--display);font-weight:400;font-size:21px;line-height:1.2;min-height:76px;align-items:center;padding:14px 0}
+.np-acc summary::after{color:var(--linen)}
+.np-acc details>div{display:grid;gap:10px;padding-bottom:18px;font-size:15.5px}
+.np-acc ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.np-acc p{margin:0;padding:0;color:var(--mint)}
+.np-acc a{color:var(--linen)}
+@media (max-width:860px){.np-acc{grid-template-columns:minmax(0,1fr)}}
+.price{background:var(--berry);position:relative;overflow:hidden}
+.price::before{content:"";position:absolute;inset:0;background:url("img/hero.webp") 70% 40%/cover no-repeat;mix-blend-mode:soft-light;opacity:.5}
+.price-wrap{position:relative;grid-template-columns:minmax(0,1fr)!important}
+.price-card{box-shadow:0 40px 90px rgba(60,10,40,.4)}
+.price-card .amount{font-size:clamp(72px,11vw,140px)}
+.first-badge{background:var(--linen);color:var(--pine-deep)}
+.plat-head{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:24px;align-items:center}
+.plat-art{width:100%;max-width:440px;height:auto;justify-self:end;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);mask-image:radial-gradient(closest-side,#000 78%,transparent 100%)}
+@media (max-width:760px){.plat-head{grid-template-columns:minmax(0,1fr)}.plat-art{max-width:260px;justify-self:center;margin-top:-8px}}
+.amount .cur{margin-left:.03em}
+.amount{font-variant-numeric:normal}
+.play{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--pine);color:var(--mint);border-radius:32px;padding:clamp(26px,4vw,52px);margin:clamp(48px,6vw,80px) 0;position:relative;overflow:hidden}
+.play::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 95% 10%,rgba(187,57,124,.38),transparent 70%);pointer-events:none}
+.play>*{position:relative}
+.play-text{display:grid;gap:16px;justify-items:start}
+.play-badge{background:var(--berry);color:var(--ghost);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:500}
+.play h3{font-size:clamp(34px,4.6vw,56px);color:var(--ghost);line-height:1.02}
+.play-text p{margin:0;max-width:48ch;font-size:17px}
+.play-list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.play-list li{border:1px solid rgba(221,238,231,.28);border-radius:99px;padding:6px 13px;font-size:14px}
+.play-demo{background:var(--ghost);color:var(--ink);border-radius:26px;padding:clamp(22px,3vw,32px);display:grid;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.25);transform:rotate(1.2deg)}
+.play-demo small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--berry);font-weight:500}
+.play-q{font-family:var(--display);font-weight:400;font-size:28px;color:var(--pine);line-height:1.1}
+.play-demo p{margin:0;font-size:17px;line-height:1.5}
+.play-btns{display:flex;gap:10px;flex-wrap:wrap}
+.play-btns button{font:500 16px/1 var(--text);padding:14px 24px;border-radius:99px;border:1.5px solid var(--pine);background:transparent;color:var(--pine);cursor:pointer}
+.play-btns button:hover{background:var(--pine);color:var(--ghost)}
+.play-btns button.ok{background:var(--pine);color:var(--linen);border-color:var(--pine)}
+.play-btns button.no{opacity:.45}
+.play-r{font-size:15.5px!important;color:#2f3b34;border-top:1px solid var(--line);padding-top:12px}
+.play-v{font-family:var(--display);font-size:20px;color:var(--berry)}
+.free-list li:nth-child(even) .free-game{transform:rotate(2deg) translateY(6px)}
+.free-game{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/4;width:100%;background:#1a3025 url("img/hero.webp") 15% 30%/cover;border-radius:14px;padding:12px;color:var(--linen);box-shadow:inset 0 0 0 999px rgba(26,48,37,.55)}
+.free-game i{font:400 64px/1 var(--display);font-style:normal;color:var(--linen)}
+.free{grid-template-columns:minmax(0,1fr)!important;gap:26px}
+.free-text{grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:end}
+.free-text .free-badge,.free-text h3,.free-text p{grid-column:1}
+.free-text .btn{grid-column:2;grid-row:1/4;align-self:end}
+@media (max-width:760px){.free-text{grid-template-columns:minmax(0,1fr)}.free-text .btn{grid-column:1;grid-row:auto}}
+.free-game b{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.1;color:var(--ghost)}
+@media (max-width:860px){.play{grid-template-columns:minmax(0,1fr)}.play-demo{transform:none}}
+.js img[loading=lazy]{opacity:0;transition:opacity .45s ease}
+.js img[loading=lazy].ld{opacity:1}
+.cover img,.free-list img,.pod-strip img,.rev-grid img{background:rgba(37,67,50,.10)}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.webp" alt="" width="40" height="40">Лес рук</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#about">О нас</a>
+      <a href="#platform">Мой лес</a>
+      <a href="#meet">Встречи</a>
+      <a href="#mats">Материалы</a>
+      <a href="#faq">Вопросы</a>
+      <a class="gift-ico" href="gift.html" aria-label="Подарить подписку" title="Подарить подписку"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Zm-1-4h18v4H3V7Zm9 0v14M12 7c-1.5-3-5-3.5-5-1.2C7 7 9 7 12 7Zm0 0c1.5-3 5-3.5 5-1.2C17 7 15 7 12 7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-main" href="#price">Подписаться</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="prog"></span></div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding-block:0">
+    <div class="wrap">
+      <div>
+        <a class="news" href="#platform"><span>Новое</span>Запустили «Мой лес», где весь архив для подписчиц собран в одном месте</a>
+        <h1>Лес рук</h1>
+        <p class="lead">Закрытое сообщество и медиаплатформа на русском языке для женщин и всех, кому близка ВЛВ‑культура</p>
+        <p class="sub">Каждый месяц мы выпускаем статьи, переводы, гайды и подкаст о сексуальности, отношениях, здоровье, истории и политике, а раз в месяц встречаемся онлайн.</p>
+        <div class="ctas">
+          <a class="btn btn-main" href="#platform">Посмотреть, что внутри</a>
+          <a class="btn btn-ghost" href="https://lezruk.online" target="_blank" rel="noopener">Читать бесплатно</a>
+        </div>
+      </div>
+      <img class="hero-mark" src="img/logo.webp" alt="Логотип «Леса рук»: две руки и глаза вокруг названия" width="340" height="340">
+    </div>
+  </section>
+
+  <nav class="tldr" aria-label="Коротко о Лесе">
+    <div class="wrap">
+      <a href="#mats"><b>40+</b>текстов, гайдов и переводов</a>
+      <a href="#mats"><b>25+</b>выпусков подкаста и аудиолекций</a>
+      <a href="#meet"><b>1 раз</b>в месяц встреча сообщества</a>
+      <a href="#platform"><b>Офлайн</b>подкаст без интернета в дороге</a>
+    </div>
+  </nav>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2 class="h-sec">Место, где о нашей жизни говорят откровенно</h2>
+        <div class="about-text">
+          <p class="big">Нам самим долго не хватало подробных и честных текстов на русском языке о жизни женщин, которые любят женщин, с опорой на исследования. Поэтому мы начали делать их сами.</p>
+          <p>Мы пишем статьи, переводим эссе зарубежных авторок, вместе с психологинями и секс-терапевтками собираем гайды и записываем подкаст. С нами проще первой подойти к девушке, которая нравится, понять, дружба у вас или влюблённость, пережить расставание и узнать, как жили женщины до нас. А в сообществе всегда есть с кем это обсудить.</p>
+        </div>
+      </div>
+      <img class="about-art" src="img/w1.webp" alt="Иллюстрация «Леса рук»: женщина с татуировками среди листьев" width="794" height="1000" loading="lazy">
+    </div>
+  </section>
+
+  <section class="platform" id="platform">
+    <div class="wrap">
+      <div class="plat-head"><div class="plat-text">
+        <h2 class="h-sec">Встречайте «Мой лес», наш собственный дом для читательниц</h2>
+        <p>Раньше наши тексты и выпуски жили в постах Telegram и Boosty, и найти нужное было тем ещё квестом. Теперь весь Лес собран на lezruk.online. Читайте и слушайте прямо на сайте, с телефона или компьютера, а Лес запомнит, где вы остановились.</p>
+      </div>
+        <img class="plat-art" src="img/hands-peony.webp" alt="Иллюстрация: две руки раскрывают розовый пион" width="640" height="640" loading="lazy">
+      </div>
+
+      <div class="reel">
+        <figure><div class="phone"><video src="img/demo/read.mp4" poster="img/demo/read.jpg" muted loop playsinline preload="metadata" aria-label="Видео: подборки по настроению и чтение гайда на телефоне"></video></div><figcaption><b>Читать</b>Подборки по настроению и весь архив в кармане</figcaption></figure>
+        <figure><div class="phone"><video src="img/demo/listen.mp4" poster="img/demo/listen.jpg" muted loop playsinline preload="metadata" aria-label="Видео: выпуск подкаста скачивается для прослушивания без интернета"></video></div><figcaption><b>Слушать офлайн</b>Скачайте выпуск и слушайте в метро или самолёте</figcaption></figure>
+        <figure><div class="phone"><video src="img/demo/pochta.mp4" poster="img/demo/pochta.jpg" muted loop playsinline preload="metadata" aria-label="Видео: письмо команде в Лесной почте"></video></div><figcaption><b>Писать нам</b>Лесная почта, можно анонимно</figcaption></figure>
+        <figure class="wide"><div class="laptop"><div class="lid"><video src="img/demo/desk.mp4" poster="img/demo/desk.jpg" muted loop playsinline preload="metadata" aria-label="Видео: чтение на компьютере и ночная тема"></video></div><div class="base"></div></div><figcaption><b>С любого устройства</b>Начали в автобусе, дочитали дома. Есть ночная тема</figcaption></figure>
+      </div>
+
+      <div class="play" id="play">
+        <div class="play-text">
+          <span class="play-badge">Новое в Лесу</span>
+          <h3>Игры про нашу историю</h3>
+          <p>Шесть игр и 72 вопроса о том, как женщины, которые любят женщин, знакомились до смартфонов, издавали самиздат, ходили в бары Нью-Йорка и передавали друг другу книги. В каждом ответе настоящая история из архивов, журналов и интервью, а в конце подборка материалов Леса по теме.</p>
+          <ul class="play-list"><li>Как издавали «Остров»</li><li>Знакомства до смартфонов</li><li>Дамы приглашают дам</li><li>Между строк</li><li>Девяностые и нулевые: где искать своих</li><li>Было или выдумали?</li></ul>
+        </div>
+        <div class="play-demo" aria-live="polite">
+          <small>Попробуйте прямо здесь</small>
+          <b class="play-q">Было или выдумали?</b>
+          <p>В самиздате перепечатали историю пары, которая познакомилась благодаря общей любви к Николаю Лескову.</p>
+          <div class="play-btns"><button type="button" data-a="1">Было</button><button type="button" data-a="0">Выдумали</button></div>
+          <p class="play-r" hidden><span class="play-v"></span> Кристина из Германии и Люба из Тульской области встретились на почве любви к «Очарованному страннику». Статью перепечатал московский журнал «Остров» в 2000 году.</p>
+        </div>
+      </div>
+
+      <div class="feat">
+        <div><b>Бонусы от подруг Леса</b><p>Сейчас это скидка 25% на писательский курс для женщин.</p></div>
+        <div><b>Лес в подарок</b><p>Подарите подписку подруге, партнёрке или близкому человеку. <a href="gift.html">Как подарить</a></p></div>
+        <div><b>Отклики под материалами</b><p>Отметьте, что текст отозвался или помог, и мы поймём, о чём писать дальше.</p></div>
+      </div>
+
+      <div class="free">
+        <div class="free-text">
+          <span class="free-badge">Бесплатно</span>
+          <h3>Тест-драйв Леса</h3>
+          <p>Пять материалов и игра открыты для всех. Почитайте или послушайте, чтобы понять, ваш ли это вайб.</p>
+          <a class="btn btn-pine" href="https://lezruk.online" target="_blank" rel="noopener">Попробовать бесплатно</a>
+        </div>
+        <ul class="free-list">
+          <li><img width="860" height="479" src="img/a_pravila.webp" alt="" loading="lazy"><span>Правила хорошего секса</span></li>
+          <li><img width="688" height="860" src="img/a_postel.webp" alt="" loading="lazy"><span>Постельная смерть: миф или реальность?</span></li>
+          <li><img width="860" height="645" src="img/ryukzak.webp" alt="" loading="lazy"><span>Мой гендерквирный рюкзак</span></li>
+          <li><img width="860" height="484" src="img/a_mezhdu.webp" alt="" loading="lazy"><span>Читай между строк</span></li>
+          <li><img width="520" height="390" src="img/p15.webp" alt="" loading="lazy"><span>Подкаст «Советский и постсоветский опыт»</span></li>
+                  <li><img width="720" height="900" src="img/games/cover-bylo.webp" alt="" loading="lazy"><span>Игра «Было или выдумали?»</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="meet" id="meet">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Каждый месяц встречаемся онлайн</h2>
+        <p>Выбираем одну тему, которая волнует многих, и обсуждаем её вместе. Встречи ведёт профессиональная фасилитаторка. Можно рассказать о своём опыте, задать вопрос или просто послушать. Часто именно здесь понимаешь, что с твоими сомнениями сталкиваются многие.</p>
+      </div>
+      <div class="meet-grid">
+        <article class="next">
+          <img src="img/byvshaya.webp" alt="Афиша встречи «С любовью, твоя бывшая»" width="480" height="640" loading="lazy">
+          <div class="body">
+            <span class="tag">Последняя встреча</span>
+            <h3>С любовью, твоя бывшая</h3>
+            <p class="when">26 ноября, онлайн</p>
+            <p>Говорили о дружбе с бывшими. Как понять, что уже можешь дружить, и каково, если бывшая вашей девушки входит в число её лучших подруг.</p>
+            <a class="btn btn-main" href="#price">Хочу на следующую</a>
+          </div>
+        </article>
+        <div class="past">
+          <h3>О чём мы уже говорили</h3>
+          <div class="past-list">
+            <article class="past-card">
+              <img src="img/poliamoriya.webp" alt="Афиша встречи «Полиамория: да или нет?»" width="480" height="640" loading="lazy">
+              <div class="b"><b>Полиамория: да или нет?</b><span>29 октября</span></div>
+            </article>
+            <article class="past-card">
+              <img src="img/svidaniya.webp" alt="Афиша встречи «Разговор о лесных свиданиях»" width="480" height="640" loading="lazy">
+              <div class="b"><b>Разговор о лесных свиданиях</b><span>24 сентября</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="meet-how">
+        <div><b>Когда</b>По четвергам в 19:00 по Москве, раз в месяц</div>
+        <div><b>Где</b>Онлайн, из любой страны</div>
+        <div><b>Как попасть</b>Анонс и ссылку получают подписчицы в «Моём лесу», Boosty и Telegram</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mats" id="mats">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Что вас ждёт внутри</h2>
+        <p>Весь архив открывается сразу после подписки, а каждый месяц добавляются новые тексты, гайды и выпуск подкаста.</p>
+      </div>
+      <div class="covers" tabindex="0" aria-label="Материалы из архива, листайте вбок">
+        <article class="cover">
+          <img src="img/flirt.webp" alt="Обложка гайда по сапфическому флирту" width="512" height="640" loading="lazy">
+          <div class="b"><span class="kind">Гайд</span><h3>Гайд по сапфическому флирту</h3><p>31 страница реальных примеров, пошаговых советов и личных историй. После него вы сможете подойти к ней первой.</p></div>
+        </article>
+        <article class="cover">
+          <img src="img/a_kuni-c.webp" alt="Обложка: Гайд по кунилингусу" width="480" height="640" loading="lazy">
+          <div class="b"><span class="kind">Гайд</span><h3>Гайд по кунилингусу</h3><p>Анатомия, техники, согласие и барьерная защита.</p></div>
+        </article>
+        <article class="cover">
+          <img src="img/a_strapon.webp" alt="Обложка: Гайд по страпонам" width="480" height="640" loading="lazy">
+          <div class="b"><span class="kind">Гайд</span><h3>Гайд по страпонам</h3><p>Как выбрать модель, оценить качество и пользоваться безопасно.</p></div>
+        </article>
+        <article class="cover">
+          <img src="img/a_solo.webp" alt="Обложка: Прелести и метаморфозы соло-секса" width="480" height="640" loading="lazy">
+          <div class="b"><span class="kind">Эссе</span><h3>Прелести и метаморфозы соло-секса</h3><p>Личная история и разговор о мастурбации.</p></div>
+        </article>
+        <article class="cover">
+          <img src="img/druzhba.webp" alt="Обложка гайда «Как понять, это дружба или романтический коннект»" width="480" height="640" loading="lazy">
+          <div class="b"><span class="kind">Гайд</span><h3>Дружба или романтика</h3><p>Вместе с психотерапевткой Ольгой Романовой. Внутри тест, который поможет понять, влюбились вы или нет.</p></div>
+        </article>
+        <article class="cover">
+          <img src="img/tribady.webp" alt="Обложка перевода «Трибады, пацанки, распутницы»" width="480" height="640" loading="lazy">
+          <div class="b"><span class="kind">Перевод</span><h3>Трибады, пацанки, распутницы</h3><p>Как искусство веками изображало женщин, любящих женщин. Текст Барбары Крид, 25 минут чтения.</p></div>
+        </article>
+        <article class="cover">
+          <img src="img/fantazii-c.webp" alt="Обложка текста «Как поговорить о сексуальных фантазиях»" width="480" height="640" loading="lazy">
+          <div class="b"><span class="kind">Гайд</span><h3>Как поговорить о сексуальных фантазиях</h3><p>Что делать, если страшно предложить новое. Разбираем реальные ситуации с Ольгой Романовой.</p></div>
+        </article>
+        <article class="cover">
+          <img src="img/ryukzak.webp" alt="Обложка перевода «Мой гендерквирный рюкзак»" width="480" height="640" loading="lazy">
+          <div class="b"><span class="kind">Перевод</span><h3>Мой гендерквирный рюкзак</h3><p>Эссе из книги «Небинарные мемуары». Можно собрать свой рюкзак и удивиться, что в нём окажется.</p></div>
+        </article>
+        <article class="cover">
+          <img src="img/abuse.webp" alt="Обложка статьи «Заботливый абьюз»" width="480" height="640" loading="lazy">
+          <div class="b"><span class="kind">Статья</span><h3>Заботливый абьюз</h3><p>Как распознать насилие, когда оно выглядит как забота.</p></div>
+        </article>
+        <article class="cover">
+          <img src="img/a_rasst.webp" alt="" width="480" height="640" loading="lazy">
+          <div class="b"><span class="kind">Гайд</span><h3>Переживаем расставание</h3><p>Опора на время, когда вместе с партнёркой теряешь и безопасное пространство. На основе практик психологов, работающих с квир-людьми, и опыта женщин из сообщества.</p></div>
+        </article>
+        <article class="cover">
+          <img src="img/a_dating.webp" alt="" width="480" height="640" loading="lazy">
+          <div class="b"><span class="kind">Перевод</span><h3>Are We Dating? «Мы встречаемся?»</h3><p>Об отношениях между женщинами, которые трудно назвать любовными, хотя они очень близкие. Дружба, любовь или семья?</p></div>
+        </article>
+        <article class="cover">
+          <img src="img/a_mask.webp" alt="Обложка: Маск или фем?" width="480" height="640" loading="lazy">
+          <div class="b"><span class="kind">Статья</span><h3>Маск или фем?</h3><p>О стереотипах, касающихся феминности и маскулинности.</p></div>
+        </article>
+        <article class="cover">
+          <img src="img/a_volosy.webp" alt="Обложка: Волосы на теле" width="480" height="640" loading="lazy">
+          <div class="b"><span class="kind">Эссе</span><h3>Волосы на теле</h3><p>Аури о волосах на теле, своих и чужих.</p></div>
+        </article>
+        <article class="cover">
+          <img src="img/a_zapomn.webp" alt="Обложка: Самый запоминающийся секс" width="480" height="640" loading="lazy">
+          <div class="b"><span class="kind">Истории</span><h3>Самый запоминающийся секс</h3><p>Анонимные истории женщин о своём самом-самом сексе.</p></div>
+        </article>
+      </div>
+
+
+      <div class="pod">
+        <div class="pod-body">
+          <h3>Подкаст и аудиолекции, уже 25+ выпусков</h3>
+          <p>О флирте, свиданиях, полиамории, родительстве, феминности и маскулинности, а ещё разговоры с Ольгертой Харитоновой о советском и постсоветском опыте. И аудиолекции Тани Калининой, например «Квир-женщины в истории России».</p>
+        </div>
+        <div class="pod-strip" aria-label="Обложки выпусков подкаста"><img width="416" height="520" src="img/p1.webp" alt="" loading="lazy"><img width="860" height="645" src="img/p2.webp" alt="" loading="lazy"><img width="860" height="645" src="img/p3.webp" alt="" loading="lazy"><img width="860" height="645" src="img/p4.webp" alt="" loading="lazy"><img width="860" height="645" src="img/p5.webp" alt="" loading="lazy"><img width="398" height="520" src="img/p6.webp" alt="" loading="lazy"><img width="520" height="390" src="img/p7.webp" alt="" loading="lazy"><img width="520" height="390" src="img/p8.webp" alt="" loading="lazy"><img width="520" height="390" src="img/p9.webp" alt="" loading="lazy"><img width="520" height="390" src="img/p10.webp" alt="" loading="lazy"><img width="520" height="390" src="img/p11.webp" alt="" loading="lazy"><img width="860" height="645" src="img/p12.webp" alt="" loading="lazy"><img width="520" height="390" src="img/p13.webp" alt="" loading="lazy"><img width="520" height="390" src="img/p14.webp" alt="" loading="lazy"><img width="520" height="390" src="img/p15.webp" alt="" loading="lazy"></div>
+      </div>
+        </div>
+  </section>
+
+  <!-- ЗАГЛУШКА: все отзывы ниже придуманы для макета. До публикации заменить настоящими отзывами участниц и убрать плашку .draft-note -->
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Что говорят читательницы</h2>
+        <span class="draft-note">Черновик. Отзывы-примеры, перед публикацией заменить настоящими</span>
+      </div>
+      <div class="rev-grid" tabindex="0" aria-label="Отзывы, листайте вбок">
+        <figure class="rev"><blockquote>Подписалась ради одного гайда по флирту, а осталась ради всего остального. На полке «Моё» у меня теперь штук двенадцать текстов на потом, и это мой самый честный список дел.</blockquote><figcaption><b>Лиза</b>, в Лесу с весны</figcaption></figure>
+        <figure class="rev"><blockquote>Пришла на встречу про бывших и полтора часа просто слушала. Ушла с ощущением, что меня обняли человек сорок, причём никто даже не узнал моего настоящего имени. Лучшая тусовка для интровертки, честно.</blockquote><figcaption><b>Даша</b>, ходит на встречи</figcaption></figure>
+        <figure class="rev"><blockquote>Слушаю подкаст в метро, скачала выпуски заранее и теперь не завишу от связи в тоннеле. Соседка по вагону, кажется, видела, как я давлю смешок в шарф. Простите, Таня с гостьей опять выдали.</blockquote><figcaption><b>Ника</b>, слушает по дороге на работу</figcaption></figure>
+        <figure class="rev"><blockquote>Мы с девушкой съехались через месяц, классика жанра, грузовик был заказан ещё на втором свидании. Теперь читаем вдвоём текст про эмоциональное слияние и спорим до двух ночи, кто из нас тут главная слипашка.</blockquote><figcaption><b>Аня и Соня</b>, читают вдвоём</figcaption></figure>
+        <figure class="rev"><blockquote>Гайд по кунилингусу надо выдавать вместе с первым поцелуем. Моя девушка спросила, где я этому научилась, я загадочно промолчала. Ну вот, теперь знает.</blockquote><figcaption><b>Маша</b>, подписчица с лета</figcaption></figure>
+        <figure class="rev"><blockquote>Я би, и обычно в таких местах чувствую себя туристкой с неправильным паспортом. Тут никто не спрашивает, определилась ли я уже. «Корни бифобии» прочитала два раза и перестала оправдываться даже перед собой.</blockquote><figcaption><b>Кира</b>, в Лесу полгода</figcaption></figure>
+        <figure class="rev"><blockquote>Карточки для свиданий спасли наше первое свидание, когда мы обе зависли и полезли в телефоны. Вытянули вопрос наугад, и через пять минут уже выясняли, кто кого первой лайкнул.</blockquote><figcaption><b>Женя</b>, подписчица с осени</figcaption></figure>
+        <figure class="rev"><blockquote>Мне 41, и я думала, что весь этот вайб для зумерок. Оказалось, тут полно моих ровесниц, а на встрече про полиаморию самой спокойной в комнате была именно я. Возраст, опыт, всё такое.</blockquote><figcaption><b>Ольга</b>, в Лесу с первой встречи</figcaption></figure>
+        <figure class="rev"><blockquote>Написала в Лесную почту вопрос, который боялась задать даже подругам. Анонимно, без имени и аватарки. Стало легче уже от того, что кто-то его прочитал.</blockquote><figcaption><b>Подписчица</b>, пожелала остаться анонимной</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <!-- /ЗАГЛУШКА -->
+
+  <section class="ny" id="newyear">
+    <div class="wrap ny-grid">
+      <div class="ny-text">
+        <h2>Скоро Новый год. Подписка на Лес в подарок</h2>
+        <p>Подарите подруге, партнёрке или близкому человеку тексты, подкаст и встречи сообщества. Красивый способ сказать «ты не одна».</p>
+        <a class="btn btn-main" href="gift.html"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Zm-1-4h18v4H3V7Zm9 0v14M12 7c-1.5-3-5-3.5-5-1.2C7 7 9 7 12 7Zm0 0c1.5-3 5-3.5 5-1.2C17 7 15 7 12 7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Подарить подписку</a>
+      </div>
+      <div class="ny-art" aria-hidden="true">
+        <img src="img/p6.webp" alt="" width="398" height="520" loading="lazy">
+        <i class="st s1">✦</i><i class="st s2">✧</i><i class="st s3">✦</i><i class="st s4">✧</i>
+      </div>
+    </div>
+  </section>
+
+  <section class="nonprofit" id="why">
+    <div class="wrap">
+      <div class="np-top">
+        <div>
+          <h2>«Лес рук» это некоммерческая инициатива</h2>
+          <p class="big">Да, подписка платная. Но прибыль никогда не была нашей целью. Деньги от подписки идут на то, чтобы Лес рос и оставался безопасным местом.</p>
+          
+        </div>
+        <img class="np-art" src="img/w3.webp" alt="" width="800" height="1000" loading="lazy">
+      </div>
+      <div class="np-acc">
+        <details><summary>На что идут деньги</summary><div><ul>
+            <li>инфраструктура для встреч и безопасного хранения данных</li>
+            <li>оплата труда тех, кто следит за безопасностью сообщества</li>
+            <li>психологические консультации и другие проекты для сообщества</li>
+          </ul>
+          <p>Сейчас большая часть команды работает бесплатно или за минимальные гонорары.</p></div></details>
+        <details><summary>Почему подписка, а не донаты</summary><div><p>У нас нет богатых доноров, зато есть знания, опыт и подруги, которые готовы делиться своими талантами. Вместе мы делаем тексты, подкасты, гайды и лекции и открываем их вам в обмен на пожертвование.</p>
+<p>В некоммерческом секторе сейчас кризис. Помогающие проекты закрываются, а из-за репрессивных законов многие не могут открыто собирать пожертвования. Людям проще жертвовать туда, где от суммы напрямую зависит чья-то жизнь, и это понятно. Поэтому мы предлагаем обмен. Вы поддерживаете сообщество и получаете что-то важное для себя.</p></div></details>
+        <details><summary>Как помочь не только деньгами</summary><div><p>Если вы пишете, рисуете или ведёте блог, можно написать для Леса текст или гайд, поучаствовать в выпуске подкаста, рассказать о нас или нарисовать иллюстрации. Гонорары мы пока платить не можем, это бесплатная помощь сообществу.</p>
+          <p>Напишите нам на <a href="mailto:hello@lezruk.com">hello@lezruk.com</a></p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="price" id="price">
+    <div class="wrap price-wrap">
+      
+      <div class="price-card">
+        <div>
+          <h2>Подписка на «Лес рук»</h2>
+          <span class="first-badge">Первый месяц в Telegram</span>
+          <p class="amount"><s>10<span class="cur">€</span></s> <span class="now">7<span class="cur">€</span></span><small>около 700 ₽</small></p>
+          <p class="then">Дальше 10 € или 1000 ₽ в месяц. Можно оплатить сразу 3 месяца за 27 € (около 2700 ₽) или полгода за 51 € (около 5100 ₽).</p>
+          <ul>
+            <li>70+ материалов в «Моём лесу»</li>
+            <li>новые тексты, гайды и подкаст каждый месяц</li>
+            <li>встречи сообщества онлайн</li>
+            <li>бонусы от подруг Леса</li>
+          </ul>
+          <p class="why">Ваша подписка помогает нам сохранять сообщество и делать доступной культуру, которую пытаются вычеркнуть.</p>
+        </div>
+        <div class="pay">
+          <a class="btn btn-main" href="https://telegram.me/tribute/app?startapp=sqZc" target="_blank" rel="noopener">Подписаться в Telegram</a>
+          <a class="btn btn-ghost" href="https://boosty.to/lezruk" target="_blank" rel="noopener">Подписаться на Boosty</a>
+          <a class="btn btn-gift" href="gift.html"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Zm-1-4h18v4H3V7Zm9 0v14M12 7c-1.5-3-5-3.5-5-1.2C7 7 9 7 12 7Zm0 0c1.5-3 5-3.5 5-1.2C17 7 15 7 12 7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Подарить подписку</a>
+          <p class="fine">Оплата российской и зарубежной картой. Отменить подписку можно в любой момент, доступ сохранится до конца оплаченного периода.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div class="sec-head"><h2>Вопросы и ответы</h2></div>
+      <div class="faq-list">
+        <details><summary>Что такое «Мой лес»?</summary><p>Наша платформа для подписчиц на <a href="https://lezruk.online" target="_blank" rel="noopener">lezruk.online</a>. Там весь архив «Леса рук», плеер для подкаста, полка «Моё», подборки по настроению и Лесная почта. Открывается в любом браузере, ставить ничего не нужно.</p></details>
+        <details><summary>Я подписана на Boosty. Мне тоже можно в «Мой лес»?</summary><p>Да. Привяжите свой Telegram в профиле Boosty и вступите в группу подписчиц, приглашение придёт от бота Boosty. После этого войдите на lezruk.online через Telegram. Если не получается, напишите нам на <a href="mailto:hello@lezruk.com">hello@lezruk.com</a>.</p></details>
+        <details><summary>Безопасно ли оформлять подписку?</summary><p>Мы не знаем случаев, когда кого-то привлекали за покупку подписки на контент. Мы не нарушаем законов и не используем запрещённой символики, ни у кого из организаторок нет никаких статусов в РФ. Если всё же волнуетесь, заведите отдельный Telegram-аккаунт на виртуальный номер, не связанный с основным профилем, и платите анонимными способами, например подарочными картами или через международные платёжные сервисы.</p></details>
+        <details><summary>У меня мало времени. Стоит ли подписываться?</summary><p>Читать всё подряд не нужно. Архив остаётся с вами, отложенное ждёт на полке «Моё», а подкаст удобно слушать в дороге.</p></details>
+        <details><summary>Нужно ли что-то рассказывать на встрече?</summary><p>Только если захотите. Многие приходят послушать, и это тоже участие.</p></details>
+        <details><summary>Как отменить подписку?</summary><p>В настройках подписки в Telegram или на Boosty. Доступ сохранится до конца оплаченного периода.</p></details>
+        <details><summary>Как предложить тему или написать нам?</summary><p>Подписчицам удобнее всего через Лесную почту в «Моём лесу», можно анонимно. А ещё нам можно написать в Instagram <a href="https://www.instagram.com/lezruk" target="_blank" rel="noopener">@lezruk</a> или на почту <a href="mailto:hello@lezruk.com">hello@lezruk.com</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="final-text">
+      <h2>Лес крепче топоров</h2>
+      <p>Если вы знаете этот лес, если чувствуете его силу, присоединяйтесь. Вместе нас больше, чем кажется.</p>
+      <div class="ctas">
+        <a class="btn btn-main" href="#price">Подписаться</a>
+        <a class="btn btn-ghost" href="manifest.html">Прочитать манифест</a>
+      </div>
+      </div>
+      <img class="final-art" src="img/w2.webp" alt="Иллюстрация «Леса рук»: женщина на стуле среди листьев" width="800" height="1000" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Лес рук, 2026 · <a href="mailto:hello@lezruk.com">hello@lezruk.com</a></span>
+    <span><a href="https://lezruk.online" target="_blank" rel="noopener">Войти в «Мой лес»</a> · <a href="gift.html">Подарить подписку</a> · <a href="https://www.instagram.com/lezruk" target="_blank" rel="noopener">Instagram</a> · <a href="manifest.html">Манифест</a></span>
+  </div>
+</footer>
+<script>
+{
+const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vids=[...document.querySelectorAll('.reel video')];
+if(still||!('IntersectionObserver' in window)){vids.forEach(v=>{v.controls=true;});}
+else{const io=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';const p=v.play();if(p&&p.catch)p.catch(()=>{v.controls=true;});}else v.pause();});},{threshold:.4});vids.forEach(v=>io.observe(v));}
+const bar=document.getElementById('prog');
+if(bar){const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';};addEventListener('scroll',upd,{passive:true});upd();}
+}
+</script>
+<script>(function(){var d=document.querySelector('.play-demo');if(!d)return;d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var right=b.dataset.a==='1';d.querySelectorAll('.play-btns button').forEach(function(x){x.disabled=true;x.classList.add(x.dataset.a==='1'?'ok':'no')});var r=d.querySelector('.play-r');r.querySelector('.play-v').textContent=right?'Верно, было!':'А вот и было!';r.hidden=false;});})();</script>
+<script>(function(){function on(i){i.classList.add('ld')}document.querySelectorAll('img[loading=lazy]').forEach(function(i){if(i.complete&&i.naturalWidth)on(i);else{i.addEventListener('load',function(){on(i)});i.addEventListener('error',function(){on(i)})}});setTimeout(function(){document.querySelectorAll('img[loading=lazy]').forEach(on)},8000)})();</script>
+</body>
+</html>
