@@ -511,7 +511,7 @@ img{height:auto}
 .nybar-go{color:var(--linen);font-weight:500;white-space:nowrap}
 .nybar:hover .nybar-go{text-decoration:underline}
 @media (max-width:760px){.nybar{font-size:14px;padding:10px 16px;gap:6px 10px}.nybar-st{display:none}.nybar-who{display:none}}
-.phone video,.wide video,.reel video{background:#1a3025}
+.phone video,.wide video,.reel video,img.cast{background:#1a3025}
 p,li,figcaption{text-wrap:pretty}
 h1,h2,h3{text-wrap:balance}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:clamp(36px,5vw,56px)}
@@ -609,10 +609,10 @@ h1,h2,h3{text-wrap:balance}
       </div>
 
       <div class="reel">
-        <figure><div class="phone"><video src="img/demo/read.mp4" poster="img/demo/read.jpg" muted loop playsinline preload="metadata" aria-label="Видео: подборки по настроению и чтение гайда на телефоне"></video></div><figcaption><b>Читать</b>Подборки по настроению и весь архив в кармане</figcaption></figure>
-        <figure><div class="phone"><video src="img/demo/listen.mp4" poster="img/demo/listen.jpg" muted loop playsinline preload="metadata" aria-label="Видео: выпуск подкаста скачивается для прослушивания без интернета"></video></div><figcaption><b>Слушать офлайн</b>Скачайте выпуск и слушайте в метро или самолёте</figcaption></figure>
-        <figure><div class="phone"><video src="img/demo/pochta.mp4" poster="img/demo/pochta.jpg" muted loop playsinline preload="metadata" aria-label="Видео: письмо команде в Лесной почте"></video></div><figcaption><b>Писать нам</b>Лесная почта, можно анонимно</figcaption></figure>
-        <figure class="wide"><div class="laptop"><div class="lid"><video src="img/demo/desk.mp4" poster="img/demo/desk.jpg" muted loop playsinline preload="metadata" aria-label="Видео: чтение на компьютере и ночная тема"></video></div><div class="base"></div></div><figcaption><b>С любого устройства</b>Начали в автобусе, дочитали дома. Есть ночная тема</figcaption></figure>
+        <figure><div class="phone"><img class="cast" src="img/demo/read.webp" alt="Подборки по настроению и чтение гайда на телефоне" width="390" height="760" loading="lazy" decoding="async"></div><figcaption><b>Читать</b>Подборки по настроению и весь архив в кармане</figcaption></figure>
+        <figure><div class="phone"><img class="cast" src="img/demo/listen.webp" alt="Выпуск подкаста скачивается для прослушивания без интернета" width="390" height="760" loading="lazy" decoding="async"></div><figcaption><b>Слушать офлайн</b>Скачайте выпуск и слушайте в метро или самолёте</figcaption></figure>
+        <figure><div class="phone"><img class="cast" src="img/demo/pochta.webp" alt="Письмо команде в Лесной почте" width="390" height="760" loading="lazy" decoding="async"></div><figcaption><b>Писать нам</b>Лесная почта, можно анонимно</figcaption></figure>
+        <figure class="wide"><div class="laptop"><div class="lid"><img class="cast" src="img/demo/desk.webp" alt="Чтение на компьютере и ночная тема" width="960" height="600" loading="lazy" decoding="async"></div><div class="base"></div></div><figcaption><b>С любого устройства</b>Начали в автобусе, дочитали дома. Есть ночная тема</figcaption></figure>
       </div>
 
       <div class="play" id="play">
@@ -901,10 +901,6 @@ h1,h2,h3{text-wrap:balance}
 </footer>
 <script>
 {
-const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const vids=[...document.querySelectorAll('.reel video')];
-if(still||!('IntersectionObserver' in window)){vids.forEach(v=>{v.controls=true;});}
-else{const io=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';const p=v.play();if(p&&p.catch)p.catch(()=>{v.controls=true;});}else v.pause();});},{threshold:.4});vids.forEach(v=>io.observe(v));}
 const bar=document.getElementById('prog');
 if(bar){const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';};addEventListener('scroll',upd,{passive:true});upd();}
 }
