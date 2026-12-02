@@ -495,8 +495,6 @@ h2,.h-sec,.sec-head h2,.np-top h2{font-size:clamp(40px,6vw,76px)!important;line-
 @media (max-width:760px){.free-text{grid-template-columns:minmax(0,1fr)}.free-text .btn{grid-column:1;grid-row:auto}}
 .free-game b{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.1;color:var(--ghost)}
 @media (max-width:860px){.play{grid-template-columns:minmax(0,1fr)}.play-demo{transform:none}}
-.js img[loading=lazy]{opacity:0;transition:opacity .45s ease}
-.js img[loading=lazy].ld{opacity:1}
 .cover img,.free-list img,.pod-strip img,.rev-grid img{background:rgba(37,67,50,.10)}
 .ft-ig{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
 .play-demo .play-src{display:block;margin-top:8px;font-size:12.5px;color:#5b6a60;text-transform:none;letter-spacing:0;font-weight:400}
@@ -513,8 +511,8 @@ img{height:auto}
 .nybar-go{color:var(--linen);font-weight:500;white-space:nowrap}
 .nybar:hover .nybar-go{text-decoration:underline}
 @media (max-width:760px){.nybar{font-size:14px;padding:10px 16px;gap:6px 10px}.nybar-st{display:none}.nybar-who{display:none}}
+.phone video,.wide video,.reel video{background:#1a3025}
 </style>
-<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <header class="top">
@@ -866,6 +864,6 @@ if(bar){const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight
 }
 </script>
 <script>(function(){var d=document.querySelector('.play-demo');if(!d)return;d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var right=b.dataset.a==='1';d.querySelectorAll('.play-btns button').forEach(function(x){x.disabled=true;x.classList.add(x.dataset.a==='1'?'ok':'no')});var r=d.querySelector('.play-r');r.querySelector('.play-v').textContent=right?'Верно, было!':'А вот и было!';r.hidden=false;});})();</script>
-<script>(function(){function on(i){i.classList.add('ld')}document.querySelectorAll('img[loading=lazy]').forEach(function(i){if(i.complete&&i.naturalWidth)on(i);else{i.addEventListener('load',function(){on(i)});i.addEventListener('error',function(){on(i)})}});setTimeout(function(){document.querySelectorAll('img[loading=lazy]').forEach(on)},8000)})();</script>
+<script>(function(){function warm(){document.querySelectorAll('img[loading=lazy]').forEach(function(i){i.loading='eager'});document.querySelectorAll('video').forEach(function(v){if(v.preload!=='auto'){v.preload='auto';if(v.readyState===0)v.load()}})}if(document.readyState==='complete')setTimeout(warm,200);else addEventListener('load',function(){setTimeout(warm,200)})})();</script>
 </body>
 </html>
