@@ -590,6 +590,16 @@ h1,h2,h3{text-wrap:balance}
 .nav{gap:28px}.nav a.gift-l{display:inline-flex;align-items:center;gap:7px;color:var(--linen);opacity:1}
 .nav-sep{width:1px;height:22px;background:rgba(221,238,231,.25);margin:0 -6px}
 @media (max-width:760px){.nav-sep{display:none}header .nav a.gift-l{display:inline-flex}header .nav a.gift-l{font-size:0;gap:0;width:36px;height:36px;justify-content:center;border:1.5px solid rgba(235,236,122,.55);border-radius:50%}header .nav a.gift-l svg{width:19px;height:19px;transform:translateY(-1px)}}
+.mrows{width:100vw;margin-left:calc(50% - 50vw);display:grid;gap:22px;margin-bottom:56px;overflow:hidden}
+.mrow{overflow:hidden;padding-block:6px}
+.mtrack{display:flex;gap:18px;width:max-content;animation:mgo 90s linear infinite}
+.mrow.r .mtrack{animation-direction:reverse;animation-duration:100s}
+.mrow:hover .mtrack{animation-play-state:paused}
+@keyframes mgo{to{transform:translateX(calc(-50% - 9px))}}
+.mrows .cover{width:clamp(200px,19vw,250px);flex:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.mrows .cover:hover{transform:translateY(-6px)}
+.mrows .cover p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.mtrack{animation:none}.mrow{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -752,65 +762,91 @@ h1,h2,h3{text-wrap:balance}
         <h2>Что вас ждёт внутри</h2>
         <p>В «Моём лесу» уже <b class="mats-n">70+ материалов</b>: гайды, статьи, переводы, проза, подкаст и аудиолекции. Здесь только часть. Весь архив открывается сразу после подписки, а каждый месяц добавляются новые тексты, гайды и выпуск подкаста.</p>
       </div>
-      <div class="covers" tabindex="0" aria-label="Материалы из архива, листайте вбок">
-        <article class="cover">
-          <img src="img/flirt.webp" alt="Обложка гайда по сапфическому флирту" width="512" height="640" loading="lazy">
+      <div class="mrows" aria-label="Материалы из архива"><div class="mrow l"><div class="mtrack"><article class="cover">
+          <img src="img/flirt.webp" alt="Обложка гайда по сапфическому флирту" width="512" height="640">
           <div class="b"><span class="kind">Гайд</span><h3>Гайд по сапфическому флирту</h3><p>31 страница реальных примеров, пошаговых советов и личных историй. После него вы сможете подойти к ней первой.</p></div>
-        </article>
-        <article class="cover">
-          <img src="img/a_kuni-c.webp" alt="Обложка: Гайд по кунилингусу" width="480" height="640" loading="lazy">
+        </article><article class="cover">
+          <img src="img/a_kuni-c.webp" alt="Обложка: Гайд по кунилингусу" width="480" height="640">
           <div class="b"><span class="kind">Гайд</span><h3>Гайд по кунилингусу</h3><p>Анатомия, техники, согласие и барьерная защита.</p></div>
-        </article>
-        <article class="cover">
-          <img src="img/a_strapon.webp" alt="Обложка: Гайд по страпонам" width="480" height="640" loading="lazy">
+        </article><article class="cover">
+          <img src="img/a_strapon.webp" alt="Обложка: Гайд по страпонам" width="480" height="640">
           <div class="b"><span class="kind">Гайд</span><h3>Гайд по страпонам</h3><p>Как выбрать модель, оценить качество и пользоваться безопасно.</p></div>
-        </article>
-        <article class="cover">
-          <img src="img/a_solo.webp" alt="Обложка: Прелести и метаморфозы соло-секса" width="480" height="640" loading="lazy">
+        </article><article class="cover">
+          <img src="img/a_solo.webp" alt="Обложка: Прелести и метаморфозы соло-секса" width="480" height="640">
           <div class="b"><span class="kind">Эссе</span><h3>Прелести и метаморфозы соло-секса</h3><p>Личная история и разговор о мастурбации.</p></div>
-        </article>
-        <article class="cover">
-          <img src="img/druzhba.webp" alt="Обложка гайда «Как понять, это дружба или романтический коннект»" width="480" height="640" loading="lazy">
+        </article><article class="cover">
+          <img src="img/druzhba.webp" alt="Обложка гайда «Как понять, это дружба или романтический коннект»" width="480" height="640">
           <div class="b"><span class="kind">Гайд</span><h3>Дружба или романтика</h3><p>Вместе с психотерапевткой Ольгой Романовой. Внутри тест, который поможет понять, влюбились вы или нет.</p></div>
-        </article>
-        <article class="cover">
-          <img src="img/tribady.webp" alt="Обложка перевода «Трибады, пацанки, распутницы»" width="480" height="640" loading="lazy">
+        </article><article class="cover">
+          <img src="img/tribady.webp" alt="Обложка перевода «Трибады, пацанки, распутницы»" width="480" height="640">
           <div class="b"><span class="kind">Перевод</span><h3>Трибады, пацанки, распутницы</h3><p>Как искусство веками изображало женщин, любящих женщин. Текст Барбары Крид, 25 минут чтения.</p></div>
-        </article>
-        <article class="cover">
-          <img src="img/fantazii-c.webp" alt="Обложка текста «Как поговорить о сексуальных фантазиях»" width="480" height="640" loading="lazy">
+        </article><article class="cover">
+          <img src="img/fantazii-c.webp" alt="Обложка текста «Как поговорить о сексуальных фантазиях»" width="480" height="640">
           <div class="b"><span class="kind">Гайд</span><h3>Как поговорить о сексуальных фантазиях</h3><p>Что делать, если страшно предложить новое. Разбираем реальные ситуации с Ольгой Романовой.</p></div>
-        </article>
-        <article class="cover">
-          <img src="img/ryukzak.webp" alt="Обложка перевода «Мой гендерквирный рюкзак»" width="480" height="640" loading="lazy">
+        </article><article class="cover" aria-hidden="true">
+          <img src="img/flirt.webp" alt="Обложка гайда по сапфическому флирту" width="512" height="640">
+          <div class="b"><span class="kind">Гайд</span><h3>Гайд по сапфическому флирту</h3><p>31 страница реальных примеров, пошаговых советов и личных историй. После него вы сможете подойти к ней первой.</p></div>
+        </article><article class="cover" aria-hidden="true">
+          <img src="img/a_kuni-c.webp" alt="Обложка: Гайд по кунилингусу" width="480" height="640">
+          <div class="b"><span class="kind">Гайд</span><h3>Гайд по кунилингусу</h3><p>Анатомия, техники, согласие и барьерная защита.</p></div>
+        </article><article class="cover" aria-hidden="true">
+          <img src="img/a_strapon.webp" alt="Обложка: Гайд по страпонам" width="480" height="640">
+          <div class="b"><span class="kind">Гайд</span><h3>Гайд по страпонам</h3><p>Как выбрать модель, оценить качество и пользоваться безопасно.</p></div>
+        </article><article class="cover" aria-hidden="true">
+          <img src="img/a_solo.webp" alt="Обложка: Прелести и метаморфозы соло-секса" width="480" height="640">
+          <div class="b"><span class="kind">Эссе</span><h3>Прелести и метаморфозы соло-секса</h3><p>Личная история и разговор о мастурбации.</p></div>
+        </article><article class="cover" aria-hidden="true">
+          <img src="img/druzhba.webp" alt="Обложка гайда «Как понять, это дружба или романтический коннект»" width="480" height="640">
+          <div class="b"><span class="kind">Гайд</span><h3>Дружба или романтика</h3><p>Вместе с психотерапевткой Ольгой Романовой. Внутри тест, который поможет понять, влюбились вы или нет.</p></div>
+        </article><article class="cover" aria-hidden="true">
+          <img src="img/tribady.webp" alt="Обложка перевода «Трибады, пацанки, распутницы»" width="480" height="640">
+          <div class="b"><span class="kind">Перевод</span><h3>Трибады, пацанки, распутницы</h3><p>Как искусство веками изображало женщин, любящих женщин. Текст Барбары Крид, 25 минут чтения.</p></div>
+        </article><article class="cover" aria-hidden="true">
+          <img src="img/fantazii-c.webp" alt="Обложка текста «Как поговорить о сексуальных фантазиях»" width="480" height="640">
+          <div class="b"><span class="kind">Гайд</span><h3>Как поговорить о сексуальных фантазиях</h3><p>Что делать, если страшно предложить новое. Разбираем реальные ситуации с Ольгой Романовой.</p></div>
+        </article></div></div><div class="mrow r"><div class="mtrack"><article class="cover">
+          <img src="img/ryukzak.webp" alt="Обложка перевода «Мой гендерквирный рюкзак»" width="480" height="640">
           <div class="b"><span class="kind">Перевод</span><h3>Мой гендерквирный рюкзак</h3><p>Эссе из книги «Небинарные мемуары». Можно собрать свой рюкзак и удивиться, что в нём окажется.</p></div>
-        </article>
-        <article class="cover">
-          <img src="img/abuse.webp" alt="Обложка статьи «Заботливый абьюз»" width="480" height="640" loading="lazy">
+        </article><article class="cover">
+          <img src="img/abuse.webp" alt="Обложка статьи «Заботливый абьюз»" width="480" height="640">
           <div class="b"><span class="kind">Статья</span><h3>Заботливый абьюз</h3><p>Как распознать насилие, когда оно выглядит как забота.</p></div>
-        </article>
-        <article class="cover">
-          <img src="img/a_rasst.webp" alt="" width="480" height="640" loading="lazy">
+        </article><article class="cover">
+          <img src="img/a_rasst.webp" alt="" width="480" height="640">
           <div class="b"><span class="kind">Гайд</span><h3>Переживаем расставание</h3><p>Опора на время, когда вместе с партнёркой теряешь и безопасное пространство. На основе практик психологов, работающих с квир-людьми, и опыта женщин из сообщества.</p></div>
-        </article>
-        <article class="cover">
-          <img src="img/a_dating.webp" alt="" width="480" height="640" loading="lazy">
+        </article><article class="cover">
+          <img src="img/a_dating.webp" alt="" width="480" height="640">
           <div class="b"><span class="kind">Перевод</span><h3>Are We Dating? «Мы встречаемся?»</h3><p>Об отношениях между женщинами, которые трудно назвать любовными, хотя они очень близкие. Дружба, любовь или семья?</p></div>
-        </article>
-        <article class="cover">
-          <img src="img/a_mask.webp" alt="Обложка: Маск или фем?" width="480" height="640" loading="lazy">
+        </article><article class="cover">
+          <img src="img/a_mask.webp" alt="Обложка: Маск или фем?" width="480" height="640">
           <div class="b"><span class="kind">Статья</span><h3>Маск или фем?</h3><p>О стереотипах, касающихся феминности и маскулинности.</p></div>
-        </article>
-        <article class="cover">
-          <img src="img/a_volosy.webp" alt="Обложка: Волосы на теле" width="480" height="640" loading="lazy">
+        </article><article class="cover">
+          <img src="img/a_volosy.webp" alt="Обложка: Волосы на теле" width="480" height="640">
           <div class="b"><span class="kind">Эссе</span><h3>Волосы на теле</h3><p>Аури о волосах на теле, своих и чужих.</p></div>
-        </article>
-        <article class="cover">
-          <img src="img/a_zapomn.webp" alt="Обложка: Самый запоминающийся секс" width="480" height="640" loading="lazy">
+        </article><article class="cover">
+          <img src="img/a_zapomn.webp" alt="Обложка: Самый запоминающийся секс" width="480" height="640">
           <div class="b"><span class="kind">Истории</span><h3>Самый запоминающийся секс</h3><p>Анонимные истории женщин о своём самом-самом сексе.</p></div>
-        </article>
-        <a class="cover cover-more" href="#price"><b>+56</b><span>материалов ждут в «Моём лесу»</span><em>Подписаться →</em></a>
-      </div>
+        </article><article class="cover" aria-hidden="true">
+          <img src="img/ryukzak.webp" alt="Обложка перевода «Мой гендерквирный рюкзак»" width="480" height="640">
+          <div class="b"><span class="kind">Перевод</span><h3>Мой гендерквирный рюкзак</h3><p>Эссе из книги «Небинарные мемуары». Можно собрать свой рюкзак и удивиться, что в нём окажется.</p></div>
+        </article><article class="cover" aria-hidden="true">
+          <img src="img/abuse.webp" alt="Обложка статьи «Заботливый абьюз»" width="480" height="640">
+          <div class="b"><span class="kind">Статья</span><h3>Заботливый абьюз</h3><p>Как распознать насилие, когда оно выглядит как забота.</p></div>
+        </article><article class="cover" aria-hidden="true">
+          <img src="img/a_rasst.webp" alt="" width="480" height="640">
+          <div class="b"><span class="kind">Гайд</span><h3>Переживаем расставание</h3><p>Опора на время, когда вместе с партнёркой теряешь и безопасное пространство. На основе практик психологов, работающих с квир-людьми, и опыта женщин из сообщества.</p></div>
+        </article><article class="cover" aria-hidden="true">
+          <img src="img/a_dating.webp" alt="" width="480" height="640">
+          <div class="b"><span class="kind">Перевод</span><h3>Are We Dating? «Мы встречаемся?»</h3><p>Об отношениях между женщинами, которые трудно назвать любовными, хотя они очень близкие. Дружба, любовь или семья?</p></div>
+        </article><article class="cover" aria-hidden="true">
+          <img src="img/a_mask.webp" alt="Обложка: Маск или фем?" width="480" height="640">
+          <div class="b"><span class="kind">Статья</span><h3>Маск или фем?</h3><p>О стереотипах, касающихся феминности и маскулинности.</p></div>
+        </article><article class="cover" aria-hidden="true">
+          <img src="img/a_volosy.webp" alt="Обложка: Волосы на теле" width="480" height="640">
+          <div class="b"><span class="kind">Эссе</span><h3>Волосы на теле</h3><p>Аури о волосах на теле, своих и чужих.</p></div>
+        </article><article class="cover" aria-hidden="true">
+          <img src="img/a_zapomn.webp" alt="Обложка: Самый запоминающийся секс" width="480" height="640">
+          <div class="b"><span class="kind">Истории</span><h3>Самый запоминающийся секс</h3><p>Анонимные истории женщин о своём самом-самом сексе.</p></div>
+        </article></div></div></div>
 
 
       <div class="pod">
