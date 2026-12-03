@@ -543,6 +543,25 @@ h1,h2,h3{text-wrap:balance}
 .reviews .rev blockquote::before{font-size:40px;height:16px}
 .reviews .rev figcaption{margin-top:12px;font-size:13px}
 @media (max-width:760px){.reviews .rev-grid{display:flex;columns:auto;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.reviews .rev{flex:0 0 82%;margin:0}}
+.rq-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(28px,5vw,72px);align-items:start}
+.rq-side h2{font-size:clamp(32px,3.4vw,46px)!important;color:var(--ghost)}
+.rq-nav{display:flex;align-items:center;gap:16px;margin-top:32px}
+.rq-arr{width:52px;height:52px;border-radius:50%;border:1px solid rgba(221,238,231,.35);background:transparent;color:var(--ghost);font-size:20px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.rq-arr:hover{background:var(--linen);color:var(--pine-deep);border-color:var(--linen)}
+.rq-count{font:500 14px/1 var(--text);letter-spacing:.08em;color:var(--mint);opacity:.8}.rq-count b{color:var(--linen);font-weight:500}
+.rq-dots{display:flex;gap:8px;margin-top:20px}
+.rq-dot{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(221,238,231,.3);cursor:pointer;transition:width .3s,background .3s}
+.rq-dot.on{width:28px;background:var(--linen)}
+.rq-stage{display:grid}
+.rq{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s,transform .45s,visibility 0s .45s}
+.rq.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .45s}
+.rq blockquote{margin:0}
+.rq-big{font-family:var(--display);font-size:clamp(28px,3.4vw,44px);line-height:1.15;color:var(--linen);margin:0;text-wrap:balance}
+.rq-big::before{content:"«"}.rq-big::after{content:"»"}
+.rq-full{margin:24px 0 0;font-size:16px;line-height:1.6;color:var(--mint);opacity:.85;max-width:62ch;padding-left:18px;border-left:2px solid var(--berry)}
+.rq figcaption{margin-top:20px;font-size:14px;color:var(--mint);opacity:.75}.rq figcaption b{font-weight:500}
+@media (max-width:760px){.rq-wrap{grid-template-columns:minmax(0,1fr);gap:24px}.rq-nav{margin-top:20px}.rq-side{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:16px}.rq-side h2{grid-column:1/-1}.rq-dots{margin-top:20px;justify-self:end}.rq-full{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.rq,.rq.on{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -779,18 +798,45 @@ h1,h2,h3{text-wrap:balance}
   </section>
 
   <section class="reviews" id="reviews">
-    <div class="wrap">
-      <div class="sec-head">
+    <div class="wrap rq-wrap">
+      <div class="rq-side">
         <h2>Что говорят читательницы</h2>
+        <div class="rq-nav">
+          <button type="button" class="rq-arr" data-d="-1" aria-label="Предыдущий отзыв">←</button>
+          <span class="rq-count"><b>01</b> / 07</span>
+          <button type="button" class="rq-arr" data-d="1" aria-label="Следующий отзыв">→</button>
+        </div>
+        <div class="rq-dots"><button type="button" class="rq-dot on" aria-label="Отзыв 1" data-i="0"></button><button type="button" class="rq-dot" aria-label="Отзыв 2" data-i="1"></button><button type="button" class="rq-dot" aria-label="Отзыв 3" data-i="2"></button><button type="button" class="rq-dot" aria-label="Отзыв 4" data-i="3"></button><button type="button" class="rq-dot" aria-label="Отзыв 5" data-i="4"></button><button type="button" class="rq-dot" aria-label="Отзыв 6" data-i="5"></button><button type="button" class="rq-dot" aria-label="Отзыв 7" data-i="6"></button></div>
       </div>
-      <div class="rev-grid" tabindex="0" aria-label="Отзывы, листайте вбок">
-        <figure class="rev"><blockquote>Подписалась на Лес почти сразу после анонса. Мне было любопытно, что ещё можно рассказать про нас, и хотелось поддержать проект — это платный контент, и для меня это важно.<br><br>Больше всего я люблю аудио. Слушаю по дороге на работу и обратно, иногда за едой, и даже выпуски на час-два мне нормально. Первые выпуски я слушала прямо в момент, когда они выходили, а ещё мне запомнился выпуск про анархию отношений. Отдельно рада, что в Лесе есть Лена Догадина, я очень уважаю ее работу и обожаю слушать её подкасты.<br><br>Лес висит у меня в закрепе, и я возвращаюсь, как только появляется время. А ещё ценю, что команда спрашивает слушательниц, что им интересно.</blockquote><figcaption><b>Читательница Леса</b>, анонимно</figcaption></figure>
-        <figure class="rev"><blockquote>Мне особенно нравятся онлайн-встречи. Можно обсудить интересные темы с людьми со схожими ценностями.</blockquote><figcaption><b>Читательница Леса</b>, анонимно</figcaption></figure>
-        <figure class="rev"><blockquote>Я подписана на Лес около полугода и попала в число тех, кто смотрел новую платформу до запуска. Честно, была в шоке, насколько всё продумано, читать и слушать материалы стало намного удобнее. Приятно видеть, что проект растёт, и чувствовать, что о тебе заботятся. Спасибо команде, что продолжаете эту работу вопреки всему, что творится вокруг. Рада быть к этому причастной.</blockquote><figcaption><b>Читательница Леса</b>, анонимно</figcaption></figure>
-        <figure class="rev"><blockquote>Мне очень не хватало осмысленного сапфического контента. Я гуманитарий до мозга костей, и даже сейчас, когда вокруг сплошь быстрый контент, люблю посидеть над текстом, подумать и открыть для себя что-то новое. В Лесу такая возможность есть, и меня до сих пор удивляет, насколько разные здесь темы. Это офигенно!</blockquote><figcaption><b>Читательница Леса</b>, анонимно</figcaption></figure>
-        <figure class="rev"><blockquote>Я обрадовалась, когда в Лесу появились встречи, потому что пространств, где можно говорить о свиданиях, бывших и всём таком влвшном, очень мало. Я сама моногамна, но на встрече про полиаморию было очень интересно послушать опыт девчонок, которые так живут. Оказалось, у меня было много стереотипов про то, как это работает. Здорово, что можно было задать вопросы напрямую.</blockquote><figcaption><b>Читательница Леса</b>, анонимно</figcaption></figure>
-        <figure class="rev"><blockquote>Когда мы расстались с моей девушкой, мне казалось, что всё, жесть, жизнь кончена. Меня, конечно, вытаскивали подруги, но в какой-то момент мне попался текст психологини в Лесе про расставания, и он реально как-то помог мне вернуться к себе, это было очень вовремя, спасибо!</blockquote><figcaption><b>Читательница Леса</b>, анонимно</figcaption></figure>
-        <figure class="rev"><blockquote>Для меня вся ценность в людях. Здесь конкретные лица живых современниц, и что бы они ни делали, это самое интересное. Если есть пространство для причастности и сообщество, я в восторге.</blockquote><figcaption><b>Читательница Леса</b>, анонимно</figcaption></figure>
+      <div class="rq-stage" aria-live="polite">
+        <figure class="rq on" id="rq1" aria-hidden="false">
+          <blockquote><p class="rq-big">Приятно видеть, что проект растёт, и чувствовать, что о тебе заботятся.</p><p class="rq-full">Я подписана на Лес около полугода и попала в число тех, кто смотрел новую платформу до запуска. Честно, была в шоке, насколько всё продумано, читать и слушать материалы стало намного удобнее. Приятно видеть, что проект растёт, и чувствовать, что о тебе заботятся. Спасибо команде, что продолжаете эту работу вопреки всему, что творится вокруг. Рада быть к этому причастной.</p></blockquote>
+          <figcaption><b>Читательница Леса</b>, анонимно</figcaption>
+        </figure>
+        <figure class="rq" id="rq2" aria-hidden="true">
+          <blockquote><p class="rq-big">Он реально как-то помог мне вернуться к себе, это было очень вовремя.</p><p class="rq-full">Когда мы расстались с моей девушкой, мне казалось, что всё, жесть, жизнь кончена. Меня, конечно, вытаскивали подруги, но в какой-то момент мне попался текст психологини в Лесе про расставания, и он реально как-то помог мне вернуться к себе, это было очень вовремя, спасибо!</p></blockquote>
+          <figcaption><b>Читательница Леса</b>, анонимно</figcaption>
+        </figure>
+        <figure class="rq" id="rq3" aria-hidden="true">
+          <blockquote><p class="rq-big">Пространств, где можно говорить о свиданиях, бывших и всём таком влвшном, очень мало.</p><p class="rq-full">Я обрадовалась, когда в Лесу появились встречи, потому что пространств, где можно говорить о свиданиях, бывших и всём таком влвшном, очень мало. Я сама моногамна, но на встрече про полиаморию было очень интересно послушать опыт девчонок, которые так живут. Оказалось, у меня было много стереотипов про то, как это работает. Здорово, что можно было задать вопросы напрямую.</p></blockquote>
+          <figcaption><b>Читательница Леса</b>, анонимно</figcaption>
+        </figure>
+        <figure class="rq" id="rq4" aria-hidden="true">
+          <blockquote><p class="rq-big">Меня до сих пор удивляет, насколько разные здесь темы. Это офигенно!</p><p class="rq-full">Мне очень не хватало осмысленного сапфического контента. Я гуманитарий до мозга костей, и даже сейчас, когда вокруг сплошь быстрый контент, люблю посидеть над текстом, подумать и открыть для себя что-то новое. В Лесу такая возможность есть, и меня до сих пор удивляет, насколько разные здесь темы. Это офигенно!</p></blockquote>
+          <figcaption><b>Читательница Леса</b>, анонимно</figcaption>
+        </figure>
+        <figure class="rq" id="rq5" aria-hidden="true">
+          <blockquote><p class="rq-big">Лес висит у меня в закрепе, и я возвращаюсь, как только появляется время.</p><p class="rq-full">Подписалась на Лес почти сразу после анонса. Мне было любопытно, что ещё можно рассказать про нас, и хотелось поддержать проект — это платный контент, и для меня это важно.<br><br>Больше всего я люблю аудио. Слушаю по дороге на работу и обратно, иногда за едой, и даже выпуски на час-два мне нормально. Первые выпуски я слушала прямо в момент, когда они выходили, а ещё мне запомнился выпуск про анархию отношений. Отдельно рада, что в Лесе есть Лена Догадина, я очень уважаю ее работу и обожаю слушать её подкасты.<br><br>Лес висит у меня в закрепе, и я возвращаюсь, как только появляется время. А ещё ценю, что команда спрашивает слушательниц, что им интересно.</p></blockquote>
+          <figcaption><b>Читательница Леса</b>, анонимно</figcaption>
+        </figure>
+        <figure class="rq" id="rq6" aria-hidden="true">
+          <blockquote><p class="rq-big">Для меня вся ценность в людях.</p><p class="rq-full">Для меня вся ценность в людях. Здесь конкретные лица живых современниц, и что бы они ни делали, это самое интересное. Если есть пространство для причастности и сообщество, я в восторге.</p></blockquote>
+          <figcaption><b>Читательница Леса</b>, анонимно</figcaption>
+        </figure>
+        <figure class="rq" id="rq7" aria-hidden="true">
+          <blockquote><p class="rq-big">Можно обсудить интересные темы с людьми со схожими ценностями.</p><p class="rq-full">Мне особенно нравятся онлайн-встречи. Можно обсудить интересные темы с людьми со схожими ценностями.</p></blockquote>
+          <figcaption><b>Читательница Леса</b>, анонимно</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -906,5 +952,6 @@ if(bar){const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight
 </script>
 <script>(function(){var d=document.querySelector('.play-demo');if(!d)return;d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var right=b.dataset.a==='1';d.querySelectorAll('.play-btns button').forEach(function(x){x.disabled=true;x.classList.add(x.dataset.a==='1'?'ok':'no')});var r=d.querySelector('.play-r');r.querySelector('.play-v').textContent=right?'Верно, было!':'А вот и было!';r.hidden=false;});})();</script>
 <script>(function(){function warm(){document.querySelectorAll('img[loading=lazy]').forEach(function(i){i.loading='eager'});document.querySelectorAll('video').forEach(function(v){if(v.preload!=='auto'){v.preload='auto';if(v.readyState===0)v.load()}})}if(document.readyState==='complete')setTimeout(warm,200);else addEventListener('load',function(){setTimeout(warm,200)})})();</script>
+<script>(function(){var r=document.getElementById('reviews');if(!r)return;var sl=[].slice.call(r.querySelectorAll('.rq')),dt=[].slice.call(r.querySelectorAll('.rq-dot')),c=r.querySelector('.rq-count b'),i=0,n=sl.length;function go(k){i=(k+n)%n;sl.forEach(function(e,j){e.classList.toggle('on',j===i);e.setAttribute('aria-hidden',j===i?'false':'true')});dt.forEach(function(e,j){e.classList.toggle('on',j===i)});c.textContent=(i<9?'0':'')+(i+1)}r.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.d)go(i+ +b.dataset.d);else if(b.dataset.i)go(+b.dataset.i)});var x=null;r.querySelector('.rq-stage').addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});r.querySelector('.rq-stage').addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)go(i+(d<0?1:-1));x=null},{passive:true})})();</script>
 </body>
 </html>
