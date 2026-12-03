@@ -599,6 +599,34 @@ h1,h2,h3{text-wrap:balance}
 .mrows .cover h3{line-height:1.15}.mrows .cover .b{gap:6px}.mrows .cover:hover{transform:translateY(-6px)}
 .mrows .cover p{line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.mtrack{animation:none}.mrow{overflow-x:auto}}
+.qa{background:var(--paper);color:#2f3b34;overflow:hidden;padding-block:clamp(72px,9vw,128px) clamp(24px,3vw,40px)!important}
+.qk{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--berry);margin-bottom:14px}
+.qa .qh{font-size:clamp(40px,8.2vw,118px)!important;line-height:1.08;color:var(--pine);letter-spacing:-.02em;margin:0}
+.ql1{display:block}.ql2{display:block;height:1.45em;margin-top:.24em;white-space:nowrap}
+.qw{display:inline-block;background:var(--linen);color:var(--pine-deep);padding:.02em .22em .16em;line-height:1.05;border-radius:.14em;transform:rotate(-1.2deg);transform-origin:left bottom;min-width:.6em}
+.qw b{font-weight:400}
+.caret{display:inline-block;width:.06em;height:.82em;background:var(--berry);margin-left:.06em;vertical-align:-.06em;animation:qb 1s steps(1) infinite}
+@keyframes qb{50%{opacity:0}}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;margin-top:clamp(28px,4vw,48px);padding-top:28px;border-top:1px solid rgba(37,67,50,.18)}
+.qrow p{margin:0;max-width:44ch;line-height:1.55}
+.qbtn{background:var(--pine);color:var(--ghost)}
+@media(max-width:760px){.qrow{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.caret{animation:none}}
+.faq{padding-top:clamp(24px,3vw,40px)!important}
+.fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start;padding-top:clamp(40px,5vw,64px)}
+.fq-help .btn{color:var(--ghost)!important}
+.fq-side{position:sticky;top:110px}
+.fq-side h2{font-size:clamp(40px,5vw,64px)!important;color:var(--pine)!important;line-height:1.02;margin:0}
+.fq-help{margin-top:36px;padding:26px;border-radius:24px;background:var(--linen);color:var(--pine-deep)}
+.fq-help b{font:400 26px/1.1 var(--display);display:block}.fq-help p{margin:8px 0 18px}
+.faq .faq-list{gap:0;max-width:none;border-top:1px solid rgba(37,67,50,.18)}
+.faq details{background:none!important;border:0!important;border-radius:0!important;padding:0!important;border-bottom:1px solid rgba(37,67,50,.18)!important}
+.faq summary{font:400 clamp(21px,2vw,26px)/1.25 var(--display)!important;color:var(--pine)!important;padding:24px 0!important;align-items:center}
+.faq summary::after{content:""!important;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(37,67,50,.3);background:linear-gradient(var(--berry),var(--berry)) center/14px 1.6px no-repeat,linear-gradient(var(--berry),var(--berry)) center/1.6px 14px no-repeat;transition:transform .3s,background-color .3s}
+.faq details[open] summary::after{transform:rotate(45deg);background-color:var(--linen);border-color:var(--linen)}
+.faq summary:hover{color:var(--berry)!important}
+.faq details p{font-size:17px;line-height:1.6;max-width:56ch;padding:0 0 26px!important;margin:0}
+@media(max-width:860px){.fq{grid-template-columns:minmax(0,1fr)}.fq-side{position:static}}
 </style>
 </head>
 <body>
@@ -751,7 +779,7 @@ h1,h2,h3{text-wrap:balance}
         <div><b>Где</b>Онлайн, из любой страны</div>
         <div><b>Как попасть</b>Анонс и ссылку получают подписчицы в «Моём лесу», Boosty и Telegram</div>
       </div>
-      <div class="cta-row"><a class="btn btn-main btn-big" href="#price">Хочу на встречу <span aria-hidden="true">→</span></a><span class="cta-note">Ссылку на встречу пришлём после подписки</span></div>
+      <div class="cta-row"><a class="btn btn-main btn-big" href="#price">Хочу на встречу <span aria-hidden="true">→</span></a><span class="cta-note">Ссылку пришлём подписчицам перед встречей</span></div>
     </div>
   </section>
 
@@ -883,7 +911,7 @@ h1,h2,h3{text-wrap:balance}
       <div class="np-top">
         <div>
           <h2>«Лес рук» это некоммерческая инициатива</h2>
-          <p class="big">Да, подписка платная. Но прибыль никогда не была нашей целью. Деньги от подписки идут на то, чтобы Лес рос и оставался безопасным местом.</p>
+          <p class="big">Да, подписка платная, но прибыль никогда не была нашей целью. Деньги от подписки идут на то, чтобы Лес рос и оставался безопасным местом.</p>
           
         </div>
         <img class="np-art" src="img/w3.webp" alt="" width="800" height="1000" loading="lazy">
@@ -931,25 +959,19 @@ h1,h2,h3{text-wrap:balance}
     </div>
   </section>
 
-  <section class="ask" id="ask">
-    <div class="wrap ask-card">
-      <div class="ask-text">
-        <span class="ask-kicker">Анонимный опрос · 5 минут</span>
-        <h2>Что вам интересно?</h2>
-        <p>Расскажите, что вам интересно или давно хочется обсудить. По ответам мы выбираем темы новых гайдов и, может быть, придумаем новый формат. Имя и почту оставлять не нужно.</p>
-      </div>
-      <div class="ask-side">
-        <p class="ask-eg">Например</p><ol class="ask-list"><li>Свидания</li><li>Секс</li><li>Тело</li><li>Деньги и работа</li><li>История</li><li>Ваша тема?</li></ol>
-        <a class="btn btn-ask" href="survey.html">Выбрать темы <span aria-hidden="true">→</span></a>
-      </div>
+  <section class="qa" id="ask">
+    <div class="wrap">
+      <div class="qk">Анонимный опрос</div>
+      <h2 class="qh"><span class="ql1">Хочу почитать про</span><span class="ql2"><span class="qw"><b id="qtype">свидания</b><span class="caret" aria-hidden="true"></span></span></span></h2>
+      <div class="qrow"><p>Расскажите, что давно хочется обсудить. По&nbsp;ответам мы&nbsp;выбираем темы новых материалов.</p><div class="cta-row"><a class="btn qbtn" href="survey.html">Предложить тему <span aria-hidden="true">→</span></a><span class="cta-note">5&nbsp;минут, без имени и&nbsp;почты</span></div></div>
     </div>
   </section>
 
   <section class="faq" id="faq">
-    <div class="wrap">
-      <div class="sec-head"><h2>Вопросы и ответы</h2></div>
+    <div class="wrap fq">
+      <div class="fq-side"><h2>Вопросы и&nbsp;ответы</h2><div class="fq-help"><b>Не нашли ответ?</b><p>Напишите нам, ответим прямо в&nbsp;Telegram.</p><a class="btn btn-pine" href="https://t.me/lezruk_bot?start=pomosh" target="_blank" rel="noopener">Написать команде →</a></div></div>
       <div class="faq-list">
-        <details><summary>Что такое «Мой лес»?</summary><p>Наша платформа для подписчиц на <a href="https://lezruk.online" target="_blank" rel="noopener">lezruk.online</a>. Там весь архив «Леса рук», плеер для подкаста, полка «Моё», подборки по настроению и Лесная почта. Открывается в любом браузере, ставить ничего не нужно.</p></details>
+        <details><summary>Что такое «Мой лес»?</summary><p>Наша платформа для подписчиц на <a href="https://lezruk.online" target="_blank" rel="noopener">lezruk.online</a>. Там весь архив «Леса рук», плеер для подкаста, полка «Моё», подборки по настроению и Лесная почта. Открывается в любом браузере, устанавливать дополнительно ничего не нужно.</p></details>
         <details><summary>Я подписана на Boosty. Мне тоже можно в «Мой лес»?</summary><p>Да. Привяжите свой Telegram в профиле Boosty и вступите в группу подписчиц, приглашение придёт от бота Boosty. После этого войдите на lezruk.online через Telegram. Если не получается, напишите нам <a href="https://t.me/lezruk_bot?start=pomosh" target="_blank" rel="noopener">в&nbsp;Telegram</a> или на&nbsp;<a href="mailto:hello@lezruk.com">hello@lezruk.com</a>.</p></details>
         <details><summary>Безопасно ли оформлять подписку?</summary><p>Мы не знаем случаев, когда кого-то привлекали за покупку подписки на контент. Мы не нарушаем законов и не используем запрещённой символики, ни у кого из организаторок нет никаких статусов в РФ. Если всё же волнуетесь, заведите отдельный Telegram-аккаунт на виртуальный номер, не связанный с основным профилем, и платите анонимными способами, например подарочными картами или через международные платёжные сервисы.</p></details>
         <details><summary>У меня мало времени. Стоит ли подписываться?</summary><p>Читать всё подряд не нужно. Архив остаётся с вами, отложенное ждёт на полке «Моё», а подкаст удобно слушать в дороге.</p></details>
@@ -991,5 +1013,6 @@ if(bar){const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight
 <script>(function(){function warm(){document.querySelectorAll('img[loading=lazy]').forEach(function(i){i.loading='eager'});document.querySelectorAll('video').forEach(function(v){if(v.preload!=='auto'){v.preload='auto';if(v.readyState===0)v.load()}})}if(document.readyState==='complete')setTimeout(warm,200);else addEventListener('load',function(){setTimeout(warm,200)})})();</script>
 <script>(function(){var r=document.getElementById('reviews');if(!r)return;var L=[].slice.call(r.querySelectorAll('.lt')),n=L.length,i=0,c=r.querySelector('.lt-count b');function draw(){L.forEach(function(e,j){var d=(j-i+n)%n;e.className='lt'+(d===0?' p0':d===1?' p2':d===n-1?' p1':'');e.setAttribute('aria-hidden',d===0?'false':'true')});c.textContent=i+1}function go(k){i=(k+n)%n;draw()}r.querySelector('.lt-next').addEventListener('click',function(){go(i+1)});var x=null,dk=r.querySelector('.lt-desk');dk.addEventListener('click',function(e){var l=e.target.closest('.lt');if(!l)return;go(l.classList.contains('p1')?i-1:i+1)});dk.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});dk.addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)go(i+(d<0?1:-1));x=null},{passive:true});draw()})();</script>
 <script src="typo.js"></script>
+<script>(function(){var w=["свидания", "секс", "телесность", "деньги и работу", "историю", "что-то своё"],e=document.getElementById("qtype");if(!e)return;var i=0,j=0,del=false;function t(){var s=w[i];e.textContent=s.slice(0,j);if(!del&&j<s.length){j++;setTimeout(t,90)}else if(!del){del=true;setTimeout(t,1600)}else if(j>0){j--;setTimeout(t,40)}else{del=false;i=(i+1)%w.length;setTimeout(t,300)}}t()})();</script>
 </body>
 </html>
