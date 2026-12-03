@@ -42,7 +42,59 @@ section{padding-block:clamp(56px,8vw,96px)}
 footer{background:var(--pine-deep);color:var(--mint);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px}
 @media (max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:40px 56px}.hero img{order:-1;width:min(220px,60vw);justify-self:start}.ways{grid-template-columns:minmax(0,1fr)}}
-</style>
+.gh{padding:0!important}
+.g-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:clamp(36px,4vw,56px) clamp(40px,5vw,64px)}
+.g-kick{display:inline-block;background:rgba(242,240,254,.12);border:1px solid rgba(242,240,254,.3);border-radius:99px;padding:8px 16px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.gh h1{font-size:clamp(64px,10vw,140px);line-height:.9;letter-spacing:-.02em;margin-top:22px;color:var(--ghost)}
+.gh p{font-size:19px;max-width:40ch;margin:26px 0 0;opacity:.92}
+.g-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn-line{border-color:rgba(242,240,254,.5);color:var(--ghost)}.btn-line:hover{background:rgba(242,240,254,.1)}
+.g-stick svg{position:absolute;inset:0;width:100%;height:100%;animation:gspin 14s linear infinite}
+.g-stick text{font:500 14px var(--text);fill:currentColor}
+.g-stick b{font:400 22px/1 var(--display);text-align:center}
+@keyframes gspin{to{transform:rotate(360deg)}}
+.gmarq{overflow:hidden;background:var(--linen);color:var(--pine-deep);padding:16px 0;white-space:nowrap;font:400 clamp(20px,2.4vw,30px)/1 var(--display)}
+.gmarq-t{display:inline-flex;align-items:center;gap:28px;padding-right:28px;animation:gmq 36s linear infinite}
+.gmarq-t i{font-style:normal;color:var(--berry);font-size:.8em}
+@keyframes gmq{to{transform:translateX(-50%)}}
+@media (max-width:760px){.g-grid{grid-template-columns:minmax(0,1fr);gap:28px}.gh p{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.gmarq-t,.g-stick svg{animation:none}}
+.gh{position:relative;overflow:hidden;background:radial-gradient(60% 80% at 85% 20%,rgba(187,57,124,.55),transparent 70%),radial-gradient(50% 60% at 10% 100%,rgba(235,236,122,.18),transparent 70%),var(--pine-deep);color:var(--ghost)}
+.gh h1 em{color:var(--berry);font-style:italic;background:var(--linen);padding:0 .12em;border-radius:.12em;display:inline-block;transform:rotate(-3deg)}
+.g-fan{position:relative;height:clamp(380px,40vw,540px)}
+.g-fan img{position:absolute;top:50%;left:50%;width:clamp(150px,16vw,230px);aspect-ratio:3/4;object-fit:cover;border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.45);border:5px solid #fff;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.g-fan .f0{transform:translate(-50%,-50%) rotate(-3deg);z-index:5}
+.g-fan .f1{transform:translate(-118%,-56%) rotate(-16deg);z-index:3}
+.g-fan .f2{transform:translate(18%,-58%) rotate(13deg);z-index:3}
+.g-fan .f3{transform:translate(-150%,-20%) rotate(-24deg);z-index:2}
+.g-fan .f4{transform:translate(50%,-22%) rotate(22deg);z-index:2}
+.g-fan:hover .f1{transform:translate(-135%,-60%) rotate(-19deg)}.g-fan:hover .f2{transform:translate(35%,-62%) rotate(16deg)}.g-fan:hover .f3{transform:translate(-175%,-18%) rotate(-28deg)}.g-fan:hover .f4{transform:translate(75%,-20%) rotate(26deg)}
+.g-stick{position:absolute;right:2%;bottom:2%;width:clamp(120px,12vw,160px);aspect-ratio:1;border-radius:50%;background:var(--berry);color:var(--linen);display:grid;place-items:center;z-index:6;box-shadow:0 12px 30px rgba(0,0,0,.35);transform:rotate(-10deg)}
+@media (max-width:760px){.g-fan{height:360px}.g-fan img{width:140px}.g-fan .f3{transform:translate(-128%,-14%) rotate(-24deg)}.g-fan .f4{transform:translate(28%,-16%) rotate(22deg)}.g-fan .f1{transform:translate(-100%,-56%) rotate(-14deg)}.g-fan .f2{transform:translate(0%,-58%) rotate(12deg)}.g-stick{width:110px;right:0;bottom:0}}
+.ghow{background:var(--pine-deep);color:var(--ghost);padding-block:clamp(64px,9vw,120px)!important}
+.ghow-head{margin-bottom:clamp(32px,5vw,56px)}
+.ghow h2{font-size:clamp(52px,8vw,110px);line-height:.92;letter-spacing:-.02em;margin-top:0}
+.ghow h2 em{font-style:italic;color:var(--linen)}
+.gways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.gway{border-radius:30px;padding:clamp(26px,3.4vw,44px);display:flex;flex-direction:column;gap:26px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.gway:hover{transform:translateY(-6px) rotate(-.6deg)}
+.gway-tg{background:var(--berry);color:#fff}
+.gway-bo{background:var(--ghost);color:var(--pine-deep)}
+.gway-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.gway h3{font-size:clamp(34px,3.6vw,46px);line-height:1}
+.gway-tag{font-size:13px;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:99px;padding:6px 12px;opacity:.8}
+.gway ol{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.gway li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:baseline;padding-top:16px;border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 22%,transparent)}
+.gway li span{font:400 30px/1 var(--display)}
+.gway-tg li span{color:var(--linen)}.gway-bo li span{color:var(--berry)}
+.gway li p{margin:0;font-size:17px;line-height:1.5}
+.gway .btn{margin-top:auto;align-self:flex-start}
+.ghelp{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;border:1.5px dashed rgba(235,236,122,.55);border-radius:30px;padding:26px clamp(24px,3.4vw,44px)}
+.ghelp b{font:400 clamp(24px,2.6vw,32px)/1.1 var(--display);color:var(--linen);display:block}
+.ghelp p{margin:6px 0 0;opacity:.85}
+footer{border-top:1px solid rgba(242,240,254,.1)}
+@media (max-width:760px){.gways{grid-template-columns:minmax(0,1fr)}.gway li{grid-template-columns:40px minmax(0,1fr)}.gway li span{font-size:24px}}
+.ghelp-q{margin:36px 0 0;text-align:center;font-size:17px;color:rgba(242,240,254,.75)}.ghelp-q a{color:var(--linen);text-decoration-thickness:1px;text-underline-offset:4px}</style>
 </head>
 <body>
 <header class="top">
@@ -52,42 +104,35 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   </div>
 </header>
 <main>
-  <section class="hero" style="padding-block:0">
-    <div class="wrap">
-      <div>
-        <h1>Лес в подарок</h1>
-        <p>Подписка в подарок для подруги, партнёрки или близкого человека. Весь архив текстов и подкаста в «Моём лесу», новые материалы каждый месяц и встречи сообщества.</p>
+  <section class="gh" id="top">
+    <div class="wrap g-grid">
+      <div class="g-text">
+        <span class="g-kick">Подарок той самой</span>
+        <h1>Подари <em>Лес</em></h1>
+        <p>Подписка для подруги, партнёрки или близкого человека. Весь архив текстов и&nbsp;подкаста в&nbsp;«Моём лесу», новые материалы каждый месяц и&nbsp;встречи сообщества.</p>
+        <div class="g-btns"><a class="btn btn-main" href="https://telegram.me/tribute/app?startapp=sqZc" target="_blank" rel="noopener">Подарить в&nbsp;Telegram</a><a class="btn btn-line" href="#how">Как подарить ↓</a></div>
       </div>
-      <img src="img/ill-hearts.webp" alt="Иллюстрация: две руки передают друг другу сердечки" width="1000" height="563">
+      <div class="g-fan" aria-hidden="true"><img src="img/p6.webp" alt="" class="f0"><img src="img/flirt.webp" alt="" class="f1"><img src="img/a_dating.webp" alt="" class="f2"><img src="img/fantazii-c.webp" alt="" class="f3"><img src="img/svidaniya.webp" alt="" class="f4"><div class="g-stick" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="gc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text textLength="462" lengthAdjust="spacing"><textPath href="#gc" textLength="462" lengthAdjust="spacing">ПОДАРОК ТОЙ САМОЙ ✦ ПОДАРОК ТОЙ САМОЙ ✦</textPath></text></svg><b>Тебе<br>в&nbsp;Лес</b></div></div>
     </div>
+    <div class="gmarq" aria-hidden="true"><div class="gmarq-t"><span>для подруги</span><i>✦</i><span>для партнёрки</span><i>✦</i><span>для сестры</span><i>✦</i><span>для себя</span><i>✦</i><span>архив текстов</span><i>✦</i><span>подкаст</span><i>✦</i><span>встречи сообщества</span><i>✦</i><span>для той, кто только выходит в Лес</span><i>✦</i><span>для подруги</span><i>✦</i><span>для партнёрки</span><i>✦</i><span>для сестры</span><i>✦</i><span>для себя</span><i>✦</i><span>архив текстов</span><i>✦</i><span>подкаст</span><i>✦</i><span>встречи сообщества</span><i>✦</i><span>для той, кто только выходит в Лес</span><i>✦</i></div></div>
   </section>
 
-  <section>
+    <section class="ghow" id="how">
     <div class="wrap">
-      <h2 class="h">Как подарить подписку</h2>
-      <div class="ways">
-        <div class="way">
-          <h2>В Telegram</h2>
-          <ol>
-            <li>Откройте оплату подписки по кнопке ниже.</li>
-            <li>Выберите «Купить в подарок» и оплатите.</li>
-            <li>Вы получите ссылку. Отправьте её тому, кому дарите.</li>
-            <li>По ссылке получательница активирует доступ и попадает в закрытый канал. После этого ей открывается и «Мой лес».</li>
-          </ol>
-          <a class="btn btn-pine" href="https://telegram.me/tribute/app?startapp=sqZc" target="_blank" rel="noopener">Подарить в Telegram</a>
+      <div class="ghow-head"><h2>Как <em>подарить</em></h2></div>
+      <div class="gways">
+        <div class="gway gway-tg">
+          <div class="gway-top"><h3>В&nbsp;Telegram</h3><span class="gway-tag">через Tribute</span></div>
+          <ol><li><span>01</span><p>Откройте оплату подписки по&nbsp;кнопке ниже.</p></li><li><span>02</span><p>Выберите «Купить в&nbsp;подарок» и&nbsp;оплатите.</p></li><li><span>03</span><p>Вы получите ссылку. Отправьте её тому, кому дарите.</p></li><li><span>04</span><p>По ссылке получательница активирует доступ и&nbsp;попадает в&nbsp;закрытый канал. После этого ей открывается и&nbsp;«Мой лес».</p></li></ol>
+          <a class="btn btn-main" href="https://telegram.me/tribute/app?startapp=sqZc" target="_blank" rel="noopener">Подарить в&nbsp;Telegram</a>
         </div>
-        <div class="way">
-          <h2>На Boosty</h2>
-          <ol>
-            <li>Откройте нашу страницу на Boosty.</li>
-            <li>Нажмите значок подарка над уровнями подписки, выберите уровень и период.</li>
-            <li>Отправьте подарок на почту или ссылкой. Можно анонимно.</li>
-            <li>Чтобы попасть в «Мой лес», получательнице нужно привязать Telegram в профиле Boosty и вступить в нашу группу по приглашению бота Boosty.</li>
-          </ol>
-          <a class="btn btn-pine" href="https://boosty.to/lezruk" target="_blank" rel="noopener">Подарить на Boosty</a>
+        <div class="gway gway-bo">
+          <div class="gway-top"><h3>На&nbsp;Boosty</h3><span class="gway-tag">по почте или ссылкой</span></div>
+          <ol><li><span>01</span><p>Откройте нашу страницу на&nbsp;Boosty.</p></li><li><span>02</span><p>Нажмите значок подарка над уровнями подписки, выберите уровень и&nbsp;период.</p></li><li><span>03</span><p>Отправьте подарок на&nbsp;почту или ссылкой. Можно анонимно.</p></li><li><span>04</span><p>Чтобы попасть в&nbsp;«Мой лес», получательнице нужно привязать Telegram в&nbsp;профиле Boosty и&nbsp;вступить в&nbsp;нашу группу по&nbsp;приглашению бота Boosty.</p></li></ol>
+          <a class="btn btn-pine" href="https://boosty.to/lezruk" target="_blank" rel="noopener">Подарить на&nbsp;Boosty</a>
         </div>
       </div>
-      <div class="note"><b>Не получается оформить подарок?</b>Напишите нам на <a href="mailto:hello@lezruk.com">hello@lezruk.com</a>, поможем.</div>
+      <p class="ghelp-q">Не получается оформить подарок? Напишите на&nbsp;<a href="mailto:hello@lezruk.com">hello@lezruk.com</a>, поможем.</p>
     </div>
   </section>
 </main>
