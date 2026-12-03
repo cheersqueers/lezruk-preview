@@ -587,6 +587,9 @@ h1,h2,h3{text-wrap:balance}
 @media (prefers-reduced-motion:reduce){.lt{transition:none}}
 .nav a.login{border:1px solid rgba(221,238,231,.45);border-radius:99px;padding:9px 18px;line-height:1;white-space:nowrap}
 .nav a.login:hover{background:var(--ghost);color:var(--pine-deep);border-color:var(--ghost)}
+.nav{gap:28px}.nav a.gift-l{display:inline-flex;align-items:center;gap:7px;color:var(--linen);opacity:1}
+.nav-sep{width:1px;height:22px;background:rgba(221,238,231,.25);margin:0 -6px}
+@media (max-width:760px){.nav-sep{display:none}header .nav a.gift-l{display:inline-flex}header .nav a.gift-l{font-size:0;gap:0;width:36px;height:36px;justify-content:center;border:1.5px solid rgba(235,236,122,.55);border-radius:50%}header .nav a.gift-l svg{width:19px;height:19px}}
 </style>
 </head>
 <body>
@@ -594,15 +597,13 @@ h1,h2,h3{text-wrap:balance}
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/logo.webp" alt="" width="40" height="40">Лес рук</a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#about">О нас</a>
       <a href="#platform">Мой лес</a>
       <a href="#meet">Встречи</a>
       <a href="#mats">Материалы</a>
       <a href="#faq">Вопросы</a>
-      <a href="survey.html">Опрос</a>
-      <a class="ig-ico" href="https://www.instagram.com/lezruk" target="_blank" rel="noopener" aria-label="Мы в Instagram" title="Мы в Instagram"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
-      <a class="gift-ico" href="gift.html" aria-label="Подарить подписку" title="Подарить подписку"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Zm-1-4h18v4H3V7Zm9 0v14M12 7c-1.5-3-5-3.5-5-1.2C7 7 9 7 12 7Zm0 0c1.5-3 5-3.5 5-1.2C17 7 15 7 12 7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
-      <a class="login" href="https://lezruk.online" target="_blank" rel="noopener">Войти</a>
+      <a class="gift-l" href="gift.html"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Zm-1-4h18v4H3V7Zm9 0v14M12 7c-1.5-3-5-3.5-5-1.2C7 7 9 7 12 7Zm0 0c1.5-3 5-3.5 5-1.2C17 7 15 7 12 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Подарить</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a class="login2" href="https://lezruk.online" target="_blank" rel="noopener">Войти</a>
       <a class="btn btn-main" href="#price">Подписаться</a>
     </nav>
   </div>
