@@ -42,6 +42,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 @media (max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.side{justify-items:start}.side img{width:min(200px,55vw);order:-1}.btn{width:100%}}
 .top-r{display:flex;align-items:center;gap:18px}.login2{font-size:15px;text-decoration:none;opacity:.85;white-space:nowrap}.login2:hover{opacity:1}.top-r .back{white-space:nowrap}
 @media (max-width:374px){.top .brand{font-size:0;gap:0}}
+footer.ft{background:var(--pine-deep);color:var(--mint);font-size:14px;line-height:1.5;border-top:1px solid rgba(221,238,231,.12)}
+footer.ft .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:12px 32px;padding-block:28px}
+.ft-n{display:flex;flex-wrap:wrap;gap:6px 22px}.ft-k{justify-content:flex-end}
+footer.ft a{color:var(--mint);text-decoration:none;opacity:.85}footer.ft a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
+footer.ft .ft-c{opacity:.7}
+@media (max-width:860px){footer.ft .wrap{grid-template-columns:minmax(0,1fr);gap:14px}.ft-k{justify-content:flex-start}.ft-c{order:3}}
 html,body{overflow-x:clip}
 </style>
 </head>
@@ -69,10 +75,11 @@ html,body{overflow-x:clip}
     </div>
   </section>
 </main>
-<footer>
+<footer class="ft">
   <div class="wrap">
-    <span>© Лес рук, 2025-2026 · <a href="mailto:hello@lezruk.com">hello@lezruk.com</a></span>
-    <span><a href="index.html">Главная</a> · <a href="gift.html">Подарить подписку</a> · <a href="https://www.instagram.com/lezruk" target="_blank" rel="noopener">Instagram</a></span>
+    <span class="ft-c">© Лес рук, 2025-2026</span>
+    <nav class="ft-n" aria-label="Ссылки"><a href="index.html">Главная</a><a href="https://lezruk.online" target="_blank" rel="noopener">Войти в «Мой лес»</a><a href="gift.html">Подарить подписку</a><a href="manifest.html">Манифест</a><a href="survey.html">Опрос</a></nav>
+    <nav class="ft-n ft-k" aria-label="Связаться"><a href="https://www.instagram.com/lezruk" target="_blank" rel="noopener">Instagram</a><a href="https://t.me/lezruk_bot?start=pomosh" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a><a href="mailto:hello@lezruk.com">hello@lezruk.com</a></nav>
   </div>
 </footer>
 <script src="analytics.js"></script>

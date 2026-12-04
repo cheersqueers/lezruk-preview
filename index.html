@@ -632,6 +632,12 @@ h1,h2,h3{text-wrap:balance}
 @media (max-width:400px){.top .brand{font-size:19px;flex-shrink:0}}
 @media (max-width:360px){h2,.h-sec{font-size:34px!important}}
 @media (max-width:374px){.top .brand{font-size:0;gap:0}}
+footer.ft{background:var(--pine-deep);color:var(--mint);font-size:14px;line-height:1.5;border-top:1px solid rgba(221,238,231,.12)}
+footer.ft .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:12px 32px;padding-block:28px}
+.ft-n{display:flex;flex-wrap:wrap;gap:6px 22px}.ft-k{justify-content:flex-end}
+footer.ft a{color:var(--mint);text-decoration:none;opacity:.85}footer.ft a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
+footer.ft .ft-c{opacity:.7}
+@media (max-width:860px){footer.ft .wrap{grid-template-columns:minmax(0,1fr);gap:14px}.ft-k{justify-content:flex-start}.ft-c{order:3}}
 html,body{overflow-x:clip}
 @media (max-width:420px){.np-top h2{font-size:clamp(30px,10vw,40px)!important}}
 </style>
@@ -1004,10 +1010,11 @@ html,body{overflow-x:clip}
   </section>
 </main>
 
-<footer>
+<footer class="ft">
   <div class="wrap">
-    <span>© Лес рук, 2025-2026 · <a href="mailto:hello@lezruk.com">hello@lezruk.com</a> · <a href="https://t.me/lezruk_bot?start=pomosh" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a></span>
-    <span><a href="https://lezruk.online" target="_blank" rel="noopener">Войти в «Мой лес»</a> · <a href="gift.html">Подарить подписку</a> · <a class="ft-ig" href="https://www.instagram.com/lezruk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>Instagram</a> · <a href="manifest.html">Манифест</a> · <a href="survey.html">Опрос</a></span>
+    <span class="ft-c">© Лес рук, 2025-2026</span>
+    <nav class="ft-n" aria-label="Ссылки"><a href="https://lezruk.online" target="_blank" rel="noopener">Войти в «Мой лес»</a><a href="gift.html">Подарить подписку</a><a href="manifest.html">Манифест</a><a href="survey.html">Опрос</a></nav>
+    <nav class="ft-n ft-k" aria-label="Связаться"><a href="https://www.instagram.com/lezruk" target="_blank" rel="noopener">Instagram</a><a href="https://t.me/lezruk_bot?start=pomosh" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a><a href="mailto:hello@lezruk.com">hello@lezruk.com</a></nav>
   </div>
 </footer>
 <script>

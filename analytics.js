@@ -47,6 +47,22 @@
     document.body.appendChild(el);
   }
 
+  // Клики по важным ссылкам: оплата идёт в Telegram, поэтому главный сигнал для нас — нажатие «Подписаться».
+  // Срабатывает, только если человек нажал «Ок» и счётчик загружен.
+  document.addEventListener('click', function (e) {
+    if (!window.__lrGA || !window.gtag) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.href, name = null;
+    if (/tribute\/app/.test(h)) name = /gift/.test(location.pathname) ? 'gift_click' : 'subscribe_click';
+    else if (/lezruk\.online/.test(h)) name = 'login_click';
+    else if (/t\.me\/lezruk_bot/.test(h)) name = 'contact_click';
+    else if (/survey/.test(h)) name = 'survey_click';
+    else if (/#price$/.test(h)) name = 'price_click';
+    else if (/instagram\.com/.test(h)) name = 'instagram_click';
+    if (name) window.gtag('event', name, { link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname, transport_type: 'beacon' });
+  }, true);
+
   var c = get();
   if (c === 'yes') loadGA();
   else if (c !== 'no') {
