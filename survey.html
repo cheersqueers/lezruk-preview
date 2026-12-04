@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher&family=Ubuntu:wght@400;500&display=swap">
 <style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root{--pine:#254332;--pine-deep:#1a3025;--mint:#DDEEE7;--linen:#EBEC7A;--berry:#BB397C;--ghost:#F2F0FE;--ink:#181513;--paper:#EEF3EC;--line:rgba(37,67,50,.16);--display:"Philosopher",Georgia,serif;--text:"Ubuntu","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--ghost);color:var(--ink);font:17px/1.6 var(--text);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
@@ -33,19 +34,22 @@ main{flex:1}
 .side img{width:min(320px,70vw);mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);mask-image:radial-gradient(closest-side,#000 78%,transparent 100%)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:18px 40px;border-radius:999px;font:500 18px/1 var(--text);text-decoration:none;background:var(--berry);color:var(--ghost)}
 .btn span{transition:transform .2s}
-.btn:hover span{transform:translateX(4px)}
+@media (hover:hover) and (pointer:fine){.btn:hover span{transform:translateX(4px)}}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
 .facts li{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;color:var(--pine);background:rgba(255,255,255,.5)}
 footer{background:var(--pine-deep);color:var(--mint);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px}
 @media (max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.side{justify-items:start}.side img{width:min(200px,55vw);order:-1}.btn{width:100%}}
+.top-r{display:flex;align-items:center;gap:18px}.login2{font-size:15px;text-decoration:none;opacity:.85;white-space:nowrap}.login2:hover{opacity:1}.top-r .back{white-space:nowrap}
+@media (max-width:374px){.top .brand{font-size:0;gap:0}}
+html,body{overflow-x:clip}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="img/logo.webp" alt="" width="36" height="36">Лес рук</a>
-    <a class="back" href="index.html">← На главную</a>
+    <div class="top-r"><a class="back" href="index.html">← На главную</a><a class="login2" href="https://lezruk.online" target="_blank" rel="noopener">Войти</a></div>
   </div>
 </header>
 <main>
