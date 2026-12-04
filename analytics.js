@@ -2,7 +2,7 @@
 // Выбор хранится в этом браузере (localStorage, ключ lr-consent): "yes" или "no".
 (function () {
   'use strict';
-  var GA_ID = 'G-BJHHGLVHCM';
+  var GA_ID = 'G-Y4J8C53RYX';
   var KEY = 'lr-consent';
 
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
