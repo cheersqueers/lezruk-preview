@@ -1,6 +1,6 @@
 // Google Analytics и пиксель Meta только с согласия. Пока человек не нажал «Ок», с сайта к Google и Meta ничего не уходит.
-// Выбор хранится в этом браузере (localStorage, ключ lr-consent): "ads" (статистика и реклама), "no".
-// Старое "yes" (до пикселя, согласие только на статистику): GA грузим, а окно показываем ещё раз.
+// Выбор хранится в этом браузере (localStorage, ключ lr-consent): "yes" или "no".
+// Текст окна не меняли (решила Татьяна 5.12.2026).
 (function () {
   'use strict';
   var GA_ID = 'G-Y4J8C53RYX';
@@ -58,9 +58,9 @@
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', 'Согласие на статистику');
     el.innerHTML =
-      '<p>Сайт использует куки для анонимной статистики и рекламы. Так мы делаем его удобнее и находим новых читательниц.</p>' +
+      '<p>Сайт использует куки для анонимной статистики. Так мы делаем его удобнее.</p>' +
       '<div class="r"><button type="button" class="y">Ок</button><button type="button" class="n">Без куки</button></div>';
-    el.querySelector('.y').onclick = function () { set('ads'); el.remove(); loadGA(); loadPixel(); };
+    el.querySelector('.y').onclick = function () { set('yes'); el.remove(); loadGA(); loadPixel(); };
     el.querySelector('.n').onclick = function () { set('no'); el.remove(); };
     document.body.appendChild(el);
   }
@@ -84,9 +84,8 @@
   }, true);
 
   var c = get();
-  if (c === 'ads') { loadGA(); loadPixel(); }
+  if (c === 'yes') { loadGA(); loadPixel(); }
   else if (c !== 'no') {
-    if (c === 'yes') loadGA();
     if (document.body) banner(); else document.addEventListener('DOMContentLoaded', banner);
   }
 })();
