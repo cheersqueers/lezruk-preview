@@ -1,8 +1,11 @@
-// Google Analytics только с согласия. Пока человек не нажал «Хорошо», с сайта к Google ничего не уходит.
-// Выбор хранится в этом браузере (localStorage, ключ lr-consent): "yes" или "no".
+// Google Analytics и пиксель Meta только с согласия. Пока человек не нажал «Ок», с сайта к Google и Meta ничего не уходит.
+// Выбор хранится в этом браузере (localStorage, ключ lr-consent): "ads" (статистика и реклама), "no".
+// Старое "yes" (до пикселя, согласие только на статистику): GA грузим, а окно показываем ещё раз.
 (function () {
   'use strict';
   var GA_ID = 'G-Y4J8C53RYX';
+  // Пиксель Meta «Лес рук сайт» в бизнес-портфолио «Лес рук» (создан 5.12.2026).
+  var PIXEL_ID = '1163316456054485';
   var KEY = 'lr-consent';
 
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -19,6 +22,21 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', GA_ID, { anonymize_ip: true });
+  }
+
+  // Базовый код пикселя Meta (developers.facebook.com/docs/meta-pixel/get-started).
+  function loadPixel() {
+    if (window.__lrFB) return;
+    window.__lrFB = true;
+    var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+    if (!window._fbq) window._fbq = n;
+    n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(s);
+    window.fbq('init', PIXEL_ID);
+    window.fbq('track', 'PageView');
   }
 
   function banner() {
@@ -40,9 +58,9 @@
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', 'Согласие на статистику');
     el.innerHTML =
-      '<p>Сайт использует куки для анонимной статистики. Так мы делаем его удобнее.</p>' +
+      '<p>Сайт использует куки для анонимной статистики и рекламы. Так мы делаем его удобнее и находим новых читательниц.</p>' +
       '<div class="r"><button type="button" class="y">Ок</button><button type="button" class="n">Без куки</button></div>';
-    el.querySelector('.y').onclick = function () { set('yes'); el.remove(); loadGA(); };
+    el.querySelector('.y').onclick = function () { set('ads'); el.remove(); loadGA(); loadPixel(); };
     el.querySelector('.n').onclick = function () { set('no'); el.remove(); };
     document.body.appendChild(el);
   }
@@ -61,11 +79,14 @@
     else if (/#price$/.test(h)) name = 'price_click';
     else if (/instagram\.com/.test(h)) name = 'instagram_click';
     if (name) window.gtag('event', name, { link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname, transport_type: 'beacon' });
+    // Для рекламы Meta: нажатие «Подписаться» или «Подарить» = начало оформления. Саму оплату Meta не видит, она в Telegram.
+    if (window.__lrFB && window.fbq && (name === 'subscribe_click' || name === 'gift_click')) window.fbq('track', 'InitiateCheckout', { content_category: name === 'gift_click' ? 'gift' : 'subscription' });
   }, true);
 
   var c = get();
-  if (c === 'yes') loadGA();
+  if (c === 'ads') { loadGA(); loadPixel(); }
   else if (c !== 'no') {
+    if (c === 'yes') loadGA();
     if (document.body) banner(); else document.addEventListener('DOMContentLoaded', banner);
   }
 })();
