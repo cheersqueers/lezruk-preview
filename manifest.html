@@ -48,11 +48,11 @@ h1,h2{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;text-
 .m-body .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:64px;padding-block:72px 96px;align-items:start}
 .m-text{max-width:66ch}
 .m-text p{margin:0 0 1.2em}
-.m-text .first::first-letter{font-family:var(--display);float:left;font-size:4.2em;line-height:.85;padding:.06em .12em 0 0;color:var(--linen)}
+.m-text .first::first-letter{font-family:var(--display);font-size:4.6em;line-height:1;margin-right:.04em;color:var(--linen)}
 .m-text .turn{font-family:var(--display);font-size:clamp(24px,2.6vw,30px);line-height:1.35;color:var(--ghost);margin:1.4em 0}
 .m-text .last{font-family:var(--display);font-size:clamp(26px,3vw,36px);line-height:1.3;color:var(--linen);margin-top:1.4em}
-.m-art{position:sticky;top:96px;opacity:.95}
-@media (max-width:860px){.m-body .wrap{grid-template-columns:1fr;gap:32px}.m-art{position:static;max-width:240px;order:-1}}
+.m-art{position:sticky;top:96px;opacity:.95;height:auto}
+@media (max-width:860px){.m-body .wrap{grid-template-columns:1fr;gap:32px}.m-art{position:static;width:min(200px,55vw);order:1}}
 
 .m-cta{background:var(--berry);color:var(--ghost)}
 .m-cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding-block:56px}
@@ -97,7 +97,7 @@ html,body{overflow-x:clip}
         <p>Иногда у тех, кто чувствует себя частью леса, просто нет возможности его исследовать. Добраться до него непросто. Лес огражден высоким забором, указатели к нему сломаны, тропы нарочно забросаны ветками, и пробраться туда стоит больших усилий. Воздух пропитан тревогой, на каждом шагу подстерегают угрозы. Мир изо всех сил прячет лес. Дорога к нему требует смелости.</p>
         <p>Если бы у каждого была возможность заглянуть в чащу, многие обнаружили бы, что сами – часть леса. Их корни давно уходят в глубину, ветви тянутся к соседним кронам, и среди таких же деревьев они чувствуют себя по-настоящему свободными.</p>
         <p class="turn">Но лес продолжает расти. Его семена разносятся ветром, корни пробиваются даже сквозь бетон. Там, где вырубают рощу, через несколько лет снова поднимаются молодые побеги. Лес крепче топоров.</p>
-        <p class="last">Вы узнали этот лес? Значит, вы уже нашли к нему дорогу. 🌱</p>
+        <p class="last">Вы узнали этот лес? Значит, вы уже нашли к нему дорогу 🌱</p>
       </div>
       <img class="m-art" src="img/m_art.webp" alt="" width="580" height="800">
     </div>
@@ -105,7 +105,7 @@ html,body{overflow-x:clip}
 
   <section class="m-cta">
     <div class="wrap">
-      <h2>Присоединяйтесь к лесу</h2>
+      <h2>Присоединяйтесь к Лесу</h2>
       <div class="ctas">
         <a class="btn btn-main" href="/#price">Подписаться</a>
         <a class="btn btn-ghost" href="/">На главную</a>
