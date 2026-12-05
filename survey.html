@@ -50,14 +50,25 @@ footer.ft .ft-c{opacity:.7}
 @media (max-width:860px){footer.ft .wrap{grid-template-columns:minmax(0,1fr);gap:14px}.ft-k{justify-content:flex-start}.ft-c{order:3}}
 html,body{overflow-x:clip}
 </style>
+<link rel="stylesheet" href="header.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="img/logo.webp" alt="" width="36" height="36">Лес рук</a>
-    <div class="top-r"><a class="back" href="/">← На главную</a><a class="login2" href="https://lezruk.online" target="_blank" rel="noopener">Войти</a></div>
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-brand" href="/"><img src="img/logo.webp" alt="" width="40" height="40">Лес рук</a>
+    <nav class="sh-nav" aria-label="Разделы">
+      <a class="sh-l" href="/#platform">Мой лес</a>
+      <a class="sh-l" href="/#meet">Встречи</a>
+      <a class="sh-l" href="/#mats">Материалы</a>
+      <a class="sh-l" href="/#faq">Вопросы</a>
+      <a class="sh-gift" href="/gift"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Zm-1-4h18v4H3V7Zm9 0v14M12 7c-1.5-3-5-3.5-5-1.2C7 7 9 7 12 7Zm0 0c1.5-3 5-3.5 5-1.2C17 7 15 7 12 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Подарить</a>
+      <span class="sh-sep" aria-hidden="true"></span>
+      <a class="sh-login" href="https://lezruk.online" target="_blank" rel="noopener">Войти</a>
+      <a class="sh-btn" href="/#price">Подписаться</a>
+    </nav>
   </div>
 </header>
+<div class="sh-crumb"><a href="/">← На главную</a></div>
 <main>
   <section class="hero">
     <div class="wrap">
