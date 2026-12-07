@@ -83,6 +83,31 @@
     if (window.__lrFB && window.fbq && (name === 'subscribe_click' || name === 'gift_click')) window.fbq('track', 'InitiateCheckout', { content_category: name === 'gift_click' ? 'gift' : 'subscription' });
   }, true);
 
+  // Свой счётчик без куки (решила Татьяна 7.12.2026): работает и без «Ок», потому что ничего не хранит в браузере
+  // и не узнаёт человека. Шлёт на сервер кабинета только событие и метки ссылки (utm_source, utm_campaign, utm_content).
+  // Там это складывается в числа за день по меткам. Нужен, чтобы видеть, с какой рекламы нажимают «Подписаться».
+  var SITE_URL = 'https://lezruk.online/api/site';
+  function utm(k) { try { return new URLSearchParams(location.search).get('utm_' + k) || ''; } catch (e) { return ''; } }
+  function hit(ev) {
+    var body = JSON.stringify({ e: ev, s: utm('source'), m: utm('campaign'), c: utm('content') });
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(SITE_URL, body)) return;
+      fetch(SITE_URL, { method: 'POST', body: body, keepalive: true, mode: 'no-cors', credentials: 'omit' });
+    } catch (e) {}
+  }
+  if (!/^(localhost|127\.)/.test(location.hostname)) {
+    hit('view');
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var h = a.href, ev = null;
+      if (/tribute\/app/.test(h)) ev = /gift/.test(location.pathname) ? 'gift' : 'sub';
+      else if (/lezruk\.online/.test(h)) ev = 'login';
+      else if (/#price$/.test(h)) ev = 'price';
+      if (ev) hit(ev);
+    }, true);
+  }
+
   var c = get();
   if (c === 'yes') { loadGA(); loadPixel(); }
   else if (c !== 'no') {
