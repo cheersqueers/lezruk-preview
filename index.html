@@ -492,7 +492,7 @@ h2,.h-sec,.sec-head h2,.np-top h2{font-size:clamp(40px,6vw,76px)!important;line-
 .free-text{grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:end}
 .free-text .free-badge,.free-text h3,.free-text p{grid-column:1}
 .free-text .btn{grid-column:2;grid-row:1/4;align-self:end}
-@media (max-width:760px){.free-text{grid-template-columns:minmax(0,1fr)}.free-text .btn{grid-column:1;grid-row:auto}}
+@media (max-width:760px){.free-text{grid-template-columns:minmax(0,1fr)}.free-text .btn{grid-column:1;grid-row:auto;margin-top:18px}}
 .free-game b{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.1;color:var(--ghost)}
 @media (max-width:860px){.play{grid-template-columns:minmax(0,1fr)}.play-demo{transform:none}}
 .cover img,.free-list img,.pod-strip img,.rev-grid img{background:rgba(37,67,50,.10)}
@@ -640,6 +640,20 @@ footer.ft .ft-c{opacity:.7}
 @media (max-width:860px){footer.ft .wrap{grid-template-columns:minmax(0,1fr);gap:14px}.ft-k{justify-content:flex-start}.ft-c{order:3}}
 html,body{overflow-x:clip}
 @media (max-width:420px){.np-top h2{font-size:clamp(30px,10vw,40px)!important}}
+.fl-wrap{position:relative}
+.fl2{display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory;gap:18px!important;padding:4px 2px 14px!important;align-items:stretch;scrollbar-width:thin;scrollbar-color:rgba(37,67,50,.35) transparent}
+.fl2 li{flex:0 0 300px!important;scroll-snap-align:start;display:flex!important;flex-direction:column;gap:12px;background:var(--ghost);border-radius:18px;padding:10px 10px 16px;box-shadow:0 8px 22px rgba(37,67,50,.10)}
+.fl2 img{aspect-ratio:16/10!important;height:auto!important;width:100%;object-fit:cover!important;object-position:50% 0;transform:none!important;border-radius:12px;box-shadow:none!important}
+.fl2 .fl-game img{object-position:50% 30%}
+.fl2 li>div{display:grid;gap:5px;padding:0 6px}
+.fl2 .fl-k{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--berry);font-weight:500}
+.fl2 b{font:400 21px/1.2 var(--display);color:var(--pine)}
+.fl2 p{margin:0;font-size:14.5px!important;line-height:1.45;color:var(--pine-deep)}
+.fl-arr{position:static;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--pine);background:transparent;color:var(--pine);font-size:19px;cursor:pointer;display:grid;place-items:center}
+.fl-nav{display:flex;gap:10px;margin-top:14px}
+.fl-arr:disabled{opacity:.3;cursor:default}
+@media (hover:hover) and (pointer:fine){.fl-arr:not(:disabled):hover{background:var(--pine);color:var(--linen)}}
+@media (max-width:900px){.fl-arr{display:none}.fl2 li{flex:0 0 min(74vw,290px)!important}.fl2{margin-inline:-4px}.fl-nav{display:none}}
 </style>
 </head>
 <body>
@@ -743,15 +757,15 @@ html,body{overflow-x:clip}
           <p>Шесть материалов и игра открыты для всех. Почитайте или послушайте, чтобы понять, ваш ли это вайб.</p>
           <a class="btn btn-pine" href="https://lezruk.online" target="_blank" rel="noopener">Попробовать бесплатно</a>
         </div>
-        <ul class="free-list">
-          <li><img width="860" height="479" src="img/a_pravila.webp" alt="" loading="lazy"><span>Правила хорошего секса</span></li>
-          <li><img width="520" height="390" src="img/p7.webp" alt="" loading="lazy"><span>Подкаст «Бытовуха»</span></li>
-          <li><img width="860" height="645" src="img/ryukzak.webp" alt="" loading="lazy"><span>Мой гендерквирный рюкзак</span></li>
-          <li><img width="860" height="484" src="img/a_mezhdu.webp" alt="" loading="lazy"><span>Читай между строк</span></li>
-          <li><img width="860" height="484" src="img/a_sliyanie.webp" alt="" loading="lazy"><span>Эмоциональное слияние</span></li>
-          <li><img width="520" height="390" src="img/p15.webp" alt="" loading="lazy"><span>Подкаст «Советский и постсоветский опыт»</span></li>
-                  <li><img width="720" height="900" src="img/games/cover-bylo.webp" alt="" loading="lazy"><span>Игра «Было или выдумали?»</span></li>
-        </ul>
+        <div class="fl-wrap"><ul class="free-list fl2">
+          <li><img width="860" height="479" src="img/a_pravila.webp" alt="" loading="lazy"><div><span class="fl-k">Гайд</span><b>Правила хорошего секса</b><p>Секс-анкета и пять историй о том, как менялось отношение к сексу.</p></div></li>
+          <li><img width="520" height="390" src="img/p7.webp" alt="" loading="lazy"><div><span class="fl-k">Подкаст</span><b>Бытовуха</b><p>Как мы ведём быт. Надя и Вика решили жить в разных квартирах, а Крис переехала к жене в Бразилию.</p></div></li>
+          <li><img width="860" height="484" src="img/a_sliyanie.webp" alt="" loading="lazy"><div><span class="fl-k">Статья</span><b>Эмоциональное слияние</b><p>Психологиня о стереотипе в ВЛВ-отношениях с опорой на исследования.</p></div></li>
+          <li><img width="860" height="484" src="img/a_mezhdu.webp" alt="" loading="lazy"><div><span class="fl-k">Проза</span><b>Читай между строк</b><p>Отрывок из книги тони лашден «на углу Незалежнасці».</p></div></li>
+          <li><img width="860" height="645" src="img/ryukzak.webp" alt="" loading="lazy"><div><span class="fl-k">Перевод</span><b>Мой гендерквирный рюкзак</b><p>Эссе из книги «Небинарные мемуары».</p></div></li>
+          <li><img width="520" height="390" src="img/p15.webp" alt="" loading="lazy"><div><span class="fl-k">Подкаст</span><b>Советский и постсоветский опыт</b><p>Говорим с феминистской философкой и издательницей журнала «Остров» Ольгертой Харитоновой.</p></div></li>
+          <li class="fl-game"><img width="720" height="900" src="img/games/cover-bylo.webp" alt="" loading="lazy"><div><span class="fl-k">Игра</span><b>Было или выдумали?</b><p>Истории из «Острова», книг и интервью. Отличите правду от фактов, которые придумали мы.</p></div></li>
+        </ul><div class="fl-nav"><button class="fl-arr fl-prev" type="button" aria-label="Назад">←</button><button class="fl-arr fl-next" type="button" aria-label="Вперёд">→</button></div></div>
       </div>
       <div class="cta-row"><a class="btn btn-pine btn-big" href="#price">Хочу в Лес <span aria-hidden="true">→</span></a><span class="cta-note">Можно оплатить российской или зарубежной картой</span></div>
     </div>
@@ -952,7 +966,7 @@ html,body{overflow-x:clip}
       <div class="price-card">
         <div>
           <h2>Подписка на «Лес рук»</h2>
-          <span class="first-badge">Первый месяц в Telegram и на Boosty</span>
+          <span class="first-badge">Первый месяц в Telegram</span>
           <p class="amount"><s>10<span class="cur">€</span></s> <span class="now">7<span class="cur">€</span></span><small>около 700 ₽</small></p>
           <p class="then">Дальше 10 € или 1000 ₽ в месяц. Можно оплатить сразу 3 месяца за 27 € (около 2700 ₽) или полгода за 51 € (около 5100 ₽).</p>
           <ul>
@@ -967,7 +981,6 @@ html,body{overflow-x:clip}
           <a class="btn btn-main" href="https://telegram.me/tribute/app?startapp=sqZc" target="_blank" rel="noopener">Подписаться в Telegram</a>
           <a class="btn btn-ghost" href="https://boosty.to/lezruk" target="_blank" rel="noopener">Подписаться на Boosty</a>
           <a class="btn btn-gift" href="/gift"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Zm-1-4h18v4H3V7Zm9 0v14M12 7c-1.5-3-5-3.5-5-1.2C7 7 9 7 12 7Zm0 0c1.5-3 5-3.5 5-1.2C17 7 15 7 12 7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Подарить к Новому году</a>
-          <p class="fine">Ссылка на Telegram не открывается? Найдите в Telegram нашего бота @lezruk_bot и нажмите в нём «💳 Оформить подписку».</p>
           <p class="fine">Оплата российской и зарубежной картой. Отменить подписку можно в любой момент, доступ сохранится до конца оплаченного периода.</p>
         </div>
       </div>
@@ -1031,5 +1044,6 @@ if(bar){const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight
 <script src="typo.js"></script>
 <script>(function(){var w=["свидания", "секс", "телесность", "деньги и работу", "историю", "что-то своё"],e=document.getElementById("qtype");if(!e)return;var i=0,j=0,del=false;function t(){var s=w[i];e.textContent=s.slice(0,j);if(!del&&j<s.length){j++;setTimeout(t,90)}else if(!del){del=true;setTimeout(t,1600)}else if(j>0){j--;setTimeout(t,40)}else{del=false;i=(i+1)%w.length;setTimeout(t,300)}}t()})();</script>
 <script src="analytics.js"></script>
+<script>(function(){var w=document.querySelector('.fl-wrap');if(!w)return;var u=w.querySelector('.fl2'),p=w.querySelector('.fl-prev'),n=w.querySelector('.fl-next');function st(){p.disabled=u.scrollLeft<4;n.disabled=u.scrollLeft+u.clientWidth>=u.scrollWidth-4}function go(d){var li=u.querySelector('li');u.scrollBy({left:d*(li.offsetWidth+18),behavior:'smooth'})}p.onclick=function(){go(-1)};n.onclick=function(){go(1)};u.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st()})();</script>
 </body>
 </html>
