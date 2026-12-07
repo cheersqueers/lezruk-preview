@@ -116,7 +116,7 @@ section{padding-block:88px}
 .next .btn{margin-top:auto;align-self:flex-start}
 .past{display:grid;gap:18px}
 .past h3{font-size:24px;color:var(--ghost)}
-.past-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.past-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.past-list .past-card b{font-size:15px}
 .past-card{background:rgba(221,238,231,.06);border:1px solid rgba(221,238,231,.14);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .past-card img{aspect-ratio:3/4;object-fit:cover;width:100%;height:auto;display:block}
 .past-card .b{padding:14px 16px 18px;display:grid;gap:6px}
@@ -654,6 +654,26 @@ html,body{overflow-x:clip}
 .fl-arr:disabled{opacity:.3;cursor:default}
 @media (hover:hover) and (pointer:fine){.fl-arr:not(:disabled):hover{background:var(--pine);color:var(--linen)}}
 @media (max-width:900px){.fl-arr{display:none}.fl2 li{flex:0 0 min(74vw,290px)!important}.fl2{margin-inline:-4px}.fl-nav{display:none}}
+.fee-poster{position:relative;aspect-ratio:3/4;width:100%;align-self:stretch;background:radial-gradient(70% 55% at 80% 15%,rgba(235,236,122,.35),transparent 70%),var(--berry);color:var(--ghost);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,3vw,34px);overflow:hidden}
+.fee-poster b{font:400 clamp(30px,2.9vw,44px)/1.02 var(--display);margin-top:auto}@media (max-width:960px){.fee-poster b{font-size:clamp(36px,9vw,56px)}}
+.fee-poster small{font-size:15px;line-height:1.4;color:var(--linen);margin-top:20px}
+@media (max-width:560px){.fee-poster{aspect-ratio:4/3}}
+.fee-s,.fee-s2{position:absolute;color:var(--linen);font-size:44px;top:22px;right:28px}.fee-s2{font-size:22px;top:78px;right:76px}
+.meet-grid{grid-template-columns:1fr!important;gap:44px}
+.next{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.next .body{padding:clamp(26px,4vw,52px);gap:16px}
+.meet .next{border:1.5px solid var(--linen)}
+.past-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.past-nav{display:flex;gap:8px}
+.past-list{display:flex!important;align-items:stretch!important;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.past-list::-webkit-scrollbar{display:none}
+.past-list .past-card{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start}
+.past-card .b{gap:8px}.past-card .b span{font-size:14px;color:var(--linen);opacity:.8}
+.past-list .past-card b{font:400 22px/1.15 var(--display);color:var(--ghost)}
+.past-card .b p{margin:0;font-size:15px;line-height:1.5;color:var(--mint)}
+.past-nav .fl-arr{border-color:var(--linen);color:var(--linen)}.past-nav .fl-arr:not(:disabled):hover{background:var(--linen);color:var(--pine)}
+@media (max-width:900px){.past-list .past-card{flex:0 0 min(74vw,300px)}.past-nav{display:none}}
+@media (max-width:760px){.next{grid-template-columns:1fr}.next img{aspect-ratio:3/4}}
 </style>
 </head>
 <body>
@@ -779,25 +799,34 @@ html,body{overflow-x:clip}
       </div>
       <div class="meet-grid">
         <article class="next">
-          <img src="img/byvshaya.webp" alt="Афиша встречи «С любовью, твоя бывшая»" width="480" height="640" loading="lazy">
+          <img src="img/feeriya.webp" alt="Афиша встречи «Новогодняя ВЛВ-феерия»: ёлка с ножницами и карабином" width="960" height="1280" loading="lazy">
           <div class="body">
-            <span class="tag">Последняя встреча</span>
-            <h3>С любовью, твоя бывшая</h3>
-            <p class="when">26 ноября, онлайн</p>
-            <p>Говорили о дружбе с бывшими. Как понять, что уже можешь дружить, и каково, если бывшая вашей девушки входит в число её лучших подруг.</p>
-            <a class="btn btn-main" href="#price">Хочу на следующую</a>
+            <span class="tag">Следующая встреча</span>
+            <h3>Новогодняя ВЛВ-феерия</h3>
+            <p class="when">Конец декабря, онлайн</p>
+            <p>Большая новогодняя вечеринка для наших читательниц. В&nbsp;этот раз празднуем вместе с&nbsp;подругами из&nbsp;клуба друзей журнала «Незнание» и&nbsp;Write Like a&nbsp;Grrrl, так что на&nbsp;одной встрече соберутся сразу три сообщества.</p>
+            <p>Готовим для вас кучу приколов! Приходите в&nbsp;пижаме или наряжайтесь, только не&nbsp;забудьте блёстки ✨</p>
+            <a class="btn btn-main" href="#price">Хочу на феерию</a>
           </div>
         </article>
         <div class="past">
-          <h3>О чём мы уже говорили</h3>
-          <div class="past-list">
+          <div class="past-head"><h3>О чём мы уже говорили</h3><div class="past-nav"><button class="fl-arr" type="button" data-d="-1" aria-label="Назад">←</button><button class="fl-arr" type="button" data-d="1" aria-label="Вперёд">→</button></div></div>
+          <div class="past-list" id="pastList">
             <article class="past-card">
-              <img src="img/poliamoriya.webp" alt="Афиша встречи «Полиамория: да или нет?»" width="480" height="640" loading="lazy">
-              <div class="b"><b>Полиамория: да или нет?</b><span>29 октября</span></div>
+              <img src="img/byvshaya.webp" alt="Афиша встречи «С любовью, твоя бывшая»" loading="lazy">
+              <div class="b"><span>26 ноября 2026</span><b>С любовью, твоя бывшая</b><p>Говорили о дружбе с бывшими. Как понять, что уже можешь дружить, что в таком общении ок, а что нет, и каково, если бывшая вашей девушки входит в число её лучших подруг.</p></div>
             </article>
             <article class="past-card">
-              <img src="img/svidaniya.webp" alt="Афиша встречи «Разговор о лесных свиданиях»" width="480" height="640" loading="lazy">
-              <div class="b"><b>Разговор о лесных свиданиях</b><span>24 сентября</span></div>
+              <img src="img/poliamoriya.webp" alt="Афиша встречи «Полиамория: да или нет?»" loading="lazy">
+              <div class="b"><span>29 октября 2026</span><b>Полиамория: да или нет?</b><p>Обсуждали полиаморию, открытые отношения и анархию отношений, и как каждая выбирает формат, который подходит ей. Встреча была для всех, в том числе для тех, кто в моногамных отношениях.</p></div>
+            </article>
+            <article class="past-card">
+              <img src="img/svidaniya.webp" alt="Афиша встречи «Разговор о лесных свиданиях»" loading="lazy">
+              <div class="b"><span>24 сентября 2026</span><b>Разговор о лесных свиданиях</b><p>Первая встреча лесного круга. Говорили о свиданиях: какие нравятся, а какие нет, что делать на первом свидании и что на трёхсот первом. Делились историями своих дейтов.</p></div>
+            </article>
+            <article class="past-card">
+              <img src="img/druzhba-vstrecha.webp" alt="Афиша встречи «Женская* дружба»" loading="lazy">
+              <div class="b"><span>22 сентября 2025</span><b>Женская* дружба</b><p>Совместная встреча с Клубом Незнания: знакомство и писательская практика. Говорили о том, почему дружба важна не меньше романтических отношений, и писали сюжеты по своему опыту дружбы.</p></div>
             </article>
           </div>
         </div>
@@ -1045,5 +1074,6 @@ if(bar){const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight
 <script>(function(){var w=["свидания", "секс", "телесность", "деньги и работу", "историю", "что-то своё"],e=document.getElementById("qtype");if(!e)return;var i=0,j=0,del=false;function t(){var s=w[i];e.textContent=s.slice(0,j);if(!del&&j<s.length){j++;setTimeout(t,90)}else if(!del){del=true;setTimeout(t,1600)}else if(j>0){j--;setTimeout(t,40)}else{del=false;i=(i+1)%w.length;setTimeout(t,300)}}t()})();</script>
 <script src="analytics.js"></script>
 <script>(function(){var w=document.querySelector('.fl-wrap');if(!w)return;var u=w.querySelector('.fl2'),p=w.querySelector('.fl-prev'),n=w.querySelector('.fl-next');function st(){p.disabled=u.scrollLeft<4;n.disabled=u.scrollLeft+u.clientWidth>=u.scrollWidth-4}function go(d){var li=u.querySelector('li');u.scrollBy({left:d*(li.offsetWidth+18),behavior:'smooth'})}p.onclick=function(){go(-1)};n.onclick=function(){go(1)};u.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st()})();</script>
+<script>(function(){var l=document.getElementById("pastList");if(!l)return;var bs=document.querySelectorAll(".past-nav .fl-arr");function u(){bs[0].disabled=l.scrollLeft<4;bs[1].disabled=l.scrollLeft+l.clientWidth>=l.scrollWidth-4}bs.forEach(function(b){b.addEventListener("click",function(){var c=l.querySelector(".past-card");l.scrollBy({left:(c.offsetWidth+16)*+b.dataset.d,behavior:"smooth"})})});l.addEventListener("scroll",u,{passive:true});u()})();</script>
 </body>
 </html>
