@@ -120,7 +120,18 @@ h1,h2{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;text-
 .p-more{display:inline-block;margin-top:16px;font-size:15px;color:#fff;text-underline-offset:3px}
 .p-fine{font-size:13px;opacity:.7;margin:12px 0 0}
 @media (max-width:860px){.p-card{grid-template-columns:1fr}.p-buy{border:0;padding:0}}
-@media (max-width:720px){.price .wrap{padding-block:56px 64px}.p-mosaic{grid-template-columns:repeat(5,1fr);top:-12%;left:-30%;right:-30%}.price::after{background:linear-gradient(180deg,rgba(26,48,37,.55) 0,rgba(26,48,37,.92) 30%,rgba(26,48,37,.96) 100%)}.price .wrap{padding-top:150px}}
+@media (max-width:720px){
+.price{background:var(--ghost);color:#fff}
+.p-mosaic{grid-template-columns:repeat(4,1fr);gap:10px;top:-12%;left:-30%;right:-30%;opacity:1}
+.price::after{background:rgba(26,48,37,.35)}
+.price .wrap{padding:90px 16px 90px}
+.p-card{background:var(--berry);border-radius:26px;padding:28px 22px 26px;box-shadow:0 18px 40px rgba(26,48,37,.25)}
+.p-card h2 mark{background:var(--linen)}
+.p-lead{font-size:16px}
+.p-amount{font-size:48px}
+.p-pay .btn{flex:1 1 auto}
+.p-buy{margin-top:4px}
+}
 footer{background:var(--pine-deep);font-size:14px;border-top:1px solid rgba(221,238,231,.12)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px}
 .top-r{display:flex;align-items:center;gap:18px}.login2{font-size:15px;text-decoration:none;opacity:.85;white-space:nowrap}.login2:hover{opacity:1}.top-r .back{white-space:nowrap}
