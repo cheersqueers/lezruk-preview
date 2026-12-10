@@ -682,6 +682,9 @@ html,body{overflow-x:clip}
 .price-card .then{margin:12px 0 0;font-size:15px;color:var(--mint);opacity:.85}
 .why-hand{font:500 clamp(25px,2.3vw,30px)/1.2 Caveat,cursive;color:var(--linen);margin:0 0 10px;transform:rotate(-2deg);transform-origin:left}
 .price-card{align-items:center}
+.price-card .pc-list{margin:0 0 14px;font-size:18px;gap:8px;color:var(--ghost)}
+.price-card ul{font-size:17px}
+.nonprofit .np-top p.np-hand{font:500 clamp(26px,2.4vw,32px)/1.2 Caveat,cursive;color:var(--ghost);margin-top:22px;max-width:560px}
 .pay-row{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}.pay-row .btn{width:100%}
 @media (max-width:480px){.pay-row{grid-template-columns:1fr}}
 @media (max-width:860px){.why-hand{margin:6px 0 6px}}
@@ -1064,7 +1067,7 @@ html,body{overflow-x:clip}
         <div>
           <h2>«Лес рук» это некоммерческая инициатива</h2>
           <p class="big">Да, подписка платная, но прибыль никогда не была нашей целью. Деньги от подписки идут на то, чтобы Лес рос и оставался безопасным местом.</p>
-          
+          <p class="why-hand np-hand">Ваша подписка помогает нам сохранять сообщество и&nbsp;делать доступной культуру, которую пытаются вычеркнуть</p>
         </div>
         <img class="np-art" src="img/w3.webp" alt="" width="800" height="1000" loading="lazy">
       </div>
@@ -1093,7 +1096,12 @@ html,body{overflow-x:clip}
           <p class="pc-amount">7&nbsp;€ / 700&nbsp;₽<small>первый месяц в&nbsp;Telegram или Boosty</small></p>
         </div>
         <div class="pay">
-          <p class="why-hand">Ваша подписка помогает нам сохранять сообщество и&nbsp;делать доступной культуру, которую пытаются вычеркнуть</p>
+          <ul class="pc-list">
+            <li>70+ материалов в «Моём лесу»</li>
+            <li>новые тексты, гайды и подкаст каждый месяц</li>
+            <li>встречи сообщества онлайн</li>
+            <li>бонусы от подруг Леса</li>
+          </ul>
           <div class="pay-row">
             <a class="btn btn-main" href="https://telegram.me/tribute/app?startapp=sqZc" target="_blank" rel="noopener">Подписаться в Telegram</a>
             <a class="btn btn-ghost" href="https://boosty.to/lezruk" target="_blank" rel="noopener">На Boosty</a>
