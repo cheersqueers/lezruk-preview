@@ -11,7 +11,7 @@
 <title>Лес рук</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400&family=Ubuntu:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400&family=Ubuntu:wght@300;400;500;700&family=Caveat:wght@500;600&display=swap">
 <style>
 /* Лес: тёмная хвоя в начале и в конце страницы, светлая поляна посередине. Цвета и шрифты из бренд-гайда «Леса рук». */
 :root{
@@ -677,6 +677,14 @@ html,body{overflow-x:clip}
 .past-nav .fl-arr{border-color:var(--linen);color:var(--linen)}.past-nav .fl-arr:not(:disabled):hover{background:var(--linen);color:var(--pine)}
 @media (max-width:900px){.past-list .past-card{flex:0 0 min(74vw,300px)}.past-nav{display:none}}
 @media (max-width:760px){.next{grid-template-columns:1fr}.next img{aspect-ratio:3/4}}
+.pc-amount{font-family:var(--display);font-size:clamp(48px,6vw,72px);line-height:1;color:var(--linen);margin:22px 0 0;word-spacing:-.12em}
+.pc-amount small{display:block;font:500 26px/1.2 Caveat,cursive;color:var(--ghost);margin-top:8px;word-spacing:normal}
+.price-card .then{margin:12px 0 0;font-size:15px;color:var(--mint);opacity:.85}
+.why-hand{font:500 clamp(25px,2.3vw,30px)/1.2 Caveat,cursive;color:var(--linen);margin:0 0 10px;transform:rotate(-2deg);transform-origin:left}
+.price-card{align-items:center}
+.pay-row{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}.pay-row .btn{width:100%}
+@media (max-width:480px){.pay-row{grid-template-columns:1fr}}
+@media (max-width:860px){.why-hand{margin:6px 0 6px}}
 </style>
 </head>
 <body>
@@ -802,13 +810,13 @@ html,body{overflow-x:clip}
       </div>
       <div class="meet-grid">
         <article class="next">
-          <img src="img/feeriya.webp" alt="Афиша встречи «Новогодняя ВЛВ-феерия»: ёлка с ножницами и карабином" width="960" height="1280" loading="lazy">
+          <img src="img/feeriya-23dek.webp" alt="Афиша встречи «Новогодняя ВЛВ-феерия», 23 декабря, 19:00 по Москве" width="960" height="1280" loading="lazy">
           <div class="body">
             <span class="tag">Следующая встреча</span>
             <h3>Новогодняя ВЛВ-феерия</h3>
-            <p class="when">Конец декабря, онлайн</p>
-            <p>Большая новогодняя вечеринка для наших читательниц. В&nbsp;этот раз празднуем вместе с&nbsp;подругами из&nbsp;клуба друзей журнала «Незнание» и&nbsp;Write Like a&nbsp;Grrrl, так что на&nbsp;одной встрече соберутся сразу три сообщества.</p>
-            <p>Готовим для вас кучу приколов! Приходите в&nbsp;пижаме или наряжайтесь, только не&nbsp;забудьте блёстки ✨</p>
+            <p class="when">23&nbsp;декабря, 19:00 по&nbsp;Москве, онлайн</p>
+            <p>Большая новогодняя вечеринка вместе с&nbsp;подругами из&nbsp;клуба друзей журнала «Незнание» и&nbsp;Write Like a&nbsp;Grrrl. На&nbsp;одной встрече соберутся сразу три сообщества.</p>
+            <p>Играем в&nbsp;командную блиц-игру с&nbsp;абсурдными заданиями, а&nbsp;судья ставит баллы. Приходите в&nbsp;пижаме или наряжайтесь, только не&nbsp;забудьте блёстки ✨</p>
             <a class="btn btn-main" href="#price">Хочу на феерию</a>
           </div>
         </article>
@@ -1081,23 +1089,16 @@ html,body{overflow-x:clip}
       
       <div class="price-card">
         <div>
-          <h2>Подписка на «Лес рук»</h2>
-          <span class="first-badge">Первый месяц в Telegram</span>
-          <p class="amount"><s>10<span class="cur">€</span></s> <span class="now">7<span class="cur">€</span></span><small>около 700 ₽</small></p>
-          <p class="then">Дальше 10 € или 1000 ₽ в месяц. Можно оплатить сразу 3 месяца за 27 € (около 2700 ₽) или полгода за 51 € (около 5100 ₽).</p>
-          <ul>
-            <li>70+ материалов в «Моём лесу»</li>
-            <li>новые тексты, гайды и подкаст каждый месяц</li>
-            <li>встречи сообщества онлайн</li>
-            <li>бонусы от подруг Леса</li>
-          </ul>
-          <p class="why">Ваша подписка помогает нам сохранять сообщество и делать доступной культуру, которую пытаются вычеркнуть.</p>
+          <h2>Подписка на «Лес рук»</h2>
+          <p class="pc-amount">7&nbsp;€ / 700&nbsp;₽<small>первый месяц в&nbsp;Telegram или Boosty</small></p>
         </div>
         <div class="pay">
-          <a class="btn btn-main" href="https://telegram.me/tribute/app?startapp=sqZc" target="_blank" rel="noopener">Подписаться в Telegram</a>
-          <a class="btn btn-ghost" href="https://boosty.to/lezruk" target="_blank" rel="noopener">Подписаться на Boosty</a>
-          <a class="btn btn-gift" href="/gift"><svg class="gi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Zm-1-4h18v4H3V7Zm9 0v14M12 7c-1.5-3-5-3.5-5-1.2C7 7 9 7 12 7Zm0 0c1.5-3 5-3.5 5-1.2C17 7 15 7 12 7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Подарить к Новому году</a>
-          <p class="fine">Оплата российской и зарубежной картой. Отменить подписку можно в любой момент, доступ сохранится до конца оплаченного периода.</p>
+          <p class="why-hand">Ваша подписка помогает нам сохранять сообщество и&nbsp;делать доступной культуру, которую пытаются вычеркнуть</p>
+          <div class="pay-row">
+            <a class="btn btn-main" href="https://telegram.me/tribute/app?startapp=sqZc" target="_blank" rel="noopener">Подписаться в Telegram</a>
+            <a class="btn btn-ghost" href="https://boosty.to/lezruk" target="_blank" rel="noopener">На Boosty</a>
+          </div>
+          <p class="fine">Дальше 10&nbsp;€ или 1000&nbsp;₽ в&nbsp;месяц. Отменить можно в&nbsp;любой момент.</p>
         </div>
       </div>
     </div>
