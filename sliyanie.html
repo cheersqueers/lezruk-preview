@@ -63,6 +63,9 @@ h1,h2{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;text-
 .a-cred dd{margin:0;font-size:13px;color:var(--pine)}
 .a-cred a{color:var(--berry);text-decoration:none}
 .a-cred a:hover{text-decoration:underline;text-underline-offset:3px}
+.a-about{margin:0 0 22px;padding:2px 0 2px 16px;border-left:3px solid var(--berry);font-size:15px;line-height:1.55;color:#2c3a32;max-width:52ch}
+.a-about b{font-weight:500;color:var(--pine)}
+.a-about a{color:var(--berry);text-underline-offset:3px;white-space:nowrap}
 .a-art{margin:0;transform:rotate(1.5deg)}
 .a-hero .nw{white-space:nowrap}
 @media (max-width:860px){.a-hero br.dk{display:none}}
@@ -104,6 +107,9 @@ h1,h2{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;text-
 @media (max-width:520px){.vq{padding:48px 20px 20px}.vq::before{left:18px;top:-2px;font-size:60px}}
 .inl{margin:2.2em 0;padding:26px 28px;border-radius:22px;background:var(--pine);color:var(--mint);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
 .inl .inl-t{margin:0;flex:1 1 280px;font-family:var(--display);font-size:22px;line-height:1.35;color:var(--ghost)}
+.inl-b{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.inl-b small{font-size:13px;line-height:1.3;opacity:.8}
+@media (max-width:520px){.inl-b{width:100%}.inl-b .btn{width:100%}}
 .price{position:relative;overflow:hidden;background:var(--pine-deep);color:#fff}
 .p-mosaic{position:absolute;top:-45%;left:-12%;right:-12%;display:grid;grid-template-columns:repeat(8,1fr);gap:14px;transform:rotate(-8deg);opacity:.5;pointer-events:none}
 .p-mosaic img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
@@ -149,7 +155,7 @@ html,body{overflow-x:clip}
 .more h2{font-size:clamp(32px,4.4vw,52px);color:var(--ghost);max-width:20ch}
 .more-l{max-width:60ch;margin:16px 0 32px;font-size:18px}
 .cvs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin}
-.cv{flex:0 0 clamp(220px,24vw,260px);scroll-snap-align:start;background:var(--ghost);color:#1f2a24;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.cv{flex:0 0 clamp(220px,24vw,260px);text-decoration:none;scroll-snap-align:start;background:var(--ghost);color:#1f2a24;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .cv img{aspect-ratio:3/4;object-fit:cover;width:100%;height:auto}
 .cv .b{padding:14px 16px 18px;display:grid;gap:6px}
 .cv .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--berry);font-weight:500}
@@ -159,7 +165,7 @@ html,body{overflow-x:clip}
 .cv-more b{font-family:var(--display);font-weight:400;font-size:84px;line-height:1;color:var(--linen)}
 .cv-more span{font-family:var(--display);font-size:23px;line-height:1.2}
 .cv-more em{font-style:normal;font-weight:500;color:var(--linen)}
-.stick{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--berry);color:#fff;box-shadow:0 -6px 24px rgba(26,48,37,.18);transform:translateY(110%);transition:transform .25s ease}
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:40;transition:transform .25s ease,bottom .2s ease;background:var(--berry);color:#fff;box-shadow:0 -6px 24px rgba(26,48,37,.18);transform:translateY(calc(100% + 140px))}
 .stick.on{transform:none}
 .stick .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:12px}
 .stick p{margin:0;font-size:15px;line-height:1.35}
@@ -193,6 +199,7 @@ html,body{overflow-x:clip}
         <span class="a-kicker">Открытый материал «Леса рук»</span>
         <h1>Эмоциональное слияние<br class="dk"> <span class="nw">в&nbsp;<mark>ВЛВ-парах</mark>:</span><br class="dk"> всегда ли это проблема?</h1>
         <p class="a-lead">Первое свидание длиною в неделю и общий Netflix на третий день. Разбираемся, что о слиянии говорят сорок лет исследований и когда близость перестаёт быть опорой.</p>
+        <p class="a-about"><b>«Лес рук»</b> — закрытое сообщество и медиаплатформа для женщин и всех, кому близка ВЛВ-культура. Обычно наши материалы доступны по&nbsp;подписке, этот текст мы открыли для всех. <a href="#price">Как подписаться</a></p>
         <div class="a-act">
           <a class="btn btn-pine" href="#read">Читать бесплатно</a>
           <span class="a-time" aria-label="Время чтения 9 минут">читать 9 минут</span>
@@ -227,7 +234,7 @@ html,body{overflow-x:clip}
 <figure class="fig fig-narrow"><img src="img/sliyanie/bingo.webp" alt="Бинго созависимости: постоянное подстраивание, слияние и отсутствие границ, страх одиночества, избегание конфликтов, чувство вины, эмоциональные качели и другие признаки" width="1018" height="1280" loading="lazy" decoding="async"></figure>
 <aside class="inl">
   <p class="inl-t">В «Лесе рук» больше 70 материалов о ВЛВ-отношениях и культуре. Их можно читать или слушать.</p>
-  <a class="btn btn-main" href="#price">Первый месяц за 7 €</a>
+  <div class="inl-b"><a class="btn btn-main" href="#price">Первый месяц за 7 €</a><small>дальше 10&nbsp;€ или 1000&nbsp;₽ в&nbsp;месяц</small></div>
 </aside>
 <p>В <strong>близости</strong> обе остаются собой, дополняя подруга подругу. Эмоциональное слияние — это одна из составляющих, которая может привести к созависимости. А в созависимости личности растворяются — это может ощущаться приятно, но может опасно вести к потере индивидуальности.</p>
 <p>Для лучшего понимания посмотрим на две пары:</p>
@@ -312,9 +319,9 @@ html,body{overflow-x:clip}
 
   <section class="more">
     <div class="wrap">
-      <h2>Это один из 70+ материалов «Леса рук»</h2>
-      <p class="more-l">Внутри статьи, гайды, переводы и проза о ВЛВ-отношениях, а ещё подкаст и аудиолекции, уже 25+ выпусков. Каждый месяц выходит новое, раз в месяц встречаемся онлайн.</p>
-      <div class="cvs"><article class="cv"><img src="img/a_rasst.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Гайд</span><h3>Переживаем расставание</h3><p>Опора на время, когда вместе с партнёркой теряешь и безопасное пространство.</p></div></article><article class="cv"><img src="img/abuse.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Статья</span><h3>Заботливый абьюз</h3><p>Как распознать насилие, когда оно выглядит как забота.</p></div></article><article class="cv"><img src="img/druzhba.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Гайд</span><h3>Дружба или романтика</h3><p>Вместе с психотерапевткой Ольгой Романовой, с тестом внутри.</p></div></article><article class="cv"><img src="img/ryukzak.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Перевод</span><h3>Мой гендерквирный рюкзак</h3><p>Эссе из книги «Небинарные мемуары».</p></div></article><article class="cv"><img src="img/flirt.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Гайд</span><h3>Гайд по сапфическому флирту</h3><p>31 страница реальных примеров, пошаговых советов и личных историй.</p></div></article><article class="cv"><img src="img/a_mask.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Статья</span><h3>Маск или фем?</h3><p>О стереотипах, касающихся феминности и маскулинности.</p></div></article><a class="cv cv-more" href="#price"><b>70+</b><span>материалов уже ждут вас в «Моём лесу»</span><em>Открыть за 7 € →</em></a></div>
+      <h2>Что ещё почитать и&nbsp;послушать</h2>
+      <p class="more-l">Ещё о близости, границах и трудных моментах в отношениях. Эти тексты и лекции ждут в «Моём лесу», библиотеке для подписчиц, где всего больше 70 материалов.</p>
+      <div class="cvs"><a class="cv" href="#price"><img src="img/a_rasst.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Гайд</span><h3>Переживаем расставание</h3><p>На основе практик психологов, работающих с квир-людьми.</p></div></a><a class="cv" href="#price"><img src="img/abuse.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Статья</span><h3>Заботливый абьюз</h3><p>Как распознать насилие, когда оно выглядит как забота.</p></div></a><a class="cv" href="#price"><img src="img/a_nasilie.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Статья</span><h3>Авторки насилия в сапфических отношениях</h3><p>Продолжение разговора об абьюзе в парах.</p></div></a><a class="cv" href="#price"><img src="img/druzhba.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Гайд</span><h3>Как понять, это дружба или романтика</h3><p>Вместе с психотерапевткой Ольгой Романовой. Внутри тест.</p></div></a><a class="cv" href="#price"><img src="img/pod_head.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Аудиолекция</span><h3>Анархия отношений</h3><p>Альтернативный подход к близости.</p></div></a><a class="cv" href="#price"><img src="img/a_postel.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Статья</span><h3>Постельная смерть: миф или реальность?</h3><p>Правда ли, что в долгих отношениях секса становится меньше.</p></div></a><a class="cv cv-more" href="#price"><b>70+</b><span>материалов уже ждут вас в «Моём лесу»</span><em>Открыть за 7 € →</em></a></div>
     </div>
   </section>
 
@@ -332,7 +339,7 @@ html,body{overflow-x:clip}
           <a class="btn btn-main" href="https://telegram.me/tribute/app?startapp=sqZc" target="_blank" rel="noopener">Подписаться в Telegram</a>
           <a class="btn btn-ghost" href="https://boosty.to/lezruk" target="_blank" rel="noopener">На Boosty</a>
         </div>
-        <p class="p-fine">Российской или зарубежной картой. Отменить можно в&nbsp;любой момент.</p>
+        <p class="p-fine">Дальше 10&nbsp;€ или 1000&nbsp;₽ в&nbsp;месяц. Российской или зарубежной картой. Отменить можно в&nbsp;любой момент.</p>
         <a class="p-more" href="/">Узнать больше о&nbsp;Лесе</a>
         </div>
       </div>
@@ -347,12 +354,13 @@ html,body{overflow-x:clip}
     <nav class="ft-n ft-k" aria-label="Связаться"><a href="https://www.instagram.com/lezruk" target="_blank" rel="noopener">Instagram</a><a href="https://t.me/lezruk_bot?start=pomosh" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a><a href="mailto:hello@lezruk.com">hello@lezruk.com</a></nav>
   </div>
 </footer>
-<div class="stick" id="stick" aria-hidden="true"><div class="wrap"><p>Ещё 70+ материалов в&nbsp;«Лесе&nbsp;рук»<br><b>7 € / 700 ₽ первый месяц</b></p><a class="btn btn-main" href="#price" tabindex="-1">Подписаться</a></div></div>
+<div class="stick" id="stick" aria-hidden="true"><div class="wrap"><p><b>7&nbsp;€ / 700&nbsp;₽ первый месяц</b><br>дальше 10&nbsp;€ или 1000&nbsp;₽</p><a class="btn btn-main" href="#price" tabindex="-1">Подписаться</a></div></div>
 <script>
 (function(){var st=document.getElementById('stick'),pr=document.getElementById('price'),seen=false;
 function f(){var d=document.documentElement,y=window.scrollY+d.clientHeight,top=pr.getBoundingClientRect().top+window.scrollY;
-var on=window.scrollY>d.clientHeight*0.8&&y<top+40&&!document.querySelector('.lr-cc');st.classList.toggle('on',on);}
-window.addEventListener('scroll',f,{passive:true});f();})();
+var cc=document.querySelector('.lr-cc');st.style.bottom=cc?(cc.offsetHeight+20)+'px':'0';
+var on=window.scrollY>d.clientHeight*0.8&&y<top+40;st.classList.toggle('on',on);}
+window.addEventListener('scroll',f,{passive:true});document.addEventListener('click',function(){setTimeout(f,50)});f();})();
 </script>
 <script src="typo.js"></script>
 <script src="analytics.js"></script>
