@@ -46,23 +46,23 @@
   function banner() {
     var css = document.createElement('style');
     css.textContent =
-      '.lr-cc{position:fixed;left:16px;bottom:16px;z-index:50;max-width:400px;width:calc(100% - 32px);' +
-      'background:#1a3025;color:#DDEEE7;border:1px solid rgba(221,238,231,.18);border-radius:20px;' +
-      'padding:18px 20px;box-shadow:0 12px 40px rgba(0,0,0,.28);font:400 15px/1.5 "Ubuntu","Segoe UI",system-ui,sans-serif}' +
-      '.lr-cc p{margin:0 0 14px}' +
-      '.lr-cc .r{display:flex;align-items:center;gap:18px}' +
-      '.lr-cc button{font:500 15px/1 "Ubuntu","Segoe UI",system-ui,sans-serif;cursor:pointer;border:0}' +
-      '.lr-cc .y{background:#EBEC7A;color:#1a3025;border-radius:999px;padding:11px 20px}' +
-      '.lr-cc .n{background:none;color:#DDEEE7;opacity:.8;padding:11px 2px;text-decoration:underline;text-underline-offset:3px}' +
+      '.lr-cc{position:fixed;left:12px;bottom:12px;z-index:50;max-width:calc(100% - 24px);display:flex;align-items:center;gap:12px;' +
+      'background:#F2F0FE;color:#254332;border-radius:999px;padding:6px 6px 6px 16px;' +
+      'box-shadow:0 4px 18px rgba(26,48,37,.16);font:400 13px/1.3 "Ubuntu","Segoe UI",system-ui,sans-serif}' +
+      '.lr-cc p{margin:0}' +
+      '.lr-cc .r{display:flex;align-items:center;gap:10px;flex:none}' +
+      '.lr-cc button{font:500 13px/1 "Ubuntu","Segoe UI",system-ui,sans-serif;cursor:pointer;border:0}' +
+      '.lr-cc .y{background:#254332;color:#EBEC7A;border-radius:999px;padding:9px 16px}' +
+      '.lr-cc .n{background:none;color:#254332;opacity:.65;padding:9px 2px;text-decoration:underline;text-underline-offset:3px}' +
       '.lr-cc .n:hover{opacity:1}' +
-      '.lr-cc button:focus-visible{outline:3px solid #EBEC7A;outline-offset:3px}';
+      '.lr-cc button:focus-visible{outline:2px solid #BB397C;outline-offset:2px}';
     document.head.appendChild(css);
     var el = document.createElement('div');
     el.className = 'lr-cc';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', 'Согласие на статистику');
     el.innerHTML =
-      '<p>Сайт использует куки для анонимной статистики. Так мы делаем его удобнее.</p>' +
+      '<p>Куки для анонимной статистики</p>' +
       '<div class="r"><button type="button" class="y">Ок</button><button type="button" class="n">Без куки</button></div>';
     el.querySelector('.y').onclick = function () { set('yes'); el.remove(); loadGA(); loadPixel(); hit('ok'); };
     el.querySelector('.n').onclick = function () { set('no'); el.remove(); hit('nocookie'); };
