@@ -35,7 +35,7 @@
     s.async = true;
     s.src = 'https://connect.facebook.net/en_US/fbevents.js';
     document.head.appendChild(s);
-    // Только наши события (PageView и InitiateCheckout). Без этой строки пиксель сам отправляет в Meta тексты
+    // Только просмотр страницы (PageView). Нажатия «Подписаться» в Meta не отправляем (решили 10.12.2026 с консультанткой). Без этой строки пиксель сам отправляет в Meta тексты
     // нажатых кнопок и описание страницы (developers.facebook.com/documentation/meta-pixel/advanced, «Manual Only mode»).
     // Решили после проверки пикселя 10.12.2026.
     window.fbq('set', 'autoConfig', false, PIXEL_ID);
@@ -86,7 +86,6 @@
     else if (/instagram\.com/.test(h)) name = 'instagram_click';
     if (name) window.gtag('event', name, { link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname, transport_type: 'beacon' });
     // Для рекламы Meta: нажатие «Подписаться» или «Подарить» = начало оформления. Саму оплату Meta не видит, она в Telegram.
-    if (window.__lrFB && window.fbq && (name === 'subscribe_click' || name === 'gift_click')) window.fbq('track', 'InitiateCheckout', { content_category: name === 'gift_click' ? 'gift' : 'subscription' });
   }, true);
 
   // Свой счётчик без куки (решила Татьяна 7.12.2026): работает и без «Ок», потому что ничего не хранит в браузере
