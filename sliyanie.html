@@ -104,23 +104,23 @@ h1,h2{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;text-
 @media (max-width:520px){.vq{padding:48px 20px 20px}.vq::before{left:18px;top:-2px;font-size:60px}}
 .inl{margin:2.2em 0;padding:26px 28px;border-radius:22px;background:var(--pine);color:var(--mint);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
 .inl .inl-t{margin:0;flex:1 1 280px;font-family:var(--display);font-size:22px;line-height:1.35;color:var(--ghost)}
-.price{background:var(--ghost)}
-.price .wrap{padding-block:48px 64px}
-.p-card{position:relative;overflow:hidden;max-width:880px;margin:0 auto;background:var(--berry);color:#fff;border-radius:28px;padding:36px 32px;display:grid;grid-template-columns:minmax(0,480px) 290px;justify-content:space-between;gap:24px;align-items:center}
-.p-card h2{font-size:clamp(30px,4vw,46px);line-height:1.1;color:#fff;margin:0}
-.p-lead{font-size:17px;margin:12px 0 0;max-width:40ch;opacity:.92}
-.p-amount{font-family:var(--display);font-size:clamp(44px,6vw,60px);line-height:1;color:var(--linen);margin:22px 0 0}
-.p-amount small{display:block;font:400 22px/1.2 Caveat,cursive;color:#fff;margin-top:6px}
-.p-pay{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.p-pay .btn-ghost{border-color:rgba(255,255,255,.75);color:#fff}
+.price{position:relative;overflow:hidden;background:var(--pine-deep);color:#fff}
+.p-mosaic{position:absolute;top:-45%;left:-12%;right:-12%;display:grid;grid-template-columns:repeat(8,1fr);gap:14px;transform:rotate(-8deg);opacity:.5;pointer-events:none}
+.p-mosaic img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.price::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(26,48,37,.93) 0,rgba(26,48,37,.8) 55%,rgba(26,48,37,.55) 100%);pointer-events:none}
+.price .wrap{position:relative;z-index:1;padding-block:80px 88px}
+.p-card{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.35fr 1fr;gap:28px 56px;align-items:center}
+.p-buy{border-left:1px solid rgba(235,236,122,.35);padding-left:56px}
+.p-card h2{font-size:clamp(32px,4.2vw,50px);line-height:1.1;color:#fff;margin:0}
+.p-card h2 mark{background:var(--linen);color:var(--pine-deep);padding:0 .14em;border-radius:.16em}
+.p-lead{font-size:18px;margin:18px 0 0;opacity:.9}
+.p-amount{font-family:var(--display);font-size:clamp(46px,6vw,64px);line-height:1;color:var(--linen);margin:0;word-spacing:-.12em}
+.p-amount small{display:block;font:400 23px/1.2 Caveat,cursive;color:#fff;margin-top:6px;word-spacing:normal}
+.p-pay{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .p-more{display:inline-block;margin-top:16px;font-size:15px;color:#fff;text-underline-offset:3px}
-.p-fine{font-size:13px;opacity:.75;margin:10px 0 0}
-.p-fan{position:relative;height:300px}
-.p-fan img{position:absolute;width:150px;height:200px;object-fit:cover;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.25);border:3px solid #fff}
-.p-fan img:nth-child(1){left:0;top:40px;transform:rotate(-9deg)}
-.p-fan img:nth-child(2){left:60px;top:10px;transform:rotate(3deg);z-index:1}
-.p-fan img:nth-child(3){left:110px;top:70px;transform:rotate(11deg);z-index:2}
-@media (max-width:720px){.p-card{grid-template-columns:1fr;padding:28px 22px}.p-fan{order:-1;height:104px;margin:-4px 0 -8px}.p-fan img{width:60px;height:80px;border-width:2px;border-radius:9px}.p-fan img:nth-child(1){left:0;top:16px}.p-fan img:nth-child(2){left:44px;top:4px}.p-fan img:nth-child(3){left:88px;top:20px}}
+.p-fine{font-size:13px;opacity:.7;margin:12px 0 0}
+@media (max-width:860px){.p-card{grid-template-columns:1fr}.p-buy{border:0;padding:0}}
+@media (max-width:720px){.price .wrap{padding-block:56px 64px}.p-mosaic{grid-template-columns:repeat(5,1fr);top:-12%;left:-30%;right:-30%}.price::after{background:linear-gradient(180deg,rgba(26,48,37,.55) 0,rgba(26,48,37,.92) 30%,rgba(26,48,37,.96) 100%)}.price .wrap{padding-top:150px}}
 footer{background:var(--pine-deep);font-size:14px;border-top:1px solid rgba(221,238,231,.12)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px}
 .top-r{display:flex;align-items:center;gap:18px}.login2{font-size:15px;text-decoration:none;opacity:.85;white-space:nowrap}.login2:hover{opacity:1}.top-r .back{white-space:nowrap}
@@ -309,20 +309,22 @@ html,body{overflow-x:clip}
   </section>
 
   <section class="price" id="price">
+    <div class="p-mosaic" aria-hidden="true"><img src="img/flirt.webp" alt="" loading="lazy"><img src="img/druzhba.webp" alt="" loading="lazy"><img src="img/a_kuni-c.webp" alt="" loading="lazy"><img src="img/abuse.webp" alt="" loading="lazy"><img src="img/p15.webp" alt="" loading="lazy"><img src="img/a_mask.webp" alt="" loading="lazy"><img src="img/ryukzak.webp" alt="" loading="lazy"><img src="img/byvshaya.webp" alt="" loading="lazy"><img src="img/flirt.webp" alt="" loading="lazy"><img src="img/p7.webp" alt="" loading="lazy"><img src="img/a_rasst.webp" alt="" loading="lazy"><img src="img/a_kuni-c.webp" alt="" loading="lazy"><img src="img/poliamoriya.webp" alt="" loading="lazy"><img src="img/p12.webp" alt="" loading="lazy"><img src="img/svidaniya.webp" alt="" loading="lazy"><img src="img/p13.webp" alt="" loading="lazy"><img src="img/p3.webp" alt="" loading="lazy"><img src="img/flirt.webp" alt="" loading="lazy"><img src="img/p14.webp" alt="" loading="lazy"><img src="img/p5.webp" alt="" loading="lazy"><img src="img/a_kuni-c.webp" alt="" loading="lazy"><img src="img/druzhba-vstrecha.webp" alt="" loading="lazy"><img src="img/p6.webp" alt="" loading="lazy"><img src="img/p9.webp" alt="" loading="lazy"><img src="img/p8.webp" alt="" loading="lazy"><img src="img/flirt.webp" alt="" loading="lazy"><img src="img/druzhba.webp" alt="" loading="lazy"><img src="img/a_kuni-c.webp" alt="" loading="lazy"><img src="img/abuse.webp" alt="" loading="lazy"><img src="img/p15.webp" alt="" loading="lazy"><img src="img/a_mask.webp" alt="" loading="lazy"><img src="img/ryukzak.webp" alt="" loading="lazy"><img src="img/byvshaya.webp" alt="" loading="lazy"><img src="img/flirt.webp" alt="" loading="lazy"><img src="img/p7.webp" alt="" loading="lazy"><img src="img/a_rasst.webp" alt="" loading="lazy"><img src="img/a_kuni-c.webp" alt="" loading="lazy"><img src="img/poliamoriya.webp" alt="" loading="lazy"><img src="img/p12.webp" alt="" loading="lazy"><img src="img/svidaniya.webp" alt="" loading="lazy"><img src="img/p13.webp" alt="" loading="lazy"><img src="img/p3.webp" alt="" loading="lazy"><img src="img/flirt.webp" alt="" loading="lazy"><img src="img/p14.webp" alt="" loading="lazy"><img src="img/p5.webp" alt="" loading="lazy"><img src="img/a_kuni-c.webp" alt="" loading="lazy"><img src="img/druzhba-vstrecha.webp" alt="" loading="lazy"><img src="img/p6.webp" alt="" loading="lazy"><img src="img/p9.webp" alt="" loading="lazy"><img src="img/p8.webp" alt="" loading="lazy"><img src="img/flirt.webp" alt="" loading="lazy"><img src="img/druzhba.webp" alt="" loading="lazy"><img src="img/a_kuni-c.webp" alt="" loading="lazy"><img src="img/abuse.webp" alt="" loading="lazy"><img src="img/p15.webp" alt="" loading="lazy"><img src="img/a_mask.webp" alt="" loading="lazy"></div>
     <div class="wrap">
       <div class="p-card">
         <div>
-          <h2>Читать и слушать в&nbsp;«Лесе рук»</h2>
-          <p class="p-lead">Больше 70 статей, гайдов и переводов о&nbsp;ВЛВ-отношениях и культуре. А&nbsp;ещё подкаст и аудиолекции, уже 25+ выпусков, и раз в&nbsp;месяц встречи сообщества онлайн.</p>
-          <p class="p-amount">7 € / 700 ₽<small>первый месяц в&nbsp;Telegram или Boosty</small></p>
-          <div class="p-pay">
-            <a class="btn btn-main" href="https://telegram.me/tribute/app?startapp=sqZc" target="_blank" rel="noopener">Подписаться в Telegram</a>
-            <a class="btn btn-ghost" href="https://boosty.to/lezruk" target="_blank" rel="noopener">На Boosty</a>
-          </div>
-          <p class="p-fine">Российской или зарубежной картой. Отменить можно в&nbsp;любой момент.</p>
-          <a class="p-more" href="/">Узнать больше о&nbsp;Лесе</a>
+        <h2>Читать и&nbsp;слушать в&nbsp;<mark>«Лесе рук»</mark></h2>
+        <p class="p-lead">Больше 70 статей, гайдов и переводов о&nbsp;ВЛВ-отношениях и культуре. А&nbsp;ещё подкаст и аудиолекции, уже 25+ выпусков, и раз в&nbsp;месяц встречи сообщества онлайн.</p>
         </div>
-        <div class="p-fan" aria-hidden="true"><img src="img/druzhba.webp" alt="" loading="lazy"><img src="img/abuse.webp" alt="" loading="lazy"><img src="img/flirt.webp" alt="" loading="lazy"></div>
+        <div class="p-buy">
+        <p class="p-amount">7&nbsp;€ / 700&nbsp;₽<small>первый месяц в&nbsp;Telegram или Boosty</small></p>
+        <div class="p-pay">
+          <a class="btn btn-main" href="https://telegram.me/tribute/app?startapp=sqZc" target="_blank" rel="noopener">Подписаться в Telegram</a>
+          <a class="btn btn-ghost" href="https://boosty.to/lezruk" target="_blank" rel="noopener">На Boosty</a>
+        </div>
+        <p class="p-fine">Российской или зарубежной картой. Отменить можно в&nbsp;любой момент.</p>
+        <a class="p-more" href="/">Узнать больше о&nbsp;Лесе</a>
+        </div>
       </div>
     </div>
   </section>
