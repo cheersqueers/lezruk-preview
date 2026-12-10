@@ -35,6 +35,10 @@
     s.async = true;
     s.src = 'https://connect.facebook.net/en_US/fbevents.js';
     document.head.appendChild(s);
+    // Только наши события (PageView и InitiateCheckout). Без этой строки пиксель сам отправляет в Meta тексты
+    // нажатых кнопок и описание страницы (developers.facebook.com/documentation/meta-pixel/advanced, «Manual Only mode»).
+    // Решили после проверки пикселя 10.12.2026.
+    window.fbq('set', 'autoConfig', false, PIXEL_ID);
     window.fbq('init', PIXEL_ID);
     window.fbq('track', 'PageView');
   }
