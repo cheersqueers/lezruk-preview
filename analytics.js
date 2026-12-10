@@ -71,6 +71,11 @@
     hit('banner');
   }
 
+  // Наши ссылки на оплату. В текстах бывают ссылки на чужие каналы в Tribute (например, «Картофель» в статье
+  // о слиянии): их не считаем нажатием «Подписаться» (исправлено 10.12.2026).
+  var OUR_TRIBUTE = /tribute\/app\?startapp=sqZc(\b|$)/;
+  var OUR_BOOSTY = /boosty\.to\/lezruk(\/|\?|#|$)/;
+
   // Клики по важным ссылкам: оплата идёт в Telegram, поэтому главный сигнал для нас — нажатие «Подписаться».
   // Срабатывает, только если человек нажал «Ок» и счётчик загружен.
   document.addEventListener('click', function (e) {
@@ -78,7 +83,8 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var h = a.href, name = null;
-    if (/tribute\/app/.test(h)) name = /gift/.test(location.pathname) ? 'gift_click' : 'subscribe_click';
+    if (OUR_TRIBUTE.test(h)) name = /gift/.test(location.pathname) ? 'gift_click' : 'subscribe_click';
+    else if (OUR_BOOSTY.test(h)) name = 'boosty_click';
     else if (/lezruk\.online/.test(h)) name = 'login_click';
     else if (/t\.me\/lezruk_bot/.test(h)) name = 'contact_click';
     else if (/survey/.test(h)) name = 'survey_click';
@@ -111,9 +117,11 @@
     if ((navigator.userAgentData && navigator.userAgentData.mobile) || /Mobi|iPhone|iPod|Android/i.test(ua)) return 'm';
     return 'd';
   })();
+  // Какая это страница: главная, статья и т. д. (с 10.12.2026). Нужна, чтобы отделить статью от главной.
+  var PAGE = (location.pathname.replace(/\.html$/, '').replace(/^\/+|\/+$/g, '').toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 30)) || 'home';
   function hit(ev) {
     if (LOCAL) return;
-    var body = JSON.stringify({ e: ev, s: T.source || '', m: T.campaign || '', c: T.content || '', d: DEV });
+    var body = JSON.stringify({ e: ev, s: T.source || '', m: T.campaign || '', c: T.content || '', d: DEV, p: PAGE });
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(SITE_URL, body)) return;
       fetch(SITE_URL, { method: 'POST', body: body, keepalive: true, mode: 'no-cors', credentials: 'omit' });
@@ -134,7 +142,8 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var h = a.href, ev = null;
-    if (/tribute\/app/.test(h)) ev = /gift/.test(location.pathname) ? 'gift' : 'sub';
+    if (OUR_TRIBUTE.test(h)) ev = /gift/.test(location.pathname) ? 'gift' : 'sub';
+    else if (OUR_BOOSTY.test(h)) ev = /gift/.test(location.pathname) ? 'gift_boosty' : 'boosty';
     else if (/lezruk\.online/.test(h)) { ev = 'login'; carryTags(a); }
     else if (/#price$/.test(h)) ev = 'price';
     if (ev) hit(ev);
@@ -153,7 +162,36 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { seen(); io.disconnect(); } }); }, { rootMargin: '0px 0px -40% 0px' });
     io.observe(el);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchPrice); else watchPrice();
+  // Чтение статьи (с 10.12.2026), только на страницах со статьёй (article.a-text или [data-lr-article]).
+  // end — дошли до конца текста статьи. t1/t3/t6 — активное время на странице: 1, 3 и 6 минут.
+  // Активное время считаем как Chartbeat (help.chartbeat.com, «Engagement Tracking»): вкладка открыта,
+  // и за последние 5 секунд было движение: прокрутка, мышь, клавиша (касание добавили сами: на телефоне
+  // листают пальцем). Пока человек ничего не делает
+  // или ушёл на другую вкладку, время не идёт. Один раз за заход, ничего о человеке не узнаём.
+  function watchArticle() {
+    var art = document.querySelector('[data-lr-article]') || document.querySelector('article.a-text');
+    if (!art) return;
+    if (window.IntersectionObserver) {
+      var mark = document.createElement('div');
+      mark.setAttribute('aria-hidden', 'true');
+      mark.style.cssText = 'height:1px;margin:0;padding:0';
+      art.appendChild(mark);
+      var end = once('end');
+      var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { end(); io.disconnect(); } }); });
+      io.observe(mark);
+    }
+    var last = Date.now(), sec = 0, marks = [[60, once('t1')], [180, once('t3')], [360, once('t6')]];
+    var poke = function () { last = Date.now(); };
+    ['scroll', 'mousemove', 'mousedown', 'keydown', 'touchstart', 'focus', 'resize'].forEach(function (n) { window.addEventListener(n, poke, { passive: true }); });
+    var timer = setInterval(function () {
+      if (document.visibilityState !== 'visible' || Date.now() - last > 5000) return;
+      sec++;
+      marks.forEach(function (m) { if (sec >= m[0]) m[1](); });
+      if (sec >= 360) clearInterval(timer);
+    }, 1000);
+  }
+  function watchAll() { watchPrice(); watchArticle(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchAll); else watchAll();
 
   var c = get();
   if (c === 'yes') { loadGA(); loadPixel(); }
