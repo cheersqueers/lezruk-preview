@@ -104,9 +104,16 @@
       return JSON.parse(sessionStorage.getItem('lr-utm') || '{}') || {};
     } catch (e) { return q; }
   })();
+  // Тип устройства без куки и без данных о человеке: телефон (m), планшет (t) или компьютер (d).
+  var DEV = (function () {
+    var ua = navigator.userAgent || '';
+    if (/iPad|Tablet/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 't';
+    if ((navigator.userAgentData && navigator.userAgentData.mobile) || /Mobi|iPhone|iPod|Android/i.test(ua)) return 'm';
+    return 'd';
+  })();
   function hit(ev) {
     if (LOCAL) return;
-    var body = JSON.stringify({ e: ev, s: T.source || '', m: T.campaign || '', c: T.content || '' });
+    var body = JSON.stringify({ e: ev, s: T.source || '', m: T.campaign || '', c: T.content || '', d: DEV });
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(SITE_URL, body)) return;
       fetch(SITE_URL, { method: 'POST', body: body, keepalive: true, mode: 'no-cors', credentials: 'omit' });
