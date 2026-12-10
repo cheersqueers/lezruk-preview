@@ -82,7 +82,7 @@
     if (!window.__lrGA || !window.gtag) return;
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
-    var h = a.href, name = null;
+    var h = a.href, name = null, PAGE_GA = location.pathname.replace(/\.html$/, '').replace(/^\/+|\/+$/g, '');
     if (OUR_TRIBUTE.test(h)) name = /gift/.test(location.pathname) ? 'gift_click' : 'subscribe_click';
     else if (OUR_BOOSTY.test(h)) name = 'boosty_click';
     else if (/lezruk\.online/.test(h)) name = 'login_click';
@@ -90,6 +90,7 @@
     else if (/survey/.test(h)) name = 'survey_click';
     else if (/#price$/.test(h)) name = 'price_click';
     else if (/instagram\.com/.test(h)) name = 'instagram_click';
+    else if (/\/sliyanie(\.html)?([?#]|$)/.test(h) && PAGE_GA !== 'sliyanie') name = 'free_read_click';
     if (name) window.gtag('event', name, { link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname, transport_type: 'beacon' });
     // Для рекламы Meta: нажатие «Подписаться» или «Подарить» = начало оформления. Саму оплату Meta не видит, она в Telegram.
   }, true);
@@ -146,6 +147,8 @@
     else if (OUR_BOOSTY.test(h)) ev = /gift/.test(location.pathname) ? 'gift_boosty' : 'boosty';
     else if (/lezruk\.online/.test(h)) { ev = 'login'; carryTags(a); }
     else if (/#price$/.test(h)) ev = 'price';
+    // Переход в открытую статью «Слияние» с главной (карточка тест-драйва, с 10.12.2026).
+    else if (/\/sliyanie(\.html)?([?#]|$)/.test(h) && PAGE !== 'sliyanie') ev = 'free';
     if (ev) hit(ev);
   }, true);
   // Докуда дочитывают: долистали до середины страницы и увидели блок с ценой. Каждое один раз за заход.
