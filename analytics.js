@@ -122,7 +122,7 @@
   var PAGE = (location.pathname.replace(/\.html$/, '').replace(/^\/+|\/+$/g, '').toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 30)) || 'home';
   function hit(ev) {
     if (LOCAL) return;
-    var body = JSON.stringify({ e: ev, s: T.source || '', m: T.campaign || '', c: T.content || '', d: DEV, p: PAGE });
+    var body = JSON.stringify({ e: ev, s: T.source || '', m: T.campaign || '', c: T.content || '', d: DEV, p: PAGE, v: 2 });
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(SITE_URL, body)) return;
       fetch(SITE_URL, { method: 'POST', body: body, keepalive: true, mode: 'no-cors', credentials: 'omit' });
@@ -162,7 +162,7 @@
     var el = document.getElementById('price');
     if (!el || !window.IntersectionObserver) return;
     var seen = once('price_seen');
-    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { seen(); io.disconnect(); } }); }, { rootMargin: '0px 0px -40% 0px' });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { seen(); offer(); io.disconnect(); } }); }, { rootMargin: '0px 0px -40% 0px' });
     io.observe(el);
   }
   // Чтение статьи (с 10.12.2026), только на страницах со статьёй (article.a-text или [data-lr-article]).
@@ -193,7 +193,37 @@
       if (sec >= 360) clearInterval(timer);
     }, 1000);
   }
-  function watchAll() { watchPrice(); watchArticle(); }
+  // Другие места с ценой (с 11.12.2026): плашка внизу экрана (#stick, показывается классом .on) и предложение
+  // внутри статьи ([data-lr-offer]). offer_seen — человек увидел цену хоть где-то, один раз за заход.
+  var offer = once('offer_seen');
+  function watchOffers() {
+    var st = document.getElementById('stick');
+    if (st && window.MutationObserver) {
+      var ss = once('stick_seen');
+      var chk = function () { if (st.classList.contains('on')) { ss(); offer(); } };
+      new MutationObserver(chk).observe(st, { attributes: true, attributeFilter: ['class'] });
+      chk();
+    }
+    var inl = document.querySelectorAll('[data-lr-offer]');
+    if (inl.length && window.IntersectionObserver) {
+      var is = once('inline_seen');
+      var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { is(); offer(); io.disconnect(); } }); }, { threshold: 0.5 });
+      [].forEach.call(inl, function (el) { io.observe(el); });
+    }
+  }
+  // Сколько времени страница была открыта на экране (с 11.12.2026): v5, v15, v30, v60, v180 — прошло 5, 15, 30 секунд,
+  // 1 и 3 минуты, пока вкладка видна. Отсюда распределение «до 5 с, 5–15 с, … больше 3 мин». Здесь время идёт,
+  // даже если человек просто читает и не листает; «активное» время (t1/t3/t6) строже.
+  function watchTime() {
+    var sec = 0, marks = [[5, once('v5')], [15, once('v15')], [30, once('v30')], [60, once('v60')], [180, once('v180')]];
+    var timer = setInterval(function () {
+      if (document.visibilityState !== 'visible') return;
+      sec++;
+      marks.forEach(function (m) { if (sec >= m[0]) m[1](); });
+      if (sec >= 180) clearInterval(timer);
+    }, 1000);
+  }
+  function watchAll() { watchPrice(); watchArticle(); watchOffers(); watchTime(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchAll); else watchAll();
 
   var c = get();
