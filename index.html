@@ -1148,6 +1148,7 @@ html,body{overflow-x:clip}
             <a class="btn btn-ghost" href="https://boosty.to/lezruk" target="_blank" rel="noopener">На Boosty</a>
           </div>
           <p class="fine">Дальше 10&nbsp;€ или 1000&nbsp;₽ в&nbsp;месяц. Отменить можно в&nbsp;любой момент.</p>
+          <div data-lr-why="dark"></div>
         </div>
       </div>
     </div>
@@ -1212,6 +1213,7 @@ if(bar){const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight
 <script src="typo.js"></script>
 <script>(function(){var w=["свидания", "секс", "телесность", "деньги и работу", "историю", "что-то своё"],e=document.getElementById("qtype");if(!e)return;var i=0,j=0,del=false;function t(){var s=w[i];e.textContent=s.slice(0,j);if(!del&&j<s.length){j++;setTimeout(t,90)}else if(!del){del=true;setTimeout(t,1600)}else if(j>0){j--;setTimeout(t,40)}else{del=false;i=(i+1)%w.length;setTimeout(t,300)}}t()})();</script>
 <script src="analytics.js"></script>
+<script src="why.js" defer></script>
 <script>(function(){var w=document.querySelector('.fl-wrap');if(!w)return;var u=w.querySelector('.fl2'),p=w.querySelector('.fl-prev'),n=w.querySelector('.fl-next');function st(){p.disabled=u.scrollLeft<4;n.disabled=u.scrollLeft+u.clientWidth>=u.scrollWidth-4}function go(d){var li=u.querySelector('li');u.scrollBy({left:d*(li.offsetWidth+18),behavior:'smooth'})}p.onclick=function(){go(-1)};n.onclick=function(){go(1)};u.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st()})();</script>
 <script>(function(){var l=document.getElementById("pastList");if(!l)return;var bs=document.querySelectorAll(".past-nav .fl-arr");function u(){bs[0].disabled=l.scrollLeft<4;bs[1].disabled=l.scrollLeft+l.clientWidth>=l.scrollWidth-4}bs.forEach(function(b){b.addEventListener("click",function(){var c=l.querySelector(".past-card");l.scrollBy({left:(c.offsetWidth+16)*+b.dataset.d,behavior:"smooth"})})});l.addEventListener("scroll",u,{passive:true});u()})();</script>
 </body>
