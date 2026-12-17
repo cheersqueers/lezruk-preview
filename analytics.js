@@ -223,7 +223,72 @@
       if (sec >= 180) clearInterval(timer);
     }, 1000);
   }
-  function watchAll() { watchPrice(); watchArticle(); watchOffers(); watchTime(); }
+  // Карта страницы (с 17.12.2026, решила Татьяна): докуда долистали, на каком блоке ушли и что нажимали.
+  // Блоки — заголовки h2, секции без заголовка (первый экран) и подвал, по порядку на странице: «03·Что вас ждёт внутри».
+  // Блок «увиден», когда его верх попал на экран. Нажатия — ссылки, кнопки и раскрытые вопросы (summary), подписью
+  // «номер блока·текст». Всё копится и уходит одной пачкой, когда человек уходит со страницы или сворачивает вкладку.
+  // Ничего не храним в браузере и не узнаём человека: на сервер идут только подписи блоков и кнопок.
+  var MAP_URL = SITE_URL;
+  function watchMap() {
+    var SEC_NAME = { hero: 'Первый экран', 'hero-m': 'Первый экран', 'a-hero': 'Начало статьи', gh: 'Первый экран' };
+    var els = [].filter.call(document.querySelectorAll('section, h2, footer'), function (el) {
+      if (el.closest('.lr-cc')) return false;
+      if (!el.getClientRects().length) return false; // скрытые (например, вариант для другого экрана) не считаем
+      if (el.tagName === 'SECTION') return !el.querySelector('h2');
+      return true;
+    });
+    if (!els.length) return;
+    var clean = function (t) { return String(t || '').replace(/\s+/g, ' ').trim().slice(0, 48); };
+    var label = function (el, i) {
+      var name = el.tagName === 'FOOTER' ? 'Подвал' : el.tagName === 'H2' ? clean(el.textContent) :
+        (el.getAttribute('aria-label') || SEC_NAME[(el.className || '').split(' ').filter(function (c) { return SEC_NAME[c]; })[0]] || el.id || 'Блок без заголовка');
+      return (i < 10 ? '0' : '') + i + '·' + clean(name);
+    };
+    var L = els.map(label), seen = {}, fresh = [], deep = -1, sentDeep = '', clicks = [];
+    // «Дошли до блока» — верх блока хоть раз оказался выше нижнего края экрана. Считаем по прокрутке, а не по
+    // IntersectionObserver: при быстром пролистывании короткий заголовок может проскочить экран целиком.
+    // Переход по якорю (например, «Цена») тоже засчитывает все блоки выше: по положению на странице они пройдены.
+    var check = function () {
+      var bottom = window.innerHeight * 0.85;
+      var end = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4; // долистали до самого низа
+      for (var i = deep + 1; i < els.length; i++) {
+        if (!end && els[i].getBoundingClientRect().top > bottom) break;
+        seen[i] = true; fresh.push(L[i]); deep = i;
+      }
+    };
+    var ticking = false;
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; check(); }); } }, { passive: true });
+    window.addEventListener('resize', check, { passive: true });
+    check();
+    var blockOf = function (node) {
+      var k = -1;
+      for (var i = 0; i < els.length; i++) {
+        var pos = els[i].compareDocumentPosition(node);
+        if (els[i] === node || els[i].contains(node) || (pos & Node.DOCUMENT_POSITION_FOLLOWING)) k = i; else break;
+      }
+      return k < 0 ? '00' : (k < 10 ? '0' : '') + k;
+    };
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('a[href], button, summary, [role=button]');
+      if (!t || t.closest('.lr-cc')) return;
+      var txt = clean(t.getAttribute('aria-label') || t.textContent) || clean((t.getAttribute('href') || '').replace(/^https?:\/\//, ''));
+      if (txt && clicks.length < 20) clicks.push(blockOf(t) + '·' + txt);
+    }, true);
+    var flush = function () {
+      var x = deep >= 0 ? L[deep] : '';
+      if (!fresh.length && !clicks.length && x === sentDeep) return;
+      if (LOCAL) { fresh = []; clicks = []; sentDeep = x; return; }
+      var body = JSON.stringify({ e: 'map', p: PAGE, n: fresh, c: clicks, x: x, px: sentDeep });
+      fresh = []; clicks = []; sentDeep = x;
+      try {
+        if (navigator.sendBeacon && navigator.sendBeacon(MAP_URL, body)) return;
+        fetch(MAP_URL, { method: 'POST', body: body, keepalive: true, mode: 'no-cors', credentials: 'omit' });
+      } catch (e) {}
+    };
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
+    window.addEventListener('pagehide', flush);
+  }
+  function watchAll() { watchPrice(); watchArticle(); watchOffers(); watchTime(); watchMap(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchAll); else watchAll();
 
   var c = get();
