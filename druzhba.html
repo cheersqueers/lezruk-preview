@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Как понять, это дружба или романтика · Лес рук</title>
+<meta name="description" content="Отрывок из гайда «Леса рук» с психотерапевткой Ольгой Романовой: откуда путаница между дружбой и влюблённостью, как разобраться в своих чувствах и какие вопросы задать себе.">
+<meta property="og:title" content="Как понять, это дружба или романтика">
+<meta property="og:description" content="Отрывок из гайда с психотерапевткой Ольгой Романовой.">
+<meta property="og:image" content="https://lezruk.com/img/druzhba/cover.webp">
+<meta property="og:type" content="article">
+<link rel="icon" type="image/svg+xml" href="img/icon.svg?v=3"><link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png?v=3"><link rel="apple-touch-icon" href="img/icon-180.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400&family=Ubuntu:wght@300;400;500;700&family=Caveat:wght@500;600&display=swap">
+<style>
+:root{
+  --pine:#254332;--pine-deep:#1a3025;--mint:#DDEEE7;--linen:#EBEC7A;--berry:#BB397C;--ghost:#F2F0FE;
+  --display:"Philosopher","Georgia",serif;--text:"Ubuntu","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pine-deep);color:var(--mint);font-family:var(--text);font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+@media (min-width:700px){.wrap{padding-inline:40px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 26px;border-radius:999px;font:500 16px/1 var(--text);text-decoration:none;border:1.5px solid transparent;transition:transform .15s ease,background .15s ease}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px)}}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--linen);outline-offset:3px}
+.btn-main{background:var(--linen);color:var(--pine-deep)}
+.btn-main:hover{background:#f4f59a}
+.btn-ghost{border-color:rgba(242,240,254,.6);color:var(--ghost)}
+.btn-ghost:hover{background:rgba(242,240,254,.1)}
+
+.top{position:sticky;top:0;z-index:10;background:#1a3025}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:22px;color:var(--ghost)}
+.brand img{width:36px;height:36px;border-radius:50%}
+.top .btn{padding:10px 18px;font-size:15px}
+
+
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--linen)}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+
+.a-hero{background:var(--ghost);color:#1f2a24;position:relative;overflow:hidden}
+.a-hero::before{content:"";position:absolute;width:620px;height:620px;right:-140px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(235,236,122,.75),rgba(235,236,122,0) 68%);pointer-events:none}
+.a-hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr);gap:48px;align-items:center;padding-block:48px 64px}
+.a-kicker{display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--berry)}
+.a-hero h1{font-size:clamp(38px,4.4vw,58px);line-height:1.05;color:var(--pine);margin:14px 0 18px}
+.a-hero mark{white-space:nowrap;background:var(--linen);color:var(--pine);padding:0 .12em;border-radius:.18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.a-lead{font-size:19px;line-height:1.55;margin:0 0 26px;max-width:46ch;color:#2c3a32}
+.a-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-bottom:30px}
+.btn-pine{background:var(--pine);color:var(--ghost)}
+.btn-pine:hover{background:#2f5640}
+.a-time{font-family:"Caveat",cursive;font-size:30px;line-height:1;color:var(--berry);transform:rotate(-4deg);display:inline-flex;align-items:center;gap:8px}
+.a-time::before{content:"";width:34px;height:20px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 20'%3E%3Cpath d='M2 14c6-9 15-11 26-6m0 0-6-5m6 5-7 3' fill='none' stroke='%23BB397C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");transform:scaleX(-1)}
+.a-cred{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0;padding-top:14px;border-top:1px solid rgba(37,67,50,.14)}
+.a-cred div{display:flex;gap:6px;align-items:baseline}
+.a-cred dt{font-size:13px;color:#6b7a71}
+.a-cred dd{margin:0;font-size:13px;color:var(--pine)}
+.a-cred a{color:var(--berry);text-decoration:none}
+.a-cred a:hover{text-decoration:underline;text-underline-offset:3px}
+.a-hero .a-about{margin-bottom:26px}.a-about{margin:0 0 22px;padding:2px 0 2px 16px;border-left:3px solid var(--berry);font-size:15px;line-height:1.55;color:#2c3a32;max-width:52ch}
+.a-about b{font-weight:500;color:var(--pine)}
+.a-about a{color:var(--berry);text-underline-offset:3px;white-space:nowrap}
+.a-art{margin:0;transform:rotate(1.5deg)}
+.a-hero .nw{white-space:nowrap}
+@media (max-width:860px){.a-hero br.dk{display:none}}
+.a-art img{width:100%;height:auto;border-radius:28px;box-shadow:0 18px 50px rgba(37,67,50,.22)}
+@media (max-width:860px){.a-hero .wrap{grid-template-columns:1fr;gap:26px;padding-block:20px 44px}.a-art{order:-1;transform:none}.a-hero::before{width:420px;height:420px;top:120px}}
+.a-body{border-top:1px solid rgba(37,67,50,.12)}
+.a-body{background:var(--ghost);color:#1f2a24}
+.a-body .wrap{padding-block:56px 72px}
+.a-text{max-width:68ch;margin:0 auto}
+.a-text p{margin:0 0 1.15em}
+.a-text h2{font-size:clamp(30px,3.6vw,42px);color:var(--pine);margin:1.8em 0 .6em}
+.a-text h3{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.4vw,26px);line-height:1.25;color:var(--berry);margin:1.6em 0 .5em}
+.a-text h2:first-child{margin-top:0}
+.a-text a{color:var(--berry);text-underline-offset:3px}
+.a-text u{text-decoration:none}
+.a-text strong{color:var(--pine)}
+.fig{margin:2em 0}
+.fig img{width:100%;height:auto;border-radius:18px}
+.fig figcaption{margin-top:.5em;font-family:Caveat,cursive;font-size:1.35rem;color:var(--moss,#748D82);text-align:center}
+.fig-narrow{max-width:460px;margin-inline:auto}
+
+.pq{margin:2.2em 0;padding:30px 32px;border-radius:24px;position:relative}
+.pq p{margin:0;font-family:var(--display);font-size:clamp(24px,2.7vw,31px);line-height:1.3}
+.pq-y{background:var(--linen);color:var(--pine)}
+
+.pq-b{background:var(--berry);color:var(--ghost)}
+.pq-k{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--linen);margin-bottom:10px}
+.pq-l{background:none;border-top:2px solid var(--pine);border-bottom:2px solid var(--pine);border-radius:0;padding:26px 0;text-align:center}
+.pq-l p{color:var(--pine);font-size:clamp(26px,3vw,36px)}
+.pq-a{display:block;margin-top:12px;font-family:"Caveat",cursive;font-size:26px;color:var(--berry)}
+.stat{margin:2.2em 0;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:26px 30px;border-radius:24px;background:var(--pine);color:var(--mint)}
+.stat b{font-family:var(--display);font-weight:400;font-size:clamp(56px,7vw,84px);line-height:1;color:var(--linen)}
+.stat p{margin:0;font-size:18px;line-height:1.5}
+@media (max-width:520px){.stat{grid-template-columns:1fr;gap:8px}.pq{padding:24px 22px}}
+.vq{margin:2em 0;padding:26px 28px 22px 64px;background:#fff;border-radius:22px;box-shadow:0 1px 0 rgba(37,67,50,.12);position:relative;font-size:17px;line-height:1.65;color:#2c3a32}
+.vq::before{content:"«";position:absolute;left:20px;top:4px;font-family:var(--display);font-size:72px;line-height:1;color:var(--berry)}
+.vq p{margin:0 0 .8em}
+.vq p:last-child{margin-bottom:0}
+@media (max-width:520px){.vq{padding:48px 20px 20px}.vq::before{left:18px;top:-2px;font-size:60px}}
+.offer{margin:2.2em 0;padding:24px 26px;border:2px solid var(--pine);border-radius:22px;background:#fff}
+.of-t{margin:0 0 10px!important;font-size:17px;line-height:1.5;color:#2c3a32}
+.of-p{margin:0 0 16px!important;font-size:15px;line-height:1.4;color:#4a5a51}
+.of-p b{font-family:var(--display);font-weight:400;font-size:24px;color:var(--pine);margin-right:4px}
+.of-b{display:flex;flex-wrap:wrap;gap:10px}
+.of-b .btn{padding:13px 22px;font-size:15px}
+.of-g{border-color:var(--pine);color:var(--pine)}
+.of-g:hover{background:rgba(37,67,50,.08)}
+.a-text .offer a{text-decoration:none}
+.a-text .offer .btn-pine{color:var(--ghost)}
+.a-text .offer .of-g{color:var(--pine)}
+@media (max-width:520px){.offer{padding:20px 18px}.of-b .btn{flex:1 1 100%}}
+.inl{margin:2.2em 0;padding:26px 28px;border-radius:22px;background:var(--pine);color:var(--mint);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.inl .inl-t{margin:0;flex:1 1 280px;font-family:var(--display);font-size:22px;line-height:1.35;color:var(--ghost)}
+.inl-b{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.inl-b small{font-size:13px;line-height:1.3;opacity:.8}
+@media (max-width:520px){.inl-b{width:100%}.inl-b .btn{width:100%}}
+.price{position:relative;overflow:hidden;background:var(--pine-deep);color:#fff}
+.p-mosaic{position:absolute;top:-45%;left:-12%;right:-12%;display:grid;grid-template-columns:repeat(8,1fr);gap:14px;transform:rotate(-8deg);opacity:.5;pointer-events:none}
+.p-mosaic img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.price::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(26,48,37,.93) 0,rgba(26,48,37,.8) 55%,rgba(26,48,37,.55) 100%);pointer-events:none}
+.price .wrap{position:relative;z-index:1;padding-block:80px 88px}
+.p-card{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.35fr 1fr;gap:28px 56px;align-items:center}
+.p-buy{border-left:1px solid rgba(235,236,122,.35);padding-left:56px}
+.p-card h2{font-size:clamp(32px,4.2vw,50px);line-height:1.1;color:#fff;margin:0}
+.p-card h2 mark{background:var(--linen);color:var(--pine-deep);padding:0 .14em;border-radius:.16em}
+.p-lead{font-size:18px;margin:18px 0 0;opacity:.9}
+.p-amount{font-family:var(--display);font-size:clamp(46px,6vw,64px);line-height:1;color:var(--linen);margin:0;word-spacing:-.12em}
+.p-amount small{display:block;font:400 23px/1.2 Caveat,cursive;color:#fff;margin-top:6px;word-spacing:normal}
+.p-pay{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.p-more{display:inline-block;margin-top:16px;font-size:15px;color:#fff;text-underline-offset:3px}
+.p-fine{font-size:13px;opacity:.7;margin:12px 0 0}
+@media (max-width:860px){.p-card{grid-template-columns:1fr}.p-buy{border:0;padding:0}}
+@media (max-width:720px){
+.price{background:var(--ghost);color:#fff}
+.p-mosaic{grid-template-columns:repeat(4,1fr);gap:10px;top:-12%;left:-30%;right:-30%;opacity:1}
+.price::after{background:rgba(26,48,37,.35)}
+.price .wrap{padding:90px 16px 90px}
+.p-card{background:var(--berry);border-radius:26px;padding:28px 22px 26px;box-shadow:0 18px 40px rgba(26,48,37,.25)}
+.p-card h2 mark{background:var(--linen)}
+.p-lead{font-size:16px}
+.p-amount{font-size:48px}
+.p-pay .btn{flex:1 1 auto}
+.p-buy{margin-top:4px}
+}
+footer{background:var(--pine-deep);font-size:14px;border-top:1px solid rgba(221,238,231,.12)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px}
+.top-r{display:flex;align-items:center;gap:18px}.login2{font-size:15px;text-decoration:none;opacity:.85;white-space:nowrap}.login2:hover{opacity:1}.top-r .back{white-space:nowrap}
+@media (max-width:374px){.top .brand{font-size:0;gap:0}}
+footer.ft{background:var(--pine-deep);color:var(--mint);font-size:14px;line-height:1.5;border-top:1px solid rgba(221,238,231,.12)}
+footer.ft .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:12px 32px;padding-block:28px}
+.ft-n{display:flex;flex-wrap:wrap;gap:6px 22px}.ft-k{justify-content:flex-end}
+footer.ft a{color:var(--mint);text-decoration:none;opacity:.85}footer.ft a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
+footer.ft .ft-c{opacity:.7}
+@media (max-width:860px){footer.ft .wrap{grid-template-columns:minmax(0,1fr);gap:14px}.ft-k{justify-content:flex-start}.ft-c{order:3}}
+html,body{overflow-x:clip}
+
+.more{background:var(--pine-deep)}
+.more .wrap{padding-block:64px 24px}
+.more h2{font-size:clamp(32px,4.4vw,52px);color:var(--ghost);max-width:20ch}
+.more-l{max-width:60ch;margin:16px 0 32px;font-size:18px}
+.cvs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin}
+.cv{flex:0 0 clamp(220px,24vw,260px);text-decoration:none;scroll-snap-align:start;background:var(--ghost);color:#1f2a24;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.cv img{aspect-ratio:3/4;object-fit:cover;width:100%;height:auto}
+.cv .b{padding:14px 16px 18px;display:grid;gap:6px}
+.cv .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--berry);font-weight:500}
+.cv h3{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.15;color:var(--pine);margin:0}
+.cv p{font-size:14px;line-height:1.45;margin:0;color:#3c4a42}
+.cv-more{background:var(--berry);color:var(--ghost);text-decoration:none;justify-content:center;gap:12px;padding:26px}
+.cv-more b{font-family:var(--display);font-weight:400;font-size:84px;line-height:1;color:var(--linen)}
+.cv-more span{font-family:var(--display);font-size:23px;line-height:1.2}
+.cv-more em{font-style:normal;font-weight:500;color:var(--linen)}
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:40;transition:transform .25s ease,bottom .2s ease;background:var(--berry);color:#fff;box-shadow:0 -6px 24px rgba(26,48,37,.18);transform:translateY(calc(100% + 140px))}
+.stick.on{transform:none}
+.stick .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:12px}
+.stick p{margin:0;font-size:15px;line-height:1.35}
+.stick b{color:var(--linen);font-weight:500}
+.stick .btn{padding:12px 20px;font-size:15px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.stick{transition:none}}
+.a-art.flat{transform:none}.a-art.flat img{box-shadow:none;border-radius:0}
+.a-body .wrap{padding-bottom:48px}
+.h-dr{font-size:clamp(25px,8.3vw,56px)!important}
+.h-dr span{display:block;white-space:nowrap}
+@media (min-width:861px){.h-dr{font-size:clamp(40px,4.2vw,56px)!important}}
+.lock{margin:2.6em 0 0;padding:30px 28px 28px;border-radius:24px;background:var(--pine);color:var(--mint)}
+.lock>img{width:100%;max-width:400px;height:auto;margin:0 auto 22px}
+.lock .lk-k{display:inline-block;margin:0 0 6px;font-family:"Caveat",cursive;font-weight:600;font-size:32px;line-height:1;color:var(--linen);transform:rotate(-3deg);transform-origin:left center}
+.lock h2{color:#fff;margin:0 0 18px;font-size:clamp(26px,3vw,32px);line-height:1.15}
+.lock ul{list-style:none;padding:0;margin:0}
+.lock li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid rgba(221,238,231,.16);font-size:16px;line-height:1.45}
+.lock li:last-child{border-bottom:1px solid rgba(221,238,231,.16)}
+.lock li::before{content:"";flex:0 0 14px;height:16px;margin-top:3px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 18'%3E%3Crect x='1.5' y='7.5' width='13' height='9' rx='2' fill='none' stroke='%23EBEC7A' stroke-width='1.6'/%3E%3Cpath d='M4.5 7.5V5a3.5 3.5 0 0 1 7 0v2.5' fill='none' stroke='%23EBEC7A' stroke-width='1.6'/%3E%3C/svg%3E")}
+.lock .lk-buy{margin-top:24px}
+.lock .lk-t{margin:0 0 6px;font-size:16px;line-height:1.45;color:var(--mint)}
+.lock .lk-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 20px;line-height:1.1}
+.lock .lk-price b{font-family:var(--display);font-weight:400;font-size:34px;color:var(--linen)}
+.lock .lk-price span{font-size:15px;color:rgba(221,238,231,.8)}
+.lock .of-b{display:flex;flex-wrap:wrap;gap:10px}
+.lock .btn-pine{background:var(--linen);color:var(--pine)}
+.lock .of-g{border-color:rgba(221,238,231,.5);color:var(--mint)}
+@media (max-width:520px){.lock{padding:26px 20px 24px}.lock .of-b .btn{flex:1 1 100%}}
+</style>
+<link rel="stylesheet" href="header.css">
+</head>
+<body>
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-brand" href="/"><img src="img/logo.webp" alt="" width="40" height="40">Лес рук</a>
+    <nav class="sh-nav" aria-label="Разделы">
+      <a class="sh-l" href="/#platform">Мой лес</a>
+      <a class="sh-l" href="/#meet">Встречи</a>
+      <a class="sh-l" href="/#mats">Материалы</a>
+      <a class="sh-l" href="/#faq">Вопросы</a>
+      <a class="sh-gift" href="/gift"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Zm-1-4h18v4H3V7Zm9 0v14M12 7c-1.5-3-5-3.5-5-1.2C7 7 9 7 12 7Zm0 0c1.5-3 5-3.5 5-1.2C17 7 15 7 12 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Подарить</a>
+      <span class="sh-sep" aria-hidden="true"></span>
+      <a class="sh-login" href="https://lezruk.online" target="_blank" rel="noopener">Войти</a>
+      <a class="sh-btn" href="/#price">Подписаться</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="a-hero">
+    <div class="wrap">
+      <div class="a-copy">
+        <span class="a-kicker">Отрывок из гайда «Леса рук»</span>
+        <h1 class="h-dr"><span>Как понять, это дружба</span> <span>или <mark>романтика</mark>?</span></h1>
+        <p class="a-lead">Она красит вам глаза перед вечеринкой, а у вас дома лежит её пижама. Вместе с психотерапевткой Ольгой Романовой разбираемся, откуда берётся путаница и как понять, что вы чувствуете.</p>
+        <p class="a-about"><b>«Лес рук»</b> — закрытое сообщество и медиаплатформа для женщин и всех, кому близка ВЛВ-культура. Здесь три главы из гайда, целиком он открыт по&nbsp;подписке. <a href="#price">Как подписаться</a></p>
+        <dl class="a-cred">
+          <div><dt>Редактура</dt><dd>Аури</dd></div>
+          <div><dt>Иллюстрации</dt><dd>Стася Беленко</dd></div>
+          <div><dt>Комментарии</dt><dd>Ольга Романова, психотерапевтка</dd></div>
+          <div><dt>Время чтения</dt><dd>5 минут</dd></div>
+        </dl>
+      </div>
+      <figure class="a-art flat"><img src="img/druzhba/cover.webp" alt="Иллюстрация: девушка сидит на полу, обняв колени, на стене за ней рисунки с сердцами и вопросами" width="1200" height="600"></figure>
+    </div>
+  </section>
+
+  <section class="a-body">
+    <div class="wrap">
+      <article class="a-text" id="read">
+<h2>О гайде</h2>
+<p>Что это между нами? Многие люди сталкивались с непониманием и смятением по формата отношений с близкими. Однако, мы написали этот текст, потому что женщины и квир-женщины из-за особенностей социализации могут испытывать подобные сомнения чаще.</p>
+<p>Давайте попробуем разобраться почему и что делать. Сначала посмотрим, какие форматы отношений квир-женщин вообще существуют. А потом поговорим о том, как понять, дружба ли происходит или что-то другое и как при этом действовать. Внутри много практических советов от психологини, а также историй квир-женщин о дружеско-романтических отношениях.</p>
+<p>Ниже три главы из гайда. Целиком он, вместе с разделами о форматах отношений и о том, как поговорить с подругой, открыт в «Лесе рук» по подписке.</p>
+<aside class="offer" data-lr-offer="top">
+  <p class="of-t">Это отрывок. Весь гайд и другие текстовые и аудиоматериалы ждут в&nbsp;«Лесе рук» по&nbsp;подписке.</p>
+  <p class="of-p"><b>7&nbsp;€ / 700&nbsp;₽</b> первый месяц</p>
+  <div class="of-b"><a class="btn btn-pine" href="https://telegram.me/tribute/app?startapp=sqZc" target="_blank" rel="noopener">Подписаться в Telegram</a><a class="btn of-g" href="https://boosty.to/lezruk" target="_blank" rel="noopener">На Boosty</a></div>
+</aside>
+<figure class="fig"><img src="img/druzhba/vmeste.webp" alt="Иллюстрация: две девушки на диване пьют чай" width="1200" height="600" loading="lazy" decoding="async"></figure>
+<h2>Почему может возникать путаница</h2>
+<p>Психотерапевтка и клиническая психологиня Ольга Романова:</p>
+<p>«Путаница в чувствах может появляться по разным причинам. Одна из них — недостаток репрезентации сапфических отношений. С детства мы видим бесконечно много гетеросценариев, и культура как будто учит нас распознавать только их. А вот описаний близости между женщинами* почти нет, и это затрудняет понимание собственных переживаний.</p>
+<p>Есть и другая сторона: сами чувства могут быть очень похожими. Романтические отношения нередко включают элементы дружбы, а дружеские связи могут быть настолько близкими, что кто-то счёл бы их романтическими. Поэтому каждый контакт уникален, и простого универсального разделения «где дружба, а где любовь» не существует.</p>
+<p>Путаница может возникать и на телесном уровне. Иногда мы путаем волнение от симпатии с тревогой, смущение от близости с чувством небезопасности. Различить, какое именно это волнение — приятное, будоражащее или наоборот тяжёлое и напряжённое — помогает внимательность к телесным сигналам.</p>
+<p>Кроме того, у многих из нас внутри живут предписания: «что считается дружбой», «что — романтикой». Эти границы заданы культурой, но они могут не подходить лично вам. Полезно задать себе вопрос: а как я сама хочу определять, где для меня дружеское, а где романтическое? Такой внутренний ориентир может оказаться куда надёжнее внешних правил».</p>
+<figure class="fig"><img src="img/druzhba/puten.webp" alt="Иллюстрация: одна девушка красит другой глаза" width="1200" height="600" loading="lazy" decoding="async"></figure>
+<h2>Как понять, чувствуешь ли ты что-то большее</h2>
+<p>Наверное, одна из самых важных задач — это понять, что вы чувствуете и решить, что вы хотите делать по этому поводу. Многие женщины, которые позже поняли, что их привлекают женщины, рассказывают о том, что в школе или в институте, испытывали сильные чувства к своей подруге или подругам. Возможно, эти чувства включали ревность, или злость, в ситуациях когда подруга начинала встречаться с кем-то другим. Тогда не было слов и знаний о квирности, чтобы однозначно определить отношения, но смотря на этот опыт из взрослого возраста, некоторые из них понимают, что это была влюбленность.</p>
+<p>Психотерапевтка и клиническая психологиня Ольга Романова:</p>
+<p>«Разобраться в том, дружба это или что-то большее, помогает внимание к трём сферам: телесной, эмоциональной и когнитивной.</p>
+<p>Телесный отклик — это то, как реагирует ваше тело. Возникает ли возбуждение рядом с этой персоной? Хочется ли прикасаться, приятны ли объятия?</p>
+<p>Эмоциональный отклик — это чувства и переживания. Есть ли нежность, трепет, ожидание встречи? Насколько сильно вы волнуетесь о том, примет ли подруга ваше приглашение, боитесь ли отказа? Такие переживания часто сигнализируют, что интерес выходит за рамки дружбы.</p>
+<p>Когнитивный отклик — это мысли и воображение. Фантазируете ли вы о свиданиях, представляете ли совместное будущее или особые планы только для вас двоих? В дружбе тоже бывают планы, но они обычно более спокойные и устойчивые, а романтические фантазии окрашены иначе. Кроме этих сфер можно смотреть непосредственно на то, как вы себя ведете в этих отношениях».</p>
+<p>Всё очень индивидуально, но если вам хочется «простых и действенных способов», можно воспользоваться таблицей, которую специально для нас составила Ольга Романова. Чем больше проявлений из разных сфер вы набираете, тем больше шансов, что вы испытываете романтические и/или сексуальные переживания.</p>
+<p>Телесные проявления:</p>
+<p>-учащение сердцебиение</p>
+<p>-потоотделение</p>
+<p>-повышенный тонус мышц</p>
+<p>-сексуальное возбуждение (очень опционально и контекстуально)</p>
+<p>Чувства (эмоциональный отклик)</p>
+<p>-смущение</p>
+<p>-неловкость</p>
+<p>-радость от контакта живого или онлайн</p>
+<p>-волнение перед или во время встречи, перед ответом на сообщение (все его телесные признаки выше и в поведении)</p>
+<p>-восхищение/восторженность</p>
+<p>-нежность</p>
+<p>-переживание и тревога о том, что подумает в ответ на идеи/мысли о чём угодно</p>
+<p>Мысли (когнитивный отклик)</p>
+<p>-позвать провести время тет-а-тет</p>
+<p>-фантазии про совместное время вместе</p>
+<p>-сексуальные фантазии</p>
+<p>-желание что-то сделать для человека (что выходит за пределы обычной для вас дружеской заботы и внимания)</p>
+<p>-ожидание встречи/сообщений</p>
+<p>-продумывание ответа более внимательное чем с другими подругами</p>
+<p>-достаточно ли я? (интересная, смешная, красивая)</p>
+<p>Поведение</p>
+<p>-моторная неловкость</p>
+<p>-автоматические привычные действия не получаются</p>
+<p>-заторможенность/ажитация</p>
+<p>-стремление к телесному контакту/избегание его (то, что нетипично для обычного поведения с другими людьми)</p>
+<p>-улыбка от факта сообщений</p>
+<p>-прихорашивание перед встречей</p>
+<p>-проверка интереса в мелочах, например смотрит ли стори</p>
+<p><em>«Я долго мучилась: подруга ли она мне или что-то большее. Не могла понять, это просто сильная связь от того, что наконец-то у тебя есть лучшая подруга, которая по-настоящему видит и принимает тебя такой, какая ты есть… или всё-таки нечто большее. Но в тихих моментах, которые мы проводили вместе, я чувствовала романтическое притяжение. Она красила мне глаза перед вечеринками. У неё была своя пижама у меня дома для ночёвок. Мы вместе ходили на занятия и переписывались записками всё время.</em></p>
+<p><em>На последнем курсе колледжа я сделала самое кринжовое квир-признание, какое только можно вообразить, после месяцев мучительной поэзии на эту тему — устроила пикник, где мы обе признались в своих чувствах. Спустя три года (и одного кота) мы всё ещё вместе. Она остаётся моей лучшей подругой. Она — моя партнёрка. Она — мой дом».</em></p>
+<p><em>— Иззи, 25 лет</em></p>
+<aside class="inl" data-lr-offer="mid">
+  <p class="inl-t">Как начать разговор с подругой и что делать, если она скажет «нет», Ольга Романова разбирает дальше в гайде. Он целиком и другие текстовые и аудиоматериалы ждут в «Лесе рук».</p>
+  <div class="inl-b"><a class="btn btn-main" href="#price">Первый месяц за 7 €</a></div>
+</aside>
+<h2>Какие вопросы задать себе</h2>
+<p>Перед тем, как начинать разговор с подругой, полезно определить, какова ваша цель.</p>
+<p>Вот список вопросов, отвечая на которые, можно составить понимание о своих желаниях и потребностях в этой ситуации:</p>
+<ul><li>Это мои собственные чувства или реакция на поведение другой персоны?</li>
+<li>Чем нынешние ощущения похожи или отличаются от моих прежних дружеских, романтических или сексуальных переживаний?</li>
+<li>Зачем я хочу поднять этот разговор и чего ожидаю от него?</li>
+<li>Хочу ли я просто поделиться чувствами, пригласить на свидание или обозначить симпатию без развития отношений?</li>
+<li>Насколько я готова принять возможный отказ?<br>Какая поддержка мне понадобится, если услышу «нет»?</li>
+<li>Хочу ли я сохранить контакт или лучше будет взять паузу?</li>
+<li>Нужно ли мне сейчас обязательно определять границы между дружеским и романтическим, или я могу понаблюдать и оставить пространство для неопределённости?</li>
+</ul>
+<aside class="lock" data-lr-offer="end" data-lr-why>
+  <img src="img/druzhba/obyatie.webp" alt="" width="1200" height="600" loading="lazy" decoding="async">
+  <p class="lk-k">а дальше в&nbsp;гайде…</p>
+  <h2>Что делать с&nbsp;этими чувствами</h2>
+  <ul>
+    <li>Как поговорить с&nbsp;подругой, к&nbsp;которой испытываешь чувства</li>
+    <li>Как поговорить, если предполагаете, что она в&nbsp;вас влюблена</li>
+    <li>Как принять отказ</li>
+    <li>Как отказать</li>
+    <li>Как общаться потом</li>
+    <li>Какие форматы отношений существуют, кроме чисто дружеских или романтических</li>
+  </ul>
+  <div class="lk-buy">
+    <p class="lk-t">Весь гайд и&nbsp;другие текстовые и&nbsp;аудиоматериалы в&nbsp;«Лесе рук»</p>
+    <p class="lk-price"><b>7&nbsp;€ / 700&nbsp;₽</b><span>первый месяц</span></p>
+    <div class="of-b"><a class="btn btn-pine" href="https://telegram.me/tribute/app?startapp=sqZc" target="_blank" rel="noopener">Подписаться в Telegram</a><a class="btn of-g" href="https://boosty.to/lezruk" target="_blank" rel="noopener">На Boosty</a></div>
+  </div>
+</aside>
+
+      </article>
+    </div>
+  </section>
+
+  <section class="more">
+    <div class="wrap">
+      <h2>Что ещё почитать и&nbsp;послушать</h2>
+      <p class="more-l">Ещё о чувствах, отношениях и разговорах, которые трудно начать. Эти тексты ждут в «Моём лесу», библиотеке для подписчиц, где всего больше 70 материалов.</p>
+      <div class="cvs"><a class="cv" href="#price"><img src="img/a_rasst.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Гайд</span><h3>Переживаем расставание</h3><p>На основе практик психологов, работающих с квир-людьми.</p></div></a><a class="cv" href="#price"><img src="img/abuse.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Статья</span><h3>Заботливый абьюз</h3><p>Как распознать насилие, когда оно выглядит как забота.</p></div></a><a class="cv" href="#price"><img src="img/a_nasilie.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Статья</span><h3>Авторки насилия в сапфических отношениях</h3><p>Продолжение разговора об абьюзе в парах.</p></div></a><a class="cv" href="#price"><img src="img/flirt.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Гайд</span><h3>Сапфический гайд по флирту</h3><p>31 страница реальных примеров, пошаговых советов и личных историй.</p></div></a><a class="cv" href="#price"><img src="img/pod_head.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Аудиолекция</span><h3>Анархия отношений</h3><p>Альтернативный подход к близости.</p></div></a><a class="cv" href="#price"><img src="img/a_postel.webp" alt="" width="480" height="640" loading="lazy" decoding="async"><div class="b"><span class="k">Статья</span><h3>Постельная смерть: миф или реальность?</h3><p>Правда ли, что в долгих отношениях секса становится меньше.</p></div></a><a class="cv cv-more" href="#price"><b>70+</b><span>материалов уже ждут вас в «Моём лесу»</span><em>Открыть за 7 € →</em></a></div>
+    </div>
+  </section>
+
+  <section class="price" id="price">
+    <div class="p-mosaic" aria-hidden="true"><img src="img/flirt.webp" alt="" loading="lazy"><img src="img/druzhba.webp" alt="" loading="lazy"><img src="img/a_kuni-c.webp" alt="" loading="lazy"><img src="img/abuse.webp" alt="" loading="lazy"><img src="img/p15.webp" alt="" loading="lazy"><img src="img/a_mask.webp" alt="" loading="lazy"><img src="img/ryukzak.webp" alt="" loading="lazy"><img src="img/byvshaya.webp" alt="" loading="lazy"><img src="img/flirt.webp" alt="" loading="lazy"><img src="img/p7.webp" alt="" loading="lazy"><img src="img/a_rasst.webp" alt="" loading="lazy"><img src="img/a_kuni-c.webp" alt="" loading="lazy"><img src="img/poliamoriya.webp" alt="" loading="lazy"><img src="img/p12.webp" alt="" loading="lazy"><img src="img/svidaniya.webp" alt="" loading="lazy"><img src="img/p13.webp" alt="" loading="lazy"><img src="img/p3.webp" alt="" loading="lazy"><img src="img/flirt.webp" alt="" loading="lazy"><img src="img/p14.webp" alt="" loading="lazy"><img src="img/p5.webp" alt="" loading="lazy"><img src="img/a_kuni-c.webp" alt="" loading="lazy"><img src="img/druzhba-vstrecha.webp" alt="" loading="lazy"><img src="img/p6.webp" alt="" loading="lazy"><img src="img/p9.webp" alt="" loading="lazy"><img src="img/p8.webp" alt="" loading="lazy"><img src="img/flirt.webp" alt="" loading="lazy"><img src="img/druzhba.webp" alt="" loading="lazy"><img src="img/a_kuni-c.webp" alt="" loading="lazy"><img src="img/abuse.webp" alt="" loading="lazy"><img src="img/p15.webp" alt="" loading="lazy"><img src="img/a_mask.webp" alt="" loading="lazy"><img src="img/ryukzak.webp" alt="" loading="lazy"><img src="img/byvshaya.webp" alt="" loading="lazy"><img src="img/flirt.webp" alt="" loading="lazy"><img src="img/p7.webp" alt="" loading="lazy"><img src="img/a_rasst.webp" alt="" loading="lazy"><img src="img/a_kuni-c.webp" alt="" loading="lazy"><img src="img/poliamoriya.webp" alt="" loading="lazy"><img src="img/p12.webp" alt="" loading="lazy"><img src="img/svidaniya.webp" alt="" loading="lazy"><img src="img/p13.webp" alt="" loading="lazy"><img src="img/p3.webp" alt="" loading="lazy"><img src="img/flirt.webp" alt="" loading="lazy"><img src="img/p14.webp" alt="" loading="lazy"><img src="img/p5.webp" alt="" loading="lazy"><img src="img/a_kuni-c.webp" alt="" loading="lazy"><img src="img/druzhba-vstrecha.webp" alt="" loading="lazy"><img src="img/p6.webp" alt="" loading="lazy"><img src="img/p9.webp" alt="" loading="lazy"><img src="img/p8.webp" alt="" loading="lazy"><img src="img/flirt.webp" alt="" loading="lazy"><img src="img/druzhba.webp" alt="" loading="lazy"><img src="img/a_kuni-c.webp" alt="" loading="lazy"><img src="img/abuse.webp" alt="" loading="lazy"><img src="img/p15.webp" alt="" loading="lazy"><img src="img/a_mask.webp" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <div class="p-card">
+        <div>
+        <h2>Читать и&nbsp;слушать в&nbsp;<mark>«Лесе рук»</mark></h2>
+        <p class="p-lead">Больше 70 статей, гайдов и переводов о&nbsp;ВЛВ-отношениях и культуре. А&nbsp;ещё подкаст и аудиолекции, уже 25+ выпусков, и раз в&nbsp;месяц встречи сообщества онлайн.</p>
+        </div>
+        <div class="p-buy">
+        <p class="p-amount">7&nbsp;€ / 700&nbsp;₽<small>первый месяц в&nbsp;Telegram или Boosty</small></p>
+        <div class="p-pay">
+          <a class="btn btn-main" href="https://telegram.me/tribute/app?startapp=sqZc" target="_blank" rel="noopener">Подписаться в Telegram</a>
+          <a class="btn btn-ghost" href="https://boosty.to/lezruk" target="_blank" rel="noopener">На Boosty</a>
+        </div>
+        <p class="p-fine">Российской или зарубежной картой. Отменить можно в&nbsp;любой момент.</p>
+        <a class="p-more" href="/">Узнать больше о&nbsp;Лесе</a>
+        <div data-lr-why="dark"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <span class="ft-c">© Лес рук, 2025-2026</span>
+    <nav class="ft-n" aria-label="Ссылки"><a href="/">Главная</a><a href="https://lezruk.online" target="_blank" rel="noopener">Войти в «Мой лес»</a><a href="/gift">Подарить подписку</a><a href="/manifest">Манифест</a><a href="/survey">Опрос</a></nav>
+    <nav class="ft-n ft-k" aria-label="Связаться"><a href="https://www.instagram.com/lezruk" target="_blank" rel="noopener">Instagram</a><a href="https://t.me/lezruk_bot?start=pomosh" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a><a href="mailto:hello@lezruk.com">hello@lezruk.com</a></nav>
+  </div>
+</footer>
+<div class="stick" id="stick" aria-hidden="true"><div class="wrap"><p><b>7&nbsp;€ / 700&nbsp;₽</b><br>первый месяц</p><a class="btn btn-main" href="#price" tabindex="-1">Подписаться</a></div></div>
+<script>
+(function(){var st=document.getElementById('stick'),pr=document.getElementById('price'),seen=false;
+function f(){var d=document.documentElement,y=window.scrollY+d.clientHeight,top=pr.getBoundingClientRect().top+window.scrollY;
+var cc=document.querySelector('.lr-cc');st.style.bottom=cc?(cc.offsetHeight+20)+'px':'0';
+var vis=[].some.call(document.querySelectorAll('[data-lr-offer]'),function(o){var r=o.getBoundingClientRect();return r.bottom>0&&r.top<d.clientHeight;});
+var on=window.scrollY>d.clientHeight*0.8&&y<top+40&&!vis;st.classList.toggle('on',on);}
+window.addEventListener('scroll',f,{passive:true});document.addEventListener('click',function(){setTimeout(f,50)});f();})();
+</script>
+<script src="typo.js"></script>
+<script src="analytics.js"></script>
+<script src="why.js" defer></script>
+</body>
+</html>
