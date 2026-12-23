@@ -99,7 +99,27 @@
   // и не узнаёт человека. Шлёт на сервер кабинета только событие и метки ссылки (utm_source, utm_campaign, utm_content).
   // Там это складывается в числа за день по меткам. Нужен, чтобы видеть, с какой рекламы нажимают «Подписаться».
   var SITE_URL = 'https://lezruk.online/api/site';
-  var LOCAL = /^(localhost|127\.)/.test(location.hostname);
+  // Визиты команды не считаем (с 23.12.2026). Один раз открыть любую страницу с «?komanda=1» — и этот браузер
+  // больше не попадает в счётчик сайта; «?komanda=0» возвращает обратно. Пометка хранится только в этом браузере.
+  // У Инстаграма свой браузер, его нужно отметить отдельно.
+  var TEAM = (function () {
+    try {
+      var v = new URLSearchParams(location.search).get('komanda');
+      if (v === '1') localStorage.setItem('lr-komanda', '1');
+      if (v === '0') localStorage.removeItem('lr-komanda');
+      if (v === '1' || v === '0') {
+        var n = document.createElement('div');
+        n.setAttribute('role', 'status');
+        n.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:60;margin:auto;max-width:420px;padding:14px 18px;border-radius:18px;background:#254332;color:#EBEC7A;font:500 15px/1.4 "Ubuntu",system-ui,sans-serif;text-align:center';
+        n.textContent = v === '1' ? 'Готово: этот браузер больше не считаем в статистике.' : 'Этот браузер снова считается в статистике.';
+        var add = function () { document.body.appendChild(n); setTimeout(function () { n.remove(); }, 6000); };
+        if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
+      }
+      return localStorage.getItem('lr-komanda') === '1';
+    } catch (e) { return false; }
+  })();
+  // Со своего компьютера (проверка страниц) и из браузеров команды ничего не отправляем.
+  var LOCAL = TEAM || /^(localhost|127\.)/.test(location.hostname);
   // Метки ссылки запоминаем на время вкладки (sessionStorage, удаляется при закрытии): на следующих страницах сайта
   // и при переходе в кабинет человек остаётся «из рекламы X». Ничего, кроме трёх меток, не храним.
   var T = (function () {
