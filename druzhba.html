@@ -117,11 +117,6 @@ h1,h2{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;text-
 .a-text .offer .btn-pine{color:var(--ghost)}
 .a-text .offer .of-g{color:var(--pine)}
 @media (max-width:520px){.offer{padding:20px 18px}.of-b .btn{flex:1 1 100%}}
-.inl{margin:2.2em 0;padding:26px 28px;border-radius:22px;background:var(--pine);color:var(--mint);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
-.inl .inl-t{margin:0;flex:1 1 280px;font-family:var(--display);font-size:22px;line-height:1.35;color:var(--ghost)}
-.inl-b{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.inl-b small{font-size:13px;line-height:1.3;opacity:.8}
-@media (max-width:520px){.inl-b{width:100%}.inl-b .btn{width:100%}}
 .price{position:relative;overflow:hidden;background:var(--pine-deep);color:#fff}
 .p-mosaic{position:absolute;top:-45%;left:-12%;right:-12%;display:grid;grid-template-columns:repeat(8,1fr);gap:14px;transform:rotate(-8deg);opacity:.5;pointer-events:none}
 .p-mosaic img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
@@ -210,7 +205,11 @@ html,body{overflow-x:clip}
 .vq-w b{display:block;font-family:var(--display);font-weight:700;font-size:21px;line-height:1.2;color:var(--pine)}
 .a-text mark{background:linear-gradient(transparent 58%,var(--linen) 58%,var(--linen) 94%,transparent 94%);color:var(--pine);font-weight:500}
 .a-text p.who{margin-top:2em}.a-text h2+p.who{margin-top:0}
-.a-text .inl .btn-main{color:var(--pine-deep)}
+.np{display:flex;gap:12px;align-items:flex-start;margin:22px 0 0;font-size:15px;line-height:1.5;color:var(--mint)}
+.a-text .lock .np{margin:22px 0 0}
+.np b{font-weight:500;color:#fff}
+.np::before{content:"";flex:0 0 20px;height:18px;margin-top:3px;background:var(--linen);-webkit-mask:var(--hr) center/contain no-repeat;mask:var(--hr) center/contain no-repeat}
+.price .np{color:#fff}
 .nb{white-space:nowrap}
 .who{display:flex;flex-direction:column;padding-left:16px;border-left:4px solid var(--berry);line-height:1.35}
 .who b{font-family:var(--display);font-size:23px;color:var(--pine)}
@@ -235,7 +234,7 @@ html,body{overflow-x:clip}
 .a-text .sg li{position:relative;margin:0;padding:8px 0 8px 30px;font-size:17px;line-height:1.35}
 .sg li::before{content:"";position:absolute;left:0;top:11px;width:18px;height:17px;background:currentColor;-webkit-mask:var(--hr) center/contain no-repeat;mask:var(--hr) center/contain no-repeat;color:var(--berry)}
 .sg li small{display:block;margin-top:2px;font-size:14px;line-height:1.35;opacity:.75}
-.a-text{--hr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M10 17C4 12.500 1 9.500 1 5.700 1 3 3 1 5.500 1 7.500 1 9.200 2.200 10 4c.8-1.800 2.500-3 4.500-3C17 1 19 3 19 5.700c0 3.800-3 6.800-9 11.300Z'/%3E%3C/svg%3E")}
+.a-text,.price{--hr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M10 17C4 12.500 1 9.500 1 5.700 1 3 3 1 5.500 1 7.500 1 9.200 2.200 10 4c.8-1.800 2.500-3 4.500-3C17 1 19 3 19 5.700c0 3.800-3 6.800-9 11.300Z'/%3E%3C/svg%3E")}
 .sg-y{background:var(--linen)}
 .sg-g{background:var(--pine);color:var(--ghost)}
 .a-text .sg-g h3{color:var(--linen)}
@@ -393,10 +392,6 @@ html,body{overflow-x:clip}
 <p>На последнем курсе колледжа я сделала самое кринжовое квир-признание, какое только можно вообразить, после месяцев мучительной поэзии на эту тему — устроила пикник, где мы обе признались в своих чувствах.</p>
 <p>Спустя три года (и одного кота) мы всё ещё вместе. Она остаётся моей лучшей подругой. Она — моя партнёрка. Она — мой дом.</p>
 </div>
-<aside class="inl" data-lr-offer="mid">
-  <p class="inl-t">Как начать разговор с подругой и что делать, если она скажет «нет», Ольга Романова разбирает дальше в гайде. Он целиком и другие текстовые и аудиоматериалы ждут в «Лесе рук».</p>
-  <div class="inl-b"><a class="btn btn-main" href="#price">Первый месяц за 7 €</a></div>
-</aside>
 <h2>Какие вопросы задать себе</h2>
 <p>Перед тем, как начинать разговор с подругой, <mark>полезно определить, какова ваша цель</mark>.</p>
 <p>Вот список вопросов, отвечая на которые, можно составить понимание о своих желаниях и потребностях в этой ситуации:</p>
@@ -424,6 +419,7 @@ html,body{overflow-x:clip}
     <p class="lk-t">Весь гайд и&nbsp;другие текстовые и&nbsp;аудиоматериалы в&nbsp;«Лесе рук»</p>
     <p class="lk-price"><b>7&nbsp;€ / 700&nbsp;₽</b><span>первый месяц</span></p>
     <div class="of-b"><a class="btn btn-pine" href="https://telegram.me/tribute/app?startapp=sqZc" target="_blank" rel="noopener">Подписаться в Telegram</a><a class="btn of-g" href="https://boosty.to/lezruk" target="_blank" rel="noopener">На Boosty</a></div>
+    <p class="np"><span><b>«Лес рук» — некоммерческая инициатива.</b> Деньги от&nbsp;подписки идут на&nbsp;то, чтобы Лес рос и&nbsp;оставался безопасным местом.</span></p>
   </div>
 </aside>
 
@@ -446,6 +442,7 @@ html,body{overflow-x:clip}
         <div>
         <h2>Читать и&nbsp;слушать в&nbsp;<mark>«Лесе рук»</mark></h2>
         <p class="p-lead">Больше 70 статей, гайдов и переводов о&nbsp;ВЛВ-отношениях и культуре. А&nbsp;ещё подкаст и аудиолекции, уже 25+ выпусков, и раз в&nbsp;месяц встречи сообщества онлайн.</p>
+        <p class="np"><span><b>Мы некоммерческая инициатива.</b> Подписка и&nbsp;есть поддержка Леса.</span></p>
         </div>
         <div class="p-buy">
         <p class="p-amount">7&nbsp;€ / 700&nbsp;₽<small>первый месяц в&nbsp;Telegram или Boosty</small></p>
