@@ -674,6 +674,7 @@ html,body{overflow-x:clip}
 .past-card .b{gap:8px}.past-card .b span{font-size:14px;color:var(--linen);opacity:.8}
 .past-list .past-card b{font:400 22px/1.15 var(--display);color:var(--ghost)}
 .past-card .b p{margin:0;font-size:15px;line-height:1.5;color:var(--mint)}
+.past-card .past-more{background:none;border:0;border-radius:0;padding:0}.past-card .past-more summary{display:inline-flex;gap:8px;align-items:center;padding:0;font-size:14px;font-weight:500;color:var(--linen);cursor:pointer;list-style:none}.past-card .past-more summary::after{font-size:20px;color:var(--linen)}.past-card .past-more p{padding:10px 0 0;color:var(--mint)}
 .past-nav .fl-arr{border-color:var(--linen);color:var(--linen)}.past-nav .fl-arr:not(:disabled):hover{background:var(--linen);color:var(--pine)}
 @media (max-width:900px){.past-list .past-card{flex:0 0 min(74vw,300px)}.past-nav{display:none}}
 @media (max-width:760px){.next{grid-template-columns:1fr}.next img{aspect-ratio:3/4}}
@@ -828,61 +829,31 @@ html,body{overflow-x:clip}
     <div class="wrap">
       <div class="sec-head">
         <h2>Каждый месяц встречаемся онлайн</h2>
-        <p>Выбираем одну тему, которая волнует многих, и обсуждаем её вместе. Встречи ведёт профессиональная фасилитаторка. Можно рассказать о своём опыте, задать вопрос или просто послушать.</p>
+        <p>Голосованием выбираем тему и обсуждаем её вместе. Встречи ведёт профессиональная фасилитаторка. Можно рассказать о своём опыте, задать вопрос или просто послушать.</p>
       </div>
       <div class="meet-grid">
-        <article class="next">
-          <img src="img/sopernichestvo.webp" alt="Афиша «Жалкое соперничество», 23 декабря в 19:00 по Москве" width="1080" height="1350" loading="lazy">
-          <div class="body">
-            <span class="tag">Следующая встреча</span>
-            <h3>Жалкое соперничество</h3>
-            <p class="when">23&nbsp;декабря, 19:00 по&nbsp;Москве, онлайн</p>
-            <p>Новогодняя командная игра, в которой примут участие самые отчаянные и неутомимые 🐐🤘</p>
-            <div class="next-offer" data-lr-offer="meet">
-              <p><b>Вход для подписчиц «Леса рук».</b> Первый месяц 7&nbsp;€ или 700&nbsp;₽.</p>
-              <a class="btn btn-main" href="#price">Оформить подписку</a>
-            </div>
-            <details class="next-more">
-              <summary>Подробнее</summary>
-              <p>Три сообщества: Незнание, Лес рук и то, которое нельзя называть.</p>
-              <p>Пять жалких раундов. Командам предложат абсурдные задания. Судить будет строгая судья-сюрприз, чтобы всё было честно. А вести вечер — замечательная Ханя Рогачёвская <a href="https://www.instagram.com/hanniinqueerno/" target="_blank" rel="noopener">@hanniinqueerno</a>, которая участвует во всех трех сообществах❤️</p>
-              <p>Победительницы получат кубок Золотая рука, а вы сможете им ее пожать. Приходите болеть за своих подруг и поддерживать их соперниц.</p>
-              <p>Как стать участницей: если вы есть в любом из закрытых сообществ, напишите о своем желании участвовать, мы добавим вас в команду.</p>
-              <p>Как стать болельщицей: подпишитесь на закрытый клуб Незнания или на Лес рук и приходите на встречу 23 декабря.</p>
-              <p>Игры, которыми мы вдохновлялись, придумывая задания: сто к одному, таскмастер, умники и умницы, зов джунглей, звездный час, поле чудес, слабое звено.</p>
-              <p>Кто будет участвовать в соревновании: писательницы, художницы, обладательницы очумелых ручек, умницы и красавицы.</p>
-              <p>Когда: 23 декабря в 19:00 по московскому времени на два часа.</p>
-              <p>🤩 Разыгрываем два места в командах: одно для победительницы, второе для её подруги.</p>
-              <p>Что нужно сделать:</p>
-              <ol class="next-steps">
-                <li>Подписаться на оба аккаунта в инстаграме: Незнания <a href="https://www.instagram.com/neznanie.journal/" target="_blank" rel="noopener">@neznanie.journal</a> и Леса <a href="https://www.instagram.com/lezruk/" target="_blank" rel="noopener">@lezruk</a></li>
-                <li>Написать в комментарии, какой самый жалкий подарок вам приходилось получать от бывших.</li>
-                <li>Отметить в комментарии подругу, с которой хотите пойти на феерию. Если выиграете, сможете участвовать вдвоём.</li>
-              </ol>
-              <p>Победительниц определим 19 декабря.</p>
-            </details>
-            <p class="next-credit">Иллюстрация <a href="https://www.instagram.com/mina_milk/" target="_blank" rel="noopener">@mina_milk</a> 🐱🩷</p>
-            <a class="btn btn-main" href="#price">Хочу на феерию</a>
-          </div>
-        </article>
         <div class="past">
           <div class="past-head"><h3>О чём мы уже говорили</h3><div class="past-nav"><button class="fl-arr" type="button" data-d="-1" aria-label="Назад">←</button><button class="fl-arr" type="button" data-d="1" aria-label="Вперёд">→</button></div></div>
           <div class="past-list" id="pastList">
             <article class="past-card">
+              <img src="img/sopernichestvo.webp" alt="Афиша встречи «Жалкое соперничество»" loading="lazy">
+              <div class="b"><span>23 декабря 2026</span><b>Жалкое соперничество</b><details class="past-more"><summary>Подробнее</summary><p>Новогодняя командная игра вместе с Незнанием и ещё одним сообществом. Пять жалких раундов с абсурдными заданиями, строгая судья-сюрприз и кубок Золотая рука для победительниц. Вечер вела Ханя Рогачёвская.</p></details></div>
+            </article>
+            <article class="past-card">
               <img src="img/byvshaya.webp" alt="Афиша встречи «С любовью, твоя бывшая»" loading="lazy">
-              <div class="b"><span>26 ноября 2026</span><b>С любовью, твоя бывшая</b><p>Говорили о дружбе с бывшими. Как понять, что уже можешь дружить, что в таком общении ок, а что нет, и каково, если бывшая вашей девушки входит в число её лучших подруг.</p></div>
+              <div class="b"><span>26 ноября 2026</span><b>С любовью, твоя бывшая</b><details class="past-more"><summary>Подробнее</summary><p>Говорили о дружбе с бывшими. Как понять, что уже можешь дружить, что в таком общении ок, а что нет, и каково, если бывшая вашей девушки входит в число её лучших подруг.</p></details></div>
             </article>
             <article class="past-card">
               <img src="img/poliamoriya.webp" alt="Афиша встречи «Полиамория: да или нет?»" loading="lazy">
-              <div class="b"><span>29 октября 2026</span><b>Полиамория: да или нет?</b><p>Обсуждали полиаморию, открытые отношения и анархию отношений, и как каждая выбирает формат, который подходит ей. Встреча была для всех, в том числе для тех, кто в моногамных отношениях.</p></div>
+              <div class="b"><span>29 октября 2026</span><b>Полиамория: да или нет?</b><details class="past-more"><summary>Подробнее</summary><p>Обсуждали полиаморию, открытые отношения и анархию отношений, и как каждая выбирает формат, который подходит ей. Встреча была для всех, в том числе для тех, кто в моногамных отношениях.</p></details></div>
             </article>
             <article class="past-card">
               <img src="img/svidaniya.webp" alt="Афиша встречи «Разговор о лесных свиданиях»" loading="lazy">
-              <div class="b"><span>24 сентября 2026</span><b>Разговор о лесных свиданиях</b><p>Первая встреча лесного круга. Говорили о свиданиях: какие нравятся, а какие нет, что делать на первом свидании и что на трёхсот первом. Делились историями своих дейтов.</p></div>
+              <div class="b"><span>24 сентября 2026</span><b>Разговор о лесных свиданиях</b><details class="past-more"><summary>Подробнее</summary><p>Первая встреча лесного круга. Говорили о свиданиях: какие нравятся, а какие нет, что делать на первом свидании и что на трёхсот первом. Делились историями своих дейтов.</p></details></div>
             </article>
             <article class="past-card">
               <img src="img/druzhba-vstrecha.webp" alt="Афиша встречи «Женская* дружба»" loading="lazy">
-              <div class="b"><span>22 сентября 2025</span><b>Женская* дружба</b><p>Совместная встреча с Клубом Незнания: знакомство и писательская практика. Говорили о том, почему дружба важна не меньше романтических отношений, и писали сюжеты по своему опыту дружбы.</p></div>
+              <div class="b"><span>22 сентября 2025</span><b>Женская* дружба</b><details class="past-more"><summary>Подробнее</summary><p>Совместная встреча с Клубом Незнания: знакомство и писательская практика. Говорили о том, почему дружба важна не меньше романтических отношений, и писали сюжеты по своему опыту дружбы.</p></details></div>
             </article>
           </div>
         </div>
